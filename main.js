@@ -1,4 +1,9 @@
 "use strict";
+// The former inline demo is gone. A bookmarked #lab should open the portfolio.
+if (location.hash==="#lab"){
+  history.replaceState(null,"",location.pathname+location.search);
+  window.addEventListener("pageshow",()=>requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"})),{once:true});
+}
 const initialParams=new URLSearchParams(location.search);
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -34,9 +39,7 @@ function setLanguage(english){
     if (!el.dataset.labelZh) el.dataset.labelZh = el.getAttribute("aria-label");
     el.setAttribute("aria-label",english ? el.dataset.label : el.dataset.labelZh);
   }
-  for (const link of all("[data-room]")){
-    link.href="black-room/?lang="+say("zh","en")+"&target="+link.dataset.room;
-  }
+  $(".lab-tab").href="lab/?lang="+say("zh","en");
   $(".buddy svg").setAttribute("aria-label",say("机器人","Robot"));
   $("#pdf").href = "assets/Walter-Portfolio-"+say("ZH","EN")+".pdf";
   const home=shareUrl();

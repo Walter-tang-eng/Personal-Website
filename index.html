@@ -8,7 +8,7 @@
   <meta name="description" content="Walter 的游戏设计与开发作品集。看《理大漫步》实机演示，了解从香港理工大学的红砖校园到第一人称玩法的设计过程。">
   <meta property="og:title" content="Walter · Game Design &amp; Development">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Explore PolyU Campus 3D, a first-person game set in Hong Kong. Explore the campus, read Walter’s field notes and play a scene from his horror game.">
+  <meta property="og:description" content="Explore PolyU Campus 3D, a first-person game set in Hong Kong. Walk through the campus and read Walter’s game design notes.">
   <meta property="og:image" content="https://walter-tang-eng.github.io/Personal-Website/assets/walter-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,11 +17,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://walter-tang-eng.github.io/Personal-Website/assets/walter-preview.jpg">
   <meta name="twitter:title" content="Walter · Game Design &amp; Development">
-  <meta name="twitter:description" content="Look inside two Godot projects. Watch PolyU Campus 3D and try a playable horror encounter.">
+  <meta name="twitter:description" content="Watch PolyU Campus 3D and explore Walter’s interactive portfolio.">
   <link rel="canonical" href="https://walter-tang-eng.github.io/Personal-Website/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script defer src="main.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script defer src="main.js?v=6"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -30,7 +30,6 @@
   <symbol id="next" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-  <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></symbol>
   <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1 7Q21 22 16 16H8Q3 22 2 17l1-7q1-5 5-5Z"/><path d="M6 11h4M8 9v4m7-1h.1m2.4-2h.1"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
   <symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6.5.5L5 13a4.2 4.2 0 0 0 6 6l2.5-2.5M10.5 7.5 13 5a4.2 4.2 0 0 1 6 6l-2.5 2.5"/></symbol>
@@ -41,7 +40,6 @@
   <a class="brand" href="./?lang=zh" aria-label="Walter"><svg class="brandicon" aria-hidden="true"><use href="#mark"/></svg>Walter</a>
   <nav aria-label="主页" data-label="Main">
     <a href="#work" data-en="Campus tour">校园手记</a>
-    <a href="#lab" data-en="Horror demo">恐怖试玩</a>
     <a href="#chapters" data-en="Chapters">精彩片段</a>
     <a href="#resume" data-en="Résumé">个人简历</a>
   </nav>
@@ -53,6 +51,7 @@
 </header>
 <main id="main">
 <section class="hero" id="work">
+  <a class="lab-tab" href="lab/?lang=zh"><span data-en="Game lab">游戏实验室</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
   <div class="panorama" aria-hidden="true">
     <img src="assets/campus.jpg" alt="" fetchpriority="high">
     <video id="intro" muted playsinline preload="none" disablepictureinpicture></video>
@@ -89,7 +88,6 @@
       <a class="pill primary" href="assets/campus-film.mp4" data-time="0"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Watch film">完整实机演示</span><small>02:55</small></a>
       <a class="pill secondary" href="#resume"><span data-en="Résumé">查看简历</span><svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
     </div>
-    <a class="experiment-link" href="#lab"><svg class="icon" aria-hidden="true"><use href="#aim"/></svg><span data-en="Play my horror demo">试玩我的另一款恐怖游戏</span><svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
   </div>
     <div class="showcase">
       <div class="cabinet">
@@ -129,43 +127,6 @@
         <h3><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Walter’s field notes">我的设计手记</span><b class="mono" id="stop-index">01 / 05</b></h3>
         <p id="memo"></p>
       </div>
-    </div>
-  </div>
-</section>
-<section id="lab" class="containment" aria-labelledby="lab-heading">
-  <div class="width">
-    <div class="lab-title">
-      <div>
-        <div class="lab-kicker mono"><i></i> GODOT 3D &nbsp; / &nbsp; <span data-en="PLAY IN BROWSER">网页实机试玩</span></div>
-        <h2 id="lab-heading" data-en="Black Room">黑屋</h2>
-      </div>
-      <p data-en="In my horror game, where you hit matters. Move around the room, aim for a single limb and watch how the creature adapts. Try the same shot with a shotgun.">在我的恐怖游戏里，打中哪里会改变怪物的动作。绕到它身侧，瞄准同一条肢体连续开枪，再换霰弹枪试试。</p>
-    </div>
-    <div class="encounters">
-      <a data-room="mad" href="black-room/?lang=zh&amp;target=mad">
-        <div class="viewfinder">
-          <img loading="lazy" decoding="async" src="assets/black-room-mad.jpg" width="1440" height="810" alt="">
-          <span class="mono">CAM 01</span>
-        </div>
-        <div class="enter-room">
-          <div><h3 data-en="Mad Fool">疯子</h3><p data-en="Aim for an arm before it reaches you.">趁它还没冲到面前，瞄准手臂。</p></div>
-          <span><span data-en="Play">进入</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-        </div>
-      </a>
-      <a data-room="crawler" href="black-room/?lang=zh&amp;target=crawler">
-        <div class="viewfinder">
-          <img loading="lazy" decoding="async" src="assets/black-room-crawler.jpg" width="1440" height="810" alt="">
-          <span class="mono">CAM 02</span>
-        </div>
-        <div class="enter-room">
-          <div><h3 data-en="Crawler">爬行者</h3><p data-en="Take out a hind leg. Can it still catch you?">打断一条后腿，它还能追上你吗？</p></div>
-          <span><span data-en="Play">进入</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-        </div>
-      </a>
-    </div>
-    <div class="lab-note">
-      <span data-en="Horror · Blood, dismemberment and sudden attacks">恐怖内容 · 含血腥、肢解和突然袭击</span>
-      <span data-en="Keyboard &amp; mouse or touch · About 64 MB on first launch">键鼠或触屏操作 · 首次进入加载约 64 MB</span>
     </div>
   </div>
 </section>

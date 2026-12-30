@@ -10,7 +10,7 @@ function text(){
  document.documentElement.lang=t('zh-Hans','en');
  $('language').textContent=t('EN','中文');
  document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=t(el.dataset.zh,el.dataset.en)});
- $('back').href='../?lang='+t('zh','en')+'#lab';
+ $('back').href='../?lang='+t('zh','en')+'&v=6';
  $('title').textContent=last?.dead?t('失联','Signal lost'):started?t('暂停','Paused'):t('黑屋','Black Room');
  $('sound').textContent=t('声音 ','Audio ')+(window.soundOn?t('开','on'):t('关','off'));
  $('sound').setAttribute('aria-pressed',window.soundOn);

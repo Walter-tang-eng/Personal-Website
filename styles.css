@@ -194,10 +194,6 @@ html:has(dialog[open]){overflow:hidden}
   .primary:hover{background:#ffe89f}
   .secondary{border-color:#ffffff7f;backdrop-filter:blur(12px);background:#10152835}
   .secondary:hover{border-color:white;background:white;color:var(--ink)}
-  .experiment-link{display:flex;width:fit-content;align-items:center;gap:5px;color:#fff;margin-top:17px;font-size:14px;line-height:1.45;font-weight:600}
-  .experiment-link span{border-bottom:1px solid #ffffff54}
-  .experiment-link:hover span{border-bottom-color:currentColor}
-  .experiment-link .icon:first-child{width:20px;height:20px;color:#ffb38d}
   .look{transform:var(--gaze,none);transition:transform .1s linear}
   #speech{position:absolute;right:2%;bottom:110%;font-weight:600;font-size:14px;line-height:1.45;max-width:min(245px,86%);padding:10px 15px;border-radius:17px 17px 2px 17px;background:#fff;color:var(--ink);z-index:2;pointer-events:none;box-shadow:0 3px 16px #10131f16}
   #speech:empty{display:none}
@@ -250,7 +246,6 @@ html:has(dialog[open]){overflow:hidden}
     h1{font-size:clamp(90px,8.8vw,115px)}
     .bio h2{font-size:clamp(28px,2.35vw,32px)}
     .bio p{line-height:1.7;max-width:min(92%,29em)}
-    .experiment-link{margin-top:13px}
     .itinerary:not([hidden]){padding-top:18px;margin-top:24px}
     .station-entry p{margin-top:6px;font-size:14px}
   }
@@ -280,7 +275,6 @@ html:has(dialog[open]){overflow:hidden}
     .signature{margin-left:-4px}
   }
   @media(max-width:630px){
-    .experiment-link{font-size:13px;margin-top:16px}
     .foreground{display:block;padding-top:151px}.language{padding-left:0}
     .season:not([hidden]){top:90px}
     .showcase{position:absolute;top:183px;right:2%}
@@ -315,7 +309,6 @@ html:has(dialog[open]){overflow:hidden}
     #speech{font-size:11px;right:auto;left:0}
   }
 }
-/* The engine downloads only after a visitor chooses a room. */
 @media screen {
   nav a,.arcade,.github{white-space:nowrap}
   @media(max-width:1100px){
@@ -331,45 +324,17 @@ html:has(dialog[open]){overflow:hidden}
     .top{gap:12px}
     .github{padding:7px 11px}
   }
-  .containment{--heat:#ff875b;padding:clamp(38px,5vw,72px) 0;color:#faf8f0;background:radial-gradient(ellipse at 15% 35%,#202b30,transparent 58%),#0b1014;border-top:1px solid #ffffff15}
-  .lab-title,.lab-note,.enter-room,.enter-room>span,.lab-kicker{display:flex;align-items:center;justify-content:space-between}
-  .lab-title{align-items:end;gap:26px;margin-bottom:28px}
-  .lab-kicker{justify-content:start;gap:10px;color:var(--heat);font-size:13px;letter-spacing:.085em}
-  .lab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--heat);box-shadow:0 0 12px #ff6b37}
-  .lab-title h2{font-size:clamp(39px,4.4vw,64px);line-height:1.05;letter-spacing:-.045em;margin-top:12px}
-  .lab-title p{max-width:31em;width:51%;font-size:clamp(15px,1.23vw,18px);color:#c4cdcf}
-  .encounters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-  .encounters a{display:flex;flex-direction:column;overflow:hidden;border:1px solid #485157;border-radius:18px;background:#161f24;transition:border-color .2s}
-  .encounters a:nth-child(2){--heat:#83e3dc}
-  .viewfinder{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b1014}
-  .viewfinder img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-  .viewfinder .mono{position:absolute;top:6%;left:4%;padding:3px 8px;background:#0b1014d9;font-size:12px;color:var(--heat);border-left:2px solid currentColor;line-height:1.4}
-  .enter-room{gap:15px;flex:1;padding:clamp(15px,1.65vw,24px)}
-  .enter-room h3{font-size:clamp(22px,2vw,28px);line-height:1.22;letter-spacing:-.025em}
-  .enter-room p{font-size:15px;color:#bbc8cb;line-height:1.4;margin-top:6px}
-  .enter-room>span{flex:none;gap:9px;border-radius:30px;padding:9px 16px;background:var(--heat);color:#091112;font-size:15px;font-weight:700}
-  .enter-room .icon{transition:transform .22s}
-  .encounters a:is(:hover,:focus-visible){border-color:var(--heat)}
-  .encounters a:is(:hover,:focus-visible) .icon{transform:translateX(3px)}
-  .encounters a:is(:hover,:focus-visible) img{transform:scale(1.045)}
-  .lab-note{margin-top:20px;gap:8px 24px;flex-wrap:wrap;font-size:14px;color:#b4c0c5}
-  .lab-note span:first-child{color:#ffc39c}
-  @media(max-width:850px){
-    .lab-title{flex-direction:column;align-items:start;gap:14px;margin-bottom:21px}
-    .lab-title p{width:100%;max-width:none}
-    .enter-room>span{padding:8px 12px;font-size:14px;gap:5px}
-    .enter-room p{font-size:14px}
-    .lab-note{font-size:13px}
-  }
-  @media(max-width:720px){
-    .encounters{grid-template-columns:minmax(0,1fr)}
-    .containment .width{width:91%}
-    .lab-kicker,.viewfinder .mono{font-size:11px}
-    .lab-note{margin-top:16px;gap:3px}
+  .lab-tab{display:flex;align-items:center;gap:10px;position:absolute;z-index:2;right:0;top:245px;padding:15px 8px 15px 10px;border:1px solid #ffffff45;border-right:0;border-radius:14px 0 0 14px;writing-mode:vertical-rl;color:white;background:#0c152db0;backdrop-filter:blur(12px);font-size:13px;line-height:1.3;letter-spacing:.08em;font-weight:600}
+  .lab-tab:hover,.lab-tab:focus-visible{background:var(--accent)}
+  @media(max-width:630px){
+    .lab-tab{top:90px;right:auto;left:0;writing-mode:horizontal-tb;gap:5px;font-size:12px;letter-spacing:0;padding:10px 11px 10px 14px;border:1px solid #ffffff45;border-left:0;border-radius:0 20px 20px 0}
     .buddy{-webkit-tap-highlight-color:transparent}
+    .top .language{white-space:nowrap;padding-left:0}
   }
-  @media(prefers-reduced-motion:reduce){
-    .encounters a:is(:hover,:focus-visible) :is(.icon,img){transform:none}
+  @media(max-width:360px){
+    .lab-tab{padding-inline:10px}
+    .lab-tab .icon{display:none}
+    .season button{padding-inline:8px}
   }
 }
 @page{size:A4;margin:15mm 16mm}

@@ -5,7 +5,7 @@
 I built *PolyU Campus 3D* around the walk from Hung Hom Station into The Hong Kong Polytechnic University. Pick a stop to see a gameplay clip and read why I designed that moment the way I did.
 
 - [Campus tour](https://walter-tang-eng.github.io/Personal-Website/?lang=en#work) — explore five stops and switch between daylight, sunset and rain.
-- [Black Room](https://walter-tang-eng.github.io/Personal-Website/?lang=en#lab) · [黑屋试玩](https://walter-tang-eng.github.io/Personal-Website/?lang=zh#lab) — move freely in a 3D room, switch weapons and test limb damage against the [Mad Fool](https://walter-tang-eng.github.io/Personal-Website/black-room/?lang=en&target=mad) or [Crawler](https://walter-tang-eng.github.io/Personal-Website/black-room/?lang=en&target=crawler). Contains blood, dismemberment and sudden attacks.
+- [Black Room](https://walter-tang-eng.github.io/Personal-Website/lab/?lang=en) · [黑屋试玩](https://walter-tang-eng.github.io/Personal-Website/lab/?lang=zh) — move freely in a 3D room, switch weapons and test limb damage against the [Mad Fool](https://walter-tang-eng.github.io/Personal-Website/black-room/?lang=en&target=mad) or [Crawler](https://walter-tang-eng.github.io/Personal-Website/black-room/?lang=en&target=crawler). Contains blood, dismemberment and sudden attacks.
 - [Gameplay](https://walter-tang-eng.github.io/Personal-Website/?lang=en&t=82) — jump to the sports hall. The full film includes English and Chinese scene captions. Use the player’s share button to link to any second.
 - **Catch stars** — open the controller in the header and use the arrow keys, mouse or touch to play a 15-second round.
 
