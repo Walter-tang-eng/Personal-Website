@@ -38,11 +38,11 @@ function show(lang){
   document.title=(english?"Black Room":"黑屋")+" · Walter";
   button.textContent=english?"中文":"EN";
   button.setAttribute("aria-label",english?"切换至中文":"Switch to English");
-  document.querySelector("#back").href="../?lang="+lang+"&v=10";
+  document.querySelector("#back").href="../?lang="+lang+"&v=12";
   for(const el of labels) el.textContent=el.dataset[lang];
   reveal(english);
   for(const link of document.querySelectorAll("[data-room]")){
-    link.href="../black-room/?lang="+lang+"&target="+link.dataset.room+"&v=10";
+    link.href="../black-room/?lang="+lang+"&target="+link.dataset.room+"&v=12";
   }
 }
 button.addEventListener("click",()=>{

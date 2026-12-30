@@ -1,0 +1,47 @@
+@media screen {
+  header .music:not([hidden]){
+    --signal:#ffdc78;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    color:inherit;min-width:38px;height:38px;flex:none;padding:0 13px;
+    font-size:14px;line-height:1;font-weight:600;white-space:nowrap;
+    border:1px solid #ffffff65;border-radius:30px;background:#1015274a;
+    font-variant-numeric:tabular-nums;
+  }
+  header:has(#back) .music:not([hidden]){
+    --signal:#f6bd79;margin-left:auto;margin-right:12px;border-color:#758087;background:#111719;
+  }
+  header .music:is(:hover,:focus-visible){border-color:var(--signal);color:var(--signal)}
+  .meter{position:relative;display:flex;gap:2px;align-items:center;height:18px;color:var(--signal)}
+  .meter i{height:16px;width:2px;background:currentColor;border-radius:2px}
+  .meter i:nth-child(1){height:6px}
+  .meter i:nth-child(2){height:12px;animation-delay:-.4s}
+  .meter i:nth-child(3){animation-delay:-.15s}
+  .meter i:nth-child(4){height:10px;animation-delay:-.54s}
+  .meter i:nth-child(5){height:6px;animation-delay:-.21s}
+  .music:is([data-state="off"],[data-state="ready"]) .meter{color:#ecedf5}
+  .music[data-state="off"] .meter i{opacity:.48;transform:scaleY(.68)}
+  .music[data-state="off"] .meter:after{content:"";position:absolute;width:22px;height:2px;left:-2px;transform:rotate(-46deg);border-radius:2px;background:white}
+  @media(prefers-reduced-motion:no-preference){
+    .music[data-state="playing"] i{animation-name:sound-bars;animation-duration:.81s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+    @keyframes sound-bars{0%{transform:scaleY(.42)}44%{transform:scaleY(1)}76%{transform:scaleY(.58)}100%{transform:scaleY(.86)}}
+  }
+  @media(max-width:1150px){
+    .top .music:not([hidden]){padding:0;width:38px}
+    .top .music-label{display:none}
+    .top .utilities{gap:14px}
+  }
+  @media(max-width:860px){.top .utilities{gap:10px}.top .language{padding-left:8px}}
+  @media(max-width:630px){.top .language{padding:0}}
+  @media(max-width:480px){
+    .top .utilities{gap:8px}
+    .top .music:not([hidden]){min-width:34px;width:34px;height:36px}
+    .top .lab-tab .icon{display:none}
+  }
+  @media(max-width:379px){
+    .top.width{width:95%}
+    .top .utilities{gap:6px}
+    .top .github{padding-inline:6px}
+    .top .music:not([hidden]){border-color:transparent;background:none;min-width:31px;width:31px}
+    header:has(#back) .music:not([hidden]){margin-right:6px;padding:0 9px}
+  }
+}

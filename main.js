@@ -20,7 +20,7 @@ const buttons = scenes.map(link => {
   const el = document.createElement("button");
   el.type = "button";
   el.dataset.time = link.dataset.time;
-  el.addEventListener("click", () => watch(+link.dataset.time));
+  el.addEventListener("click", () => watch(0,link));
   $(".scene-list").appendChild(el);
   return el;
 });
@@ -38,7 +38,7 @@ function setLanguage(english){
     if (!el.dataset.labelZh) el.dataset.labelZh = el.getAttribute("aria-label");
     el.setAttribute("aria-label",english ? el.dataset.label : el.dataset.labelZh);
   }
-  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=10";
+  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=12";
   $(".buddy svg").setAttribute("aria-label",say("机器人","Robot"));
   const home=isEN()?shareUrl():$('link[rel="canonical"]').href;
   const printLink=$(".print-link a");
@@ -62,23 +62,54 @@ function openDialog(box){
   $("#intro").pause();
 }
 for (const box of all("dialog")){
-  box.querySelector(".close").addEventListener("click",()=>box.close());
+  box.querySelector(".close").addEventListener("click",()=>dismissDialog(box));
   box.addEventListener("click", event=>{
     if (event.target !== box) return;
     const {left,top,right,bottom} = box.getBoundingClientRect();
-    if (event.clientX<left || event.clientX>right || event.clientY<top || event.clientY>bottom) box.close();
+    if (event.clientX<left || event.clientX>right || event.clientY<top || event.clientY>bottom) dismissDialog(box);
   });
 }
-function watch(time){
+function dismissDialog(box) {
+  if (box === album && !motion.matches) return closePhoto();
+  box.close();
+}
+const fullFilm = film.getAttribute("src");
+const tracks = all("#film track");
+const trackSources = tracks.map(track=>track.getAttribute("src"));
+const fullTitle = [$("#filmTitle").textContent, $("#filmTitle").dataset.en];
+let currentClip = null;
+function selectFilm(link) {
+  const key = link?.dataset.clip;
+  const source = key ? link.getAttribute("href") : fullFilm;
+  currentClip = link;
+  $("#filmTitle").textContent = key ? link.querySelector("h3 span").textContent : say(...fullTitle);
+  $(".scene-list").hidden = !!key;
+  $("#filmError a").href = source;
+  if (film.getAttribute("src") === source) return;
+  film.pause();
+  film.removeAttribute("poster");
+  tracks.forEach((track,i)=>{
+    track.src = key ? "assets/plays/"+key+(i===0 ? "-zh.vtt" : "-en.vtt") : trackSources[i];
+  });
+  film.src = source;
+  film.load();
+}
+function watch(time,link=null,autoplay=true){
   openDialog(cinema);
+  selectFilm(link);
   $("#filmError").hidden = true;
   film.currentTime = time;
+  if (!autoplay) {
+    film.preload="metadata";
+    return;
+  }
   film.play().catch(error=>{
     if (error.name!=="AbortError" && error.name!=="NotAllowedError") $("#filmError").hidden = false;
   });
   updateScene(time);
 }
 function updateScene(time){
+  if (currentClip) return;
   const index = buttons.reduce((id,btn,i)=>+btn.dataset.time<=time ? i : id,-1);
   buttons.forEach((btn,i)=>btn.setAttribute("aria-current", i === index ? "true" : "false"));
 }
@@ -112,7 +143,8 @@ $("#silent").addEventListener("click",()=>{
 cinema.addEventListener("close",()=>{
   film.pause();stopMonitor();
   const current=new URL(location.href);
-  if(current.searchParams.has("t")){
+  if(current.searchParams.has("t") || current.searchParams.has("clip")){
+    current.searchParams.delete("clip");
     current.searchParams.delete("t");
     history.replaceState(null,"",current);
   }
@@ -121,13 +153,15 @@ for (const anchor of all("a[data-time]")){
   anchor.addEventListener("click",event=>{
     if(event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !cinema.showModal) return;
     event.preventDefault();
-    watch(+anchor.dataset.time);
+    watch(0,anchor.dataset.clip ? anchor : null);
   });
 }
 const shareTimers=new Map();
-function shareUrl(time){
+function shareUrl(time,clip){
+
   const link=new URL($('link[rel="canonical"]').href);
   link.searchParams.set("lang",say("zh","en"));
+  if(clip) link.searchParams.set("clip",clip);
   if(time!==undefined) link.searchParams.set("t",String(time));
   return link.href;
 }
@@ -149,7 +183,7 @@ async function copyValue(value,status,success,title){
   }
 }
 function share(time){
-  return copyValue(shareUrl(time),time===undefined?$("#toast"):$("#copied-at"),
+  return copyValue(shareUrl(time,time===undefined?null:currentClip?.dataset.clip),time===undefined?$("#toast"):$("#copied-at"),
     say("已复制链接","Link copied"),say("作品链接","Portfolio link"));
 }
 $("#copyEmail").addEventListener("click",()=>{
@@ -160,46 +194,40 @@ $("#copyEmail").addEventListener("click",()=>{
 });
 $("[data-share]").addEventListener("click",()=>share());
 $("#share-clip").addEventListener("click",()=>share(Math.min(174,Math.floor(film.currentTime))));
+setLanguage(initialParams.has("lang") ? initialParams.get("lang")==="en" : storage.get("language")==="en");
 const requestedTime=initialParams.get("t");
-if(requestedTime!==null && /^\d{1,3}$/.test(requestedTime) && Number(requestedTime)<175 && cinema.showModal){
-  const at=Number(requestedTime);
-  openDialog(cinema);
-  film.removeAttribute("poster");
-  film.preload="metadata";
-  film.addEventListener("loadedmetadata",()=>{
-    film.currentTime=at;
-    updateScene(at);
-  },{once:true});
-  film.load();
+const requestedClip=scenes.find(link=>link.dataset.clip===initialParams.get("clip"));
+if(cinema.showModal && (requestedClip || (requestedTime!==null && /^\d{1,3}$/.test(requestedTime) && Number(requestedTime)<175))){
+  const at=Math.max(0, Math.min(requestedClip ? Number(requestedClip.querySelector("time").dateTime.slice(2,-1))-.6 : 174, Number(requestedTime)||0));
+  watch(at,requestedClip||null,false);
 }
 let printState;
 window.addEventListener("beforeprint",()=>{
   printState = all("details").map(el=>el.open);
-  for (const clip of all(".clip")) clip.href = shareUrl(clip.dataset.time);
+  for (const clip of all(".clip")) clip.href = shareUrl(0,clip.dataset.clip);
   all("details").forEach(el=>el.open=true);
 });
 window.addEventListener("afterprint",()=>{
   if (printState) all("details").forEach((el,i)=>el.open=printState[i]);
-  for (const clip of all(".clip")) clip.href = "assets/campus-film.mp4?v=10#t=" + clip.dataset.time;
+  for (const clip of all(".clip")) clip.href = "assets/plays/"+clip.dataset.clip+".mp4";
   printState = null;
 });
 
-setLanguage(initialParams.has("lang") ? initialParams.get("lang")==="en" : storage.get("language")==="en");
 
 // Weather is independent of the destination. Indoor venues and the night stage have dedicated camera tracks.
 const tour = [
-  {"name": ["红磡天桥", "Hung Hom footbridge"], "photo": "campus", "time": 0, "media": ["vista-day", "vista-gold", "vista-rain"], "note": ["从红磡站出来，跟着桥下的车流走一段。先看天桥尽头那排红砖楼，再切到日落，同一排窗户会映出一条金边。下雨时，顺着有盖的一侧就能一路走进校园。", "Follow the traffic beneath the footbridge from Hung Hom Station. At sunset, the windows at the far end pick up a thin band of gold. In the rain, the covered side leads all the way to campus."]},
-  {"name": ["赛马会创新楼", "Innovation Tower"], "photo": "tower", "time": 28, "media": ["spire-day", "spire-gold", "spire-rain"], "note": ["在红砖楼之间找那道白色的弧线。白天能看清一层层向外伸出的楼板，傍晚转角先亮起来。顺着外墙的绳索往上爬，翻过最后一道边沿，就能看见维港。", "Look for a white curve among the brick buildings. Daylight reveals the overhanging floors. At dusk the corners catch the last of the sun. Follow the rope over the final ledge for a view of Victoria Harbour."]},
-  {"name": ["中央草坪", "Central lawn"], "photo": "lawn", "time": 50, "media": ["quad-day", "quad-gold", "quad-rain"], "note": ["从旁边的连廊看，中央草坪只是一块安静的空地。走进草地开始躲避球，四周都有来球。退到边线能多看见几个方向，留给自己躲闪的距离也更短。", "The central lawn looks quiet from the walkway. Start a dodgeball round and balls come in from every side. From the edge you can see more of the field, but you have less room to dodge."]},
-  {"name": ["室外泳池", "Outdoor pool"], "photo": "pool", "time": 137, "media": ["lap", "lap-gold", "lap-rain"], "note": ["天气一变，最先看出区别的是水面。黄昏时，楼影横过整条泳道。雨点打散倒影后，可以沿着浮标找准方向，赶在小黄鸭游出射程前抛出手里的圈。", "The changing light is easiest to see on the water. At dusk a building’s shadow stretches across the lanes. When rain breaks up its reflection, use the lane ropes to line up a throw before a duck swims out of reach."]},
-  {"name": ["校园俯瞰", "Campus from above"], "photo": "bird", "time": 7, "media": ["bird-day", "bird-gold", "bird-rain"], "note": ["把视线从正门移到屋顶上方，找找白色的创新楼、中央草坪和室外泳池。从地面走过去要转好几次弯，在空中却一眼就能看清它们之间的距离。", "Look beyond the main entrance for the white tower, central lawn and outdoor pool. On foot it takes several turns to get from one to the next. From the rooftops you can see how close they are."]},
-  {"name": ["玻璃广场舞台", "Glass Plaza stage"], "photo": "stage", "time": 65, "media": ["showtime"], "note": ["雨天或入夜后，广场上会亮起一个光圈。走进去选一首曲子，短音点按，长音按住。连着踩准几拍，再看灯光怎么沿着舞台铺开。", "At night or in the rain, step into the circle of light on the plaza. Pick a track, tap short notes and hold the long ones. Keep a streak going to see the lights spread across the stage."]},
-  {"name": ["文康大楼", "Communal Building"], "photo": "stairs", "time": 82, "media": ["hallcourt"], "note": ["从检录处往里走，借一把球拍，站进发球区。接高远球时先往后退一点，回球后尽快回到中场。想再打一局可以直接重开，离开球馆前记得还拍。", "Walk past check-in, borrow a racket and take your place in the service court. Step back for a high clear and recover to the centre after the return. Play another round or return the racket before you leave."]},
-  {"name": ["邵逸夫体育馆", "Shaw Sports Hall"], "photo": "shaw", "time": 110, "media": ["shaw"], "note": ["先站在罚球线试投，再挪到侧翼。篮板的角度变了，出手时机也得跟着调。等投篮条进入绿区再松手，看看这一球是擦板入筐，还是弹到队友面前。", "Try a free throw, then step out to the wing. Watch how the angle to the backboard changes. Release in the green zone and see whether the shot banks in or leaves a rebound for a teammate."]},
-  {"name": ["X 座室内足球", "Block X futsal"], "photo": "pitch", "time": 121, "media": ["pitch"], "note": ["从二楼栏杆边能看清整块五人制球场。下场后，视野一下子窄了。先看队友的位置，再带球吸引防守，等边路空出来就把球分过去。", "From the upstairs railing the whole futsal court fits in view. At pitch level there is much less to see. Check where your teammates are, draw a defender in and pass wide as the space opens up."]},
-  {"name": ["室内泳池 · 障碍挑战", "Indoor obstacle swim"], "photo": "dive", "time": 147, "media": ["dive"], "note": ["在水面上能看清下一道障碍，却不一定看得见下面的空隙。先侧移避开漂浮物，靠近横杆时下潜，从底下穿过去，再浮上来找下一条路线。", "From the surface you can spot the next obstacle but not always the gap underneath. Dodge the floats, dive just before the crossbar and come up on the other side to plan your next move."]}
+  {"name": ["红磡天桥", "Hung Hom footbridge"], "photo": "campus", "media": ["vista-day", "vista-gold", "vista-rain"], "note": ["从红磡站出来，跟着桥下的车流走一段。先看天桥尽头那排红砖楼，再切到日落，同一排窗户会映出一条金边。下雨时，顺着有盖的一侧就能一路走进校园。", "Follow the traffic beneath the footbridge from Hung Hom Station. At sunset, the windows at the far end pick up a thin band of gold. In the rain, the covered side leads all the way to campus."]},
+  {"name": ["赛马会创新楼", "Innovation Tower"], "photo": "tower", "media": ["spire-day", "spire-gold", "spire-rain"], "note": ["在红砖楼之间找那道白色的弧线。白天能看清一层层向外伸出的楼板，傍晚转角先亮起来。顺着外墙的绳索往上爬，翻过最后一道边沿，就能看见维港。", "Look for a white curve among the brick buildings. Daylight reveals the overhanging floors. At dusk the corners catch the last of the sun. Follow the rope over the final ledge for a view of Victoria Harbour."]},
+  {"name": ["中央草坪", "Central lawn"], "photo": "lawn", "media": ["quad-day", "quad-gold", "quad-rain"], "note": ["从旁边的连廊看，中央草坪只是一块安静的空地。走进草地开始躲避球，四周都有来球。退到边线能多看见几个方向，留给自己躲闪的距离也更短。", "The central lawn looks quiet from the walkway. Start a dodgeball round and balls come in from every side. From the edge you can see more of the field, but you have less room to dodge."]},
+  {"name": ["室外泳池", "Outdoor pool"], "photo": "pool", "media": ["lap", "lap-gold", "lap-rain"], "note": ["天气一变，最先看出区别的是水面。黄昏时，楼影横过整条泳道。雨点打散倒影后，可以沿着浮标找准方向，赶在小黄鸭游出射程前抛出手里的圈。", "The changing light is easiest to see on the water. At dusk a building’s shadow stretches across the lanes. When rain breaks up its reflection, use the lane ropes to line up a throw before a duck swims out of reach."]},
+  {"name": ["校园俯瞰", "Campus from above"], "photo": "bird", "media": ["bird-day", "bird-gold", "bird-rain"], "note": ["把视线从正门移到屋顶上方，找找白色的创新楼、中央草坪和室外泳池。从地面走过去要转好几次弯，在空中却一眼就能看清它们之间的距离。", "Look beyond the main entrance for the white tower, central lawn and outdoor pool. On foot it takes several turns to get from one to the next. From the rooftops you can see how close they are."]},
+  {"name": ["文康大楼", "Communal Building"], "photo": "stairs", "media": ["hallcourt"], "note": ["从检录处往里走，借一把球拍，站进发球区。接高远球时先往后退一点，回球后尽快回到中场。想再打一局可以直接重开，离开球馆前记得还拍。", "Walk past check-in, borrow a racket and take your place in the service court. Step back for a high clear and recover to the centre after the return. Play another round or return the racket before you leave."]},
+  {"name": ["邵逸夫体育馆", "Shaw Sports Hall"], "photo": "shaw", "media": ["shaw"], "note": ["先站在罚球线试投，再挪到侧翼。篮板的角度变了，出手时机也得跟着调。等投篮条进入绿区再松手，看看这一球是擦板入筐，还是弹到队友面前。", "Try a free throw, then step out to the wing. Watch how the angle to the backboard changes. Release in the green zone and see whether the shot banks in or leaves a rebound for a teammate."]},
+  {"name": ["X 座室内足球", "Block X futsal"], "photo": "pitch", "media": ["pitch"], "note": ["从二楼栏杆边能看清整块五人制球场。下场后，视野一下子窄了。先看队友的位置，再带球吸引防守，等边路空出来就把球分过去。", "From the upstairs railing the whole futsal court fits in view. At pitch level there is much less to see. Check where your teammates are, draw a defender in and pass wide as the space opens up."]},
+  {"name": ["室内泳池 · 障碍挑战", "Indoor obstacle swim"], "photo": "dive", "media": ["dive"], "note": ["在水面上能看清下一道障碍，却不一定看得见下面的空隙。先侧移避开漂浮物，靠近横杆时下潜，从底下穿过去，再浮上来找下一条路线。", "From the surface you can spot the next obstacle but not always the gap underneath. Dodge the floats, dive just before the crossbar and come up on the other side to plan your next move."]},
+  {"name": ["玻璃广场舞台", "Glass Plaza stage"], "photo": "stage", "media": ["showtime"], "note": ["雨天或入夜后，广场上会亮起一个光圈。走进去选一首曲子，短音点按，长音按住。连着踩准几拍，再看灯光怎么沿着舞台铺开。", "At night or in the rain, step into the circle of light on the plaza. Pick a track, tap short notes and hold the long ones. Keep a streak going to see the lights spread across the stage."]}
 ];
-const stops=all(".route button"), screenLink=$(".screen"), cover=$(".panorama img");
+const stops=all(".route button"), cover=$(".panorama img");
 const intro=$("#intro"), pano=$(".panorama"), views=all(".season [data-view]");
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const twoDigits=n=>String(n).padStart(2,"0");
@@ -251,7 +279,9 @@ if("IntersectionObserver" in window){
 }
 for(const box of all("dialog")) box.addEventListener("close",syncReel);
 function chooseStop(index){
-  stopIndex=(index+tour.length)%tour.length;
+  stopIndex=Math.min(tour.length-1,Math.max(0,index));
+  $("#backStop").disabled=stopIndex===0;
+  $("#nextStop").disabled=stopIndex===tour.length-1;
   index=stopIndex;
   const strip=$("#stops"),active=stops[index];
   const offset=active.getBoundingClientRect().left-strip.getBoundingClientRect().left;
@@ -264,22 +294,17 @@ function chooseStop(index){
   $("#stop-index").textContent=twoDigits(index+1)+" / "+twoDigits(tour.length);
   $("#memo").textContent=say(...stop.note);
   $("#station").textContent=say(...stop.name);
-  const timing=[Math.floor(stop.time/60),stop.time%60].map(twoDigits).join(":");
-  $(".duration").textContent=index?timing:"02:55";
-  screenLink.dataset.time=stop.time;
-  screenLink.href="assets/campus-film.mp4?v=10"+(index?"#t="+stop.time:"");
-  screenLink.setAttribute("aria-label",index?say("播放"+stop.name[0]+"片段","Play from "+stop.name[1]):say("播放完整演示片","Play the full film"));
   views.forEach((button,i)=>{
     button.hidden=!outdoor;
     button.setAttribute("aria-pressed",String(i===light));
   });
   pano.dataset.view=shot;
-  const src="assets/"+media+".mp4";
+  const src="assets/"+media+".mp4?v=12";
   if(src!==reel){
     intro.pause();
     intro.classList.remove("ready");
     reel=src;
-    cover.src="assets/"+media+".jpg";
+    cover.src="assets/"+media+".jpg?v=12";
     if(!allowReel()){
       intro.removeAttribute("src");
       intro.load();
@@ -463,36 +488,38 @@ lang.addEventListener("click",()=>{
 
 // Keep the gallery independent of the film. Load full-size photos on demand.
 const locations=[
-  ["bird-day", "校园俯瞰", "Campus from above", "从桥头升到屋顶上方，能看清车站、红砖楼和正门之间的步行路线。", "Rise above the bridge to trace the walking route from the station past the red brick buildings to the main entrance."],
-  ["visit-metropolis", "红磡站外", "Hung Hom", "从红磡站出来，先看车流，再找横跨车道的天桥。桥那头，红砖楼之间露出的路口就是进校园的方向。", "Outside Hung Hom Station, look across the traffic for the footbridge. The gap between the brick buildings at the far end marks the way onto campus."],
-  ["vista-gold", "红磡天桥", "Footbridge", "傍晚过桥，右手边的玻璃开始反光。走到桥中间回头，正好能看见车站和脚下的几条车道。", "At dusk the glass on the right catches the sun. Turn around halfway across the bridge to see the station and the traffic below."],
-  ["visit-pq", "P / Q 座", "Blocks P & Q", "在天桥尽头沿 P、Q 座的路牌走到广场。亮起的落点有高有低，先看好下一步再起跳。", "Follow the signs for Blocks P and Q into the plaza. The lit landing spots vary in height, so pick the next one before you jump."],
-  ["visit-gate", "畅运道正门", "Main entrance", "正门的楼梯最适合拿来练滑板。走路时只会看一眼的台阶，站上板以后得一边看坡度，一边找下一个圈。", "On foot I barely notice these steps. Put a skateboard under me and I have to read the slope while lining up the next ring."],
-  ["tour-alumni", "A 座校友荟", "Alumni Atrium", "上正门大阶梯左转进 A 座。顺着展画走，紫色长椅就藏在转角。", "Turn left at the top of the main steps. Follow the prints around the corner to the violet bench in Block A."],
-  ["tour-bcdoors", "B/C 教学区", "Blocks B and C", "穿过红砖长廊，找一对共用红色门框的玻璃门。两条过道都通向讲堂。", "Look for two glass doors under one red frame along the brick corridor. Both aisles lead to the lecture theatre."],
-  ["tour-bcfront", "BC203 演讲厅", "BC203 Lecture Theatre", "从后排往前看，投影幕把两块黑板隔开。沿桌边走到讲台，再回头看整排蓝色座椅。", "The screen sits between two blackboards. Walk down to the lectern and turn around to see the rows of blue seats."],
-  ["tour-junction", "竹园广场", "Bamboo Court", "从教学楼出来，沿花坛走进有盖广场。白柱之间能看见对面的红砖楼。", "Step out of the teaching block and follow the planters through the covered court. The red brick wings appear between its white columns."],
-  ["visit-green", "U Garden", "U Garden", "黄铜门框和双扇玻璃门后面是 U Garden。餐厅暂未开放，从门外能看到里面的桌椅。", "Behind the brass frame and double glass doors is U Garden. The restaurant is closed, but the tables are visible through the glass."],
-  ["visit-lawn", "中央草坪", "Central lawn", "站在草地中央，退路最多，也最容易被来球包围。先侧身让过第一颗球，落脚前看一眼斜后方。", "At midfield there is room to dodge in any direction. Slip past the first ball and check over your shoulder before committing to a second step."],
-  ["tour-lower2", "下沉草坪", "Sunken lawn", "沿大阶梯走到草坪，橙线旁的小圆负责介绍变线躲避球。别贴着墙站，球还会弹回来。", "Take the broad steps down to the grass. Yuan waits by the orange line. Leave room to dodge the rebound."],
-  ["visit-court", "钟楼广场", "Clock tower", "沿钟楼往连廊走几步，雨声还在，脚下溅起的水声却停了。走出屋檐，能听见鞋底重新踩上湿地。", "Take a few steps from the clock tower into the arcade. You can still hear the rain, but the splashing stops until you step out from under the roof."],
-  ["visit-lib", "包玉刚图书馆", "Library", "机器人钻进书架间的小路，到了转角就看不见了。记住它经过的书架编号，换一条走道去前面堵它。", "The robot disappears around the end of a shelf. Check the shelf number and cut through the next aisle to intercept it."],
-  ["spire-gold", "创新楼", "Innovation Tower", "最后几米，视野里几乎只剩下白色外墙。翻过天台边沿，维港和两岸的楼群才一起出现。", "For the last few metres all you can see is the white facade. Pull over the roof edge and the harbour opens up between the two skylines."],
-  ["tour-garage2", "创新楼下层工坊", "Design workshops", "从创新楼下沉庭院沿遮棚走，工坊的窗户排在一侧。走到尽头，楼梯又把人带回平台。", "Under the tower, workshop windows line the covered path. Take the stairs at the far end back to the podium."],
-  ["stage", "玻璃广场", "Glass Plaza", "白天可以从广场穿过去。下雨或入夜再来，同一块地方会亮起舞台。站上去跟着节拍跳，平时路过的看台就有了用处。", "Walk straight through in daylight. Come back at night or in the rain and the plaza lights up for a rhythm game. The steps along the edge become the audience seats."],
-  ["hallcourt", "文康大楼", "Communal Building", "沿楼梯下到球馆，经过检录处，在门口借拍。对手会等你发球。比赛结束后，回到入口把球拍放回原位。", "Follow the stairs down to check-in and pick up a racket by the entrance. Your opponent waits for the serve. Return the racket on the way out."],
-  ["tour-cbsteps", "文康楼梯厅", "Communal Building stairs", "同一个转角，两条楼梯。向上去三楼食堂，沿 SH2 的牌子往下走就到体育馆。", "Two staircases share the landing. Go up for the canteen or follow the SH2 sign downstairs to the sports hall."],
-  ["tour-sh2c", "地下羽毛球馆 · SH2", "Underground courts · SH2", "过闸后再下几段楼梯，才看到一排羽毛球场。10 号场练接发，11 号场可以和对手打一局。", "Beyond the gate, another flight leads down to the courts. Practise returns on Court 10 or play a match on Court 11."],
-  ["tour-vault", "VA 中庭", "U Atrium", "从便利店门口抬头看，树冠正对着采光顶。沿着长桌走，另一头通往售卖机走廊。", "Look up from the convenience store. The tree reaches toward the skylight, and the long tables lead to the vending machines."],
-  ["tour-entry", "邵逸夫体育馆接待处", "Shaw reception", "从 VA 下楼，在球馆闸机旁找接待窗。窗台上的话筒和刷卡器都能凑近看。", "Downstairs by the gates, look through the reception window. A microphone and card reader sit on the ledge."],
-  ["visit-hoop", "邵逸夫体育馆", "Shaw Sports Hall", "从底角运球到侧翼，篮板在视野里慢慢转正。起跳后留意投篮条，指针进入绿区就可以松手。", "Dribble out of the corner and watch the backboard come into view. Jump and release as the marker enters the green zone."],
-  ["visit-roof", "天台球场", "Rooftop court", "围网里是网球场，围网外是整排楼群。傍晚发球，抛起来的球会短暂越过天际线。", "A mesh fence separates the rooftop court from the skyline. Toss the ball for a serve at dusk and it briefly clears the buildings."],
-  ["lap", "室外泳池", "Outdoor pool", "浮标把水面分成一条条泳道。看小黄鸭游过一条泳道要多久，朝它前面一点抛圈。", "Use the lane ropes to judge how fast the duck is swimming. Aim a little ahead so the ring and the duck arrive together."],
-  ["visit-driver", "地下车道", "Kart tunnel", "地下车道连着 VA 和 X 座。两头都能上车，选好方向，沿着车道穿过弯道，开到另一边下车。", "The tunnel links Blocks VA and X. Pick up a kart at either end, follow the bends and get out at the opposite end."],
-  ["visit-futsal", "X 座体育中心", "Block X", "下楼梯时，墙挡着球场。转出楼梯间，视线越过二层横栏，整片木地板才出现。再下一层，就能从看球的人变成上场的人。", "A wall screens the court on the stairs. Turn onto the gallery and the whole floor opens up beyond one long rail. Another flight takes you from spectator to player."],
-  ["visit-indoor", "室内泳池", "Indoor pool", "在水面上换道躲鸭，遇到横在前面的障碍就潜下去。相同的五十米泳道，加入深度以后，多了一条从下方绕过去的路。", "Switch lanes around the ducks, then dive under a barrier. Adding depth gives a familiar fifty-metre lane another route."],
-  ["tour-xroof", "X 座屋顶花园", "Block X roof garden", "出了天桥沿平台上楼。走到花坛边，回头还能看见咖啡店和身后的连廊。", "Climb from the footbridge to the terrace. Look back from the planter toward the café and the covered walkway."],
-  ["visit-nightbridge", "天桥夜景", "Bridge at night", "夜里从校园往车站走，栏杆上的灯一路延伸到站口。走到中间回头，能看见天桥另一端的红砖楼群。", "On the walk back, the rail lights lead to the station. Turn around halfway to see the brick buildings at the campus end of the bridge."]
+  ["bird-day", "校园俯瞰", "Campus from above"],
+  ["visit-station", "红磡站大堂", "Hung Hom concourse"],
+  ["visit-metropolis", "红磡站外", "Hung Hom"],
+  ["vista-gold", "红磡天桥", "Footbridge"],
+  ["visit-passage", "天桥内侧", "Inside the footbridge"],
+  ["visit-pq", "P / Q 座", "Blocks P & Q"],
+  ["visit-gate", "畅运道正门", "Main entrance"],
+  ["tour-alumni", "A 座校友荟", "Alumni Atrium"],
+  ["tour-bcdoors", "B/C 教学区", "Blocks B and C"],
+  ["tour-bcfront", "BC203 演讲厅", "BC203 Lecture Theatre"],
+  ["tour-junction", "竹园广场", "Bamboo Court"],
+  ["visit-green", "U Garden", "U Garden"],
+  ["visit-lawn", "中央草坪", "Central lawn"],
+  ["tour-lower2", "下沉草坪", "Sunken lawn"],
+  ["visit-court", "钟楼广场", "Clock tower"],
+  ["visit-lib", "包玉刚图书馆", "Library"],
+  ["spire-gold", "创新楼", "Innovation Tower"],
+  ["tour-garage2", "创新楼下层工坊", "Design workshops"],
+  ["hallcourt", "文康大楼", "Communal Building"],
+  ["tour-cbsteps", "文康楼梯厅", "Communal Building stairs"],
+  ["tour-sh2c", "地下羽毛球馆 · SH2", "Underground courts · SH2"],
+  ["tour-vault", "VA 中庭", "VA Atrium"],
+  ["tour-entry", "邵逸夫体育馆接待处", "Shaw reception"],
+  ["visit-hoop", "邵逸夫体育馆", "Shaw Sports Hall"],
+  ["visit-roof", "天台球场", "Rooftop court"],
+  ["lap", "室外泳池", "Outdoor pool"],
+  ["visit-driver", "地下车道", "Kart tunnel"],
+  ["visit-futsal", "X 座体育中心", "Block X"],
+  ["visit-indoor", "室内泳池", "Indoor pool"],
+  ["tour-xroof", "X 座屋顶花园", "Block X roof garden"],
+  ["visit-nightbridge", "天桥夜景", "Bridge at night"],
+  ["showtime", "玻璃广场", "Glass Plaza"]
 ];
 const album=$("#album"), sheets=$("#locations");
 let focusStop=0;
@@ -504,23 +531,63 @@ for(const [i, [asset,zh,en]] of locations.entries()){
   image.alt="";
   image.loading="lazy";
   image.decoding="async";
-  image.src="assets/thumb-"+asset+".webp";
+  image.src="assets/thumb-"+asset+".webp?v=12";
   const name=document.createElement("span");
   name.textContent=say(zh,en);
   name.dataset.en=en;
   name.dataset.zh=zh;
   button.append(image,name);
-  button.addEventListener("click",()=>{showPlace(i);openDialog(album)});
+  button.addEventListener("click",()=>openPhoto(i,button));
   sheets.append(button);
 }
+let closingPhoto=false, photoMotion;
+function openPhoto(i,source){
+  showPlace(i);
+  openDialog(album);
+  if(motion.matches)return;
+  const box=source.getBoundingClientRect(), view=album.getBoundingClientRect();
+  const x=box.left+box.width/2-view.left-view.width/2;
+  const y=box.top+box.height/2-view.top-view.height/2;
+  album.style.setProperty("--entry-x",x*.16+"px");
+  album.style.setProperty("--entry-y",y*.16+"px");
+  photoMotion=album.animate([
+    {opacity:.1,transform:"translate(var(--entry-x),var(--entry-y)) scale(.84)"},
+    {opacity:1,transform:"none"}
+  ],{duration:305,easing:"cubic-bezier(.19,.8,.22,1)"});
+}
+async function closePhoto(){
+  if(closingPhoto)return;
+  closingPhoto=true;
+  photoMotion?.cancel();
+  album.classList.add("leaving");
+  const fx=album.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translate(var(--entry-x),var(--entry-y)) scale(.91)"}],
+    {duration:185,fill:"forwards",easing:"ease-in"});
+  try{await fx.finished;}catch{}
+  album.close();
+  fx.cancel();
+  album.classList.remove("leaving");
+  closingPhoto=false;
+}
+album.addEventListener("cancel",event=>{event.preventDefault();dismissDialog(album)});
 function showPlace(i){
-  focusStop=(i+locations.length)%locations.length;
-  const [asset,zh,en,cnMemo,enMemo]=locations[focusStop];
-  $("#albumPhoto").src="assets/"+asset+".jpg";
-  $("#albumPhoto").alt=say(zh,en);
-  $("#albumName").textContent=say(zh,en);
-  $("#albumIndex").textContent=twoDigits(focusStop+1)+" / "+twoDigits(locations.length);
-  $("#albumNote").textContent=say(cnMemo,enMemo);
+  if(i<0 || i>=locations.length || closingPhoto)return;
+  const direction=Math.sign(i-focusStop);
+  focusStop=i;
+  const [asset,zh,en]=locations[i];
+  const photo=$("#albumPhoto");
+  photo.src="assets/"+asset+".jpg?v=12";
+  photo.alt=say(zh,en);
+  $("#albumName").textContent=photo.alt;
+  $("#albumIndex").textContent=twoDigits(i+1)+" / "+twoDigits(locations.length);
+  const prev=$("#albumBack"),next=$("#albumNext");
+  prev.disabled=i===0;
+  next.disabled=i===locations.length-1;
+  if(!album.open)return;
+  if(prev.disabled||next.disabled)(prev.disabled?next:prev).focus({preventScroll:true});
+  if(!motion.matches){
+    photo.getAnimations().forEach(fx=>fx.cancel());
+    photo.animate([{opacity:.4,transform:"translateX("+(direction*15)+"px)"},{opacity:1,transform:"none"}],{duration:215,easing:"ease-out"});
+  }
 }
 $("#albumNext").addEventListener("click",()=>showPlace(focusStop+1));
 $("#albumBack").addEventListener("click",()=>showPlace(focusStop-1));

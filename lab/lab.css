@@ -36,7 +36,7 @@ header :is(a,button):hover{color:#ff875b}
   .encounters a{display:flex;flex-direction:column;overflow:hidden;border:1px solid #485157;border-radius:18px;background:#161f24;transition:border-color .2s}
   .encounters a:nth-child(2){--heat:#83e3dc}
   .viewfinder{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b1014}
-  .viewfinder img{display:block;width:100%;height:100%;object-fit:cover;scale:2.55;transition:transform .4s ease}
+  .viewfinder img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
   .viewfinder .mono{position:absolute;top:6%;left:4%;padding:3px 8px;background:#0b1014d9;font-size:12px;color:var(--heat);border-left:2px solid currentColor;line-height:1.4}
   .enter-room{gap:15px;flex:1;padding:clamp(15px,1.65vw,24px)}
   .enter-room h3{font-size:clamp(22px,2vw,28px);line-height:1.22;letter-spacing:-.025em}
@@ -47,7 +47,22 @@ header :is(a,button):hover{color:#ff875b}
   .encounters a:is(:hover,:focus-visible) .icon{transform:translateX(3px)}
   .encounters a:is(:hover,:focus-visible) img{transform:scale(1.045)}
   .lab-note{margin-top:20px;gap:8px 24px;flex-wrap:wrap;font-size:14px;color:#b4c0c5}
-  .lab-note span:first-child{color:#ffc39c}
+  [data-room="crawler"] .viewfinder img{scale:2.55}
+  .lab-note{border-top:1px solid #eec18d30;padding:17px 0;line-height:1.6}
+  .caution,.caution>span,.spec{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+  .caution{flex-wrap:nowrap}
+  .caution svg{width:19px;height:19px;color:#f8ad78}
+  .caution b{letter-spacing:.06em;color:#ffc08c;font-size:.95em}
+  .caution span span{color:#e2d5c9}
+  .spec{gap:6px}
+  .spec strong{color:#a4e4da;font-weight:500;letter-spacing:.03em}
+  .spec i{width:4px;height:4px;background:#89a8a6;margin:0 8px;transform:rotate(45deg)}
+  @media(max-width:720px){
+    .lab-note{gap:11px;align-items:flex-start}
+    .spec{padding-left:31px}
+    .caution{align-items:flex-start}
+    .caution svg{margin-top:1px}
+  }
   @media(max-width:850px){
     .containment{--art:920px}
     .lab-title{flex-direction:column;align-items:stretch;gap:15px;padding:180px 0 18px}

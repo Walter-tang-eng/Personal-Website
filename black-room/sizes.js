@@ -1,1 +1,1 @@
-window.ROOM_BYTES={"core.wasm": 39514754, "core.pck": 24119976};
+window.ROOM_BYTES={"core.wasm": 39514754, "core.pck": 24120296};

@@ -75,8 +75,8 @@ aside h3{font:800 60px/1 Arial;letter-spacing:-.08em}
 aside h3 span{color:var(--orange)}
 aside p{font-size:17px;margin:10px 0 5px}
 aside a{color:#abbeff;gap:6px;width:fit-content}
-.email{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;color:#d4dfff;font-size:15px;padding:7px 14px;border:1px solid #a9baff80;border-radius:99px}
-.email:is(:hover,:focus-visible){color:#111527;background:#ffdc65;border-color:#ffdc65}
+.email{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:none;display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;color:#d4dfff;font-size:15px;padding:7px 14px;border:1px solid #a9baff80;border-radius:99px}
+.email:is(:hover,:active,:focus-visible){color:#111527;background:#ffdc65;border-color:#ffdc65}
 .email:focus-visible{outline:2px solid white;outline-offset:4px}
 @media print{.email{display:none}}
 aside a:hover,.notes a:hover{text-decoration:underline}
@@ -170,13 +170,13 @@ html:has(dialog[open]){overflow:hidden}
   .hero{--sun:#ffdc65;background:#111624;isolation:isolate;position:relative;color:#fff}
   .panorama,.panorama img,.panorama video,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .panorama{overflow:hidden;z-index:-1}
-  .panorama img,.panorama video{object-fit:cover;object-position:63% center;filter:saturate(1.22) contrast(1.13)}
+  .panorama img,.panorama video{object-fit:cover;object-position:63% center;filter:saturate(1.08) contrast(1.02)}
   #intro{opacity:0;transition:opacity .35s}
   #intro.ready{opacity:1}
   .panorama:after{content:"";background:
-    linear-gradient(0deg,#0c1021 0%,#0d1325ed 8%,#0a102051 32%,transparent 57%),
-    linear-gradient(95deg,#0c1023e8 0%,#101627a6 32%,#10162726 60%,#0c102305 89%),
-    linear-gradient(180deg,#0f1327a8,transparent 29%)}
+    linear-gradient(0deg,#0c1021 0%,#0d1325eb 7%,#0a102038 31%,transparent 51%),
+    linear-gradient(95deg,#0c1023d6 0%,#10162792 28%,#10162712 56%,transparent 78%),
+    linear-gradient(180deg,#0e1329a1,transparent 23%)}
   .foreground{display:grid;position:relative;grid-template-columns:50% 48%;justify-content:space-between;align-items:center;padding-top:clamp(148px,16vh,200px);padding-bottom:43px;min-height:min(100svh,1020px)}
   .hero .role{color:var(--sun);font-size:14px;letter-spacing:.1em}
   .hero .role i{width:8px;height:8px;box-shadow:0 0 0 4px #ffdc6526;background:var(--sun)}
@@ -197,18 +197,6 @@ html:has(dialog[open]){overflow:hidden}
   #speech{position:absolute;right:2%;bottom:110%;font-weight:600;font-size:14px;line-height:1.45;max-width:min(245px,86%);padding:10px 15px;border-radius:17px 17px 2px 17px;background:#fff;color:var(--ink);z-index:2;pointer-events:none;box-shadow:0 3px 16px #10131f16}
   #speech:empty{display:none}
   .bio:has(#speech:not(:empty)) .role{visibility:hidden}
-  .showcase{display:flex;justify-content:center}
-  .cabinet{display:flex;align-items:center;flex-direction:column;gap:12px}
-  .screen{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(111px,11vw,154px);aspect-ratio:1;color:var(--ink);background:var(--sun);border-radius:50%;box-shadow:0 3px 28px #12182c2b;transform:rotate(-9deg);transition:transform .3s}
-  .screen:before{content:"";position:absolute;inset:-9%;border:1px solid #ffffff8a;border-radius:50%;z-index:-1;transition:transform .3s}
-  .screen:hover{transform:rotate(8deg) scale(1.05)}
-  .screen:hover:before{transform:scale(1.1)}
-  .ring{position:absolute;width:100%;font:700 11px Arial;letter-spacing:.145em}
-  .play-circle{display:grid;place-items:center;background:var(--ink);color:white;border-radius:50%;width:63%;aspect-ratio:1;transform:rotate(9deg);transition:transform .3s}
-  .play-circle .icon{width:37%;height:37%;margin-left:5%}
-  .screen:hover .play-circle{transform:rotate(-8deg)}
-  .station-caption{display:flex;align-items:center;font-size:14px;line-height:1.4;font-weight:600;gap:12px;color:white;background:#111527c9;backdrop-filter:blur(7px);padding:5px 12px;border-radius:40px;margin-top:14px}
-  .duration{color:var(--sun);font-size:13px}
   .season:not([hidden]){position:absolute;top:110px;right:0;display:flex;align-items:center;border-radius:40px;background:#0d132789;backdrop-filter:blur(15px);padding:4px}
   .season button{display:flex;gap:6px;align-items:center;justify-content:center;font-size:13px;font-weight:600;padding:7px 13px;border-radius:32px;transition:background .2s}
   .season button:hover{background:#ffffff2f}
@@ -275,7 +263,6 @@ html:has(dialog[open]){overflow:hidden}
   @media(max-width:630px){
     .foreground{display:block;padding-top:151px}.language{padding-left:0}
     .season:not([hidden]){top:90px}
-    .showcase{position:absolute;top:183px;right:2%}
     .bio h2{font-size:clamp(25px,6.5vw,32px)}
     .bio p{font-size:15px;max-width:97%;line-height:1.7}
     .hero .role{font-size:12px}
@@ -285,9 +272,7 @@ html:has(dialog[open]){overflow:hidden}
     #speech{right:auto;left:0;bottom:110%;max-width:min(270px,74vw)}
     .buddy:hover,.buddy:focus-visible{transform:rotate(-7deg)}
     .panorama img,.panorama video{height:72%;object-position:center}
-    .panorama:after{background:linear-gradient(0deg,#0c1021 0%,#0c1021 28%,#0f152acc 44%,#10152511 74%,#0b0f25a6 100%),linear-gradient(90deg,#060a24a6,transparent 92%)}
-    .screen{width:clamp(49px,14.5vw,82px)}
-    .station-caption{display:none}
+    .panorama:after{background:linear-gradient(0deg,#0c1021 0%,#0c1021 28%,#0f152abb 41%,#10152515 70%,#0b0f258c 100%),linear-gradient(90deg,#060a24a6,transparent 92%)}
     .itinerary:not([hidden]){margin-top:28px;gap:18px}
     .route button{font-size:12px}.route img{border-radius:5px;aspect-ratio:4/3;object-fit:cover}
     .route:lang(en) button{font-size:11px} .route button span{min-width:0}
@@ -388,8 +373,7 @@ html:has(dialog[open]){overflow:hidden}
   #album{width:min(94%,1080px);box-shadow:0 20px 120px #0007}
   #albumIndex{margin-left:auto}
   #album .close{margin-left:10px}
-  #albumPhoto{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:58svh;background:#090d1a}
-  #albumNote{padding:18px 25px 0;line-height:1.75;color:#e4e8f2;max-width:87ch}
+  #albumPhoto{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:calc(91svh - 150px);background:#090d1a}
   .album-nav{display:flex;justify-content:space-between;padding:15px 22px 22px;gap:8px}
   .album-nav button{min-height:44px;min-width:55px;border-radius:26px;background:#ffffff15;font-size:23px}
   .album-nav button:hover{background:#ffffff30}
@@ -397,7 +381,7 @@ html:has(dialog[open]){overflow:hidden}
   #intro{transition:opacity .32s}
   #intro:not(.ready){transition:none}
   .season button[data-view]{min-height:33px}
-  .panorama[data-view="rain"] video,.panorama[data-view="rain"] img{filter:contrast(1.16) saturate(1.17) brightness(1.12)}
+  .panorama[data-view="rain"] video,.panorama[data-view="rain"] img{filter:contrast(1.025) saturate(1.1) brightness(1.12)}
   .chapter-grid .clip img{aspect-ratio:16/9;object-fit:cover}
   @media(min-width:861px){
     .cv-grid aside{align-self:start;position:sticky;top:50px}
@@ -414,7 +398,6 @@ html:has(dialog[open]){overflow:hidden}
     #locations button{aspect-ratio:1.45}
     #locations button span{inset:auto 8px 8px;font-size:13px}
     .atlas>p{font-size:14px}
-    #albumNote{font-size:15px;padding:16px 16px 0}
     #album .bar{padding-left:15px}
     .album-nav{padding:14px 15px 16px}
     #album .bar h2{font-size:16px}
@@ -453,4 +436,25 @@ html:has(dialog[open]){overflow:hidden}
     #speech::before{font-size:10px}
     #speech::after{top:-6px;right:15%;transform:rotate(-45deg)}
   }
+}
+
+.scene-list[hidden]{display:none}
+#station{font-weight:500;color:#ffde83}
+#station:before{content:"/";color:#ffffff80;margin-right:9px}
+#copyEmail{background:#ffdf80;color:#12172a;border-color:transparent}
+#copyEmail:is(:hover,:focus-visible,:active){background:#ffedaf;color:#101527;box-shadow:0 0 0 3px #ffdf8040}
+#copyEmail>*{pointer-events:none}
+#toast{z-index:7}
+#album{overflow-x:hidden;overscroll-behavior:contain}
+.album-nav button:disabled,.route-arrow:disabled{visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  #album[open]::backdrop{animation:album-in .26s ease-out both}
+  #album[open].leaving::backdrop{animation:album-out .185s ease-in both}
+  @keyframes album-in{from{opacity:0}to{opacity:1}}
+  @keyframes album-out{from{opacity:1}to{opacity:0}}
+}
+@media(max-width:680px){
+  #station{font-size:13px}
+  .station-entry h3{flex-wrap:wrap;gap:5px}
+  #albumName{font-size:15px}
 }

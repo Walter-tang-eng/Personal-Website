@@ -6,8 +6,10 @@
   <meta name="theme-color" content="#0b1014">
   <title>黑屋 · Walter</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="lab.css?v=10">
-  <script defer src="lab.js?v=10"></script>
+  <link rel="stylesheet" href="lab.css?v=12">
+  <script defer src="lab.js?v=12"></script>
+  <link rel="stylesheet" href="../music.css?v=12">
+  <script defer src="../music.js?v=12"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -15,9 +17,14 @@
   <symbol id="next" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
 </svg>
 <header class="width">
-  <a id="back" href="../?lang=zh&amp;v=10"><svg class="icon" aria-hidden="true"><use href="#next"/></svg><span data-en="Back to portfolio">返回作品集</span></a>
-  <button class="language" type="button" aria-label="Switch to English">EN</button>
+  <a id="back" href="../?lang=zh&amp;v=12"><svg class="icon" aria-hidden="true"><use href="#next"/></svg><span data-en="Back to portfolio">返回作品集</span></a>
+  <button type="button" class="music" id="music" hidden aria-pressed="false">
+      <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="music-label">音乐</span>
+    </button>
+    <button class="language" type="button" aria-label="Switch to English">EN</button>
 </header>
+<audio id="score" preload="none" loop src="../assets/fool-loop.mp3?v=12"></audio>
 <main id="lab" class="containment" aria-labelledby="lab-heading">
   <div class="width">
     <div class="lab-title">
@@ -32,9 +39,9 @@
       </button>
     </div>
     <div class="encounters">
-      <a data-room="mad" href="../black-room/?lang=zh&amp;target=mad&amp;v=10">
+      <a data-room="mad" href="../black-room/?lang=zh&amp;target=mad&amp;v=12">
         <div class="viewfinder">
-          <img loading="lazy" decoding="async" src="../assets/black-room-mad.jpg?v=10" width="1440" height="810" alt="">
+          <img loading="lazy" decoding="async" src="../assets/black-room-mad.jpg?v=12" width="1920" height="1080" alt="">
           <span class="mono">CAM 01</span>
         </div>
         <div class="enter-room">
@@ -42,9 +49,9 @@
           <span><span data-en="Play">进入</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
         </div>
       </a>
-      <a data-room="crawler" href="../black-room/?lang=zh&amp;target=crawler&amp;v=10">
+      <a data-room="crawler" href="../black-room/?lang=zh&amp;target=crawler&amp;v=12">
         <div class="viewfinder">
-          <img loading="lazy" decoding="async" src="../assets/black-room-crawler.jpg?v=10" width="1440" height="810" alt="">
+          <img loading="lazy" decoding="async" src="../assets/black-room-crawler.jpg?v=12" width="1440" height="810" alt="">
           <span class="mono">CAM 02</span>
         </div>
         <div class="enter-room">
@@ -53,10 +60,13 @@
         </div>
       </a>
     </div>
-    <div class="lab-note">
-      <span data-en="Horror · Blood, dismemberment and sudden attacks">恐怖内容 · 含血腥、肢解和突然袭击</span>
-      <span data-en="Keyboard &amp; mouse or touch · About 64 MB on first launch">键鼠或触屏操作 · 首次进入加载约 64 MB</span>
-    </div>
+    <footer class="lab-note">
+      <div class="caution">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2 23 21H1Z"/><path stroke-linecap="round" d="M12 9v5m0 3v.1"/></svg>
+        <span><b data-en="Before you enter">入场须知</b><span data-en="Blood, dismemberment and jump scares.">含血腥、肢解与突然惊吓</span></span>
+      </div>
+      <div class="spec"><span data-en="Keyboard &amp; mouse or touch">键鼠或触屏</span><i aria-hidden="true"></i><span data-en="First load">首次加载</span><strong class="mono">≈ 64 MB</strong></div>
+    </footer>
   </div>
 </main>
 </body>
