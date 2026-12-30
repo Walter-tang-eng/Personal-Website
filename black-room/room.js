@@ -14,14 +14,14 @@ function text(){
  document.documentElement.lang=t('zh-Hans','en');
  $('language').textContent=t('EN','中文');
  document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=t(el.dataset.zh,el.dataset.en)});
- $('back').href='../?lang='+t('zh','en')+'&v=9';
+ $('back').href='../?lang='+t('zh','en')+'&v=10';
  $('pause').setAttribute('aria-label',t('暂停','Pause'));
- $('title').textContent=last?.dead?t('失联','Signal lost'):started?t('暂停','Paused'):t('黑屋','Black Room');
+ $('title').textContent=last?.dead?t('你已死亡','You died'):started?t('暂停','Paused'):t('黑屋','Black Room');
  $('sound').textContent=t('声音 ','Audio ')+(window.soundOn?t('开','on'):t('关','off'));
  $('sound').setAttribute('aria-pressed',window.soundOn);
  $('mad').setAttribute('aria-pressed',!window.roomCrawler);
  $('crawl').setAttribute('aria-pressed',window.roomCrawler);
- $('hint').textContent=window.roomCrawler?t('绕到铁柜后躲开视线。打断后腿可以减缓它的移动速度。','Break sight behind the cabinets. Sever a hind leg to slow the Fool.'):t('按 E 打开手电，在黑暗中找到愚者。打断手臂可以减缓它的移动速度。','Press E to find the Fool in the dark. Sever an arm to slow it down.');
+ $('hint').textContent=last?.dead?t('按 T 或点下方按钮重新开始。','Press T or use the button below to try again.'):window.roomCrawler?t('绕到铁柜后躲开视线。打断后腿可以减缓它的移动速度。','Break sight behind the cabinets. Sever a hind leg to slow the Fool.'):t('按 E 打开手电，在黑暗中找到愚者。打断手臂可以减缓它的移动速度。','Press E to find the Fool in the dark. Sever an arm to slow it down.');
  $('action').textContent=failed?t('重新加载','Retry'):ready?(last?.dead?t('重新开始','Restart'):started?t('继续','Resume'):t('进入黑屋','Enter the room')):changing?t('重置场景','Resetting'):loaded>=100?t('准备场景','Preparing scene'):t('加载三维场景','Loading 3D scene');
  $('num').textContent=ready||failed?'↗':loaded+'%';
  play.disabled=!ready&&!failed;
@@ -40,11 +40,11 @@ function say(s){
  clearTimeout(noticeTimer);$('feedback').textContent=s;
  noticeTimer=setTimeout(()=>$('feedback').textContent='',2800);
 }
-window.roomState=(hp,l,r,locked,health,ammo,weapon,lamp,reloading,dead,x,z,yaw,pitch)=>{
- const s={hp:+hp,l:+l,r:+r,locked,health:+health,ammo:+ammo,weapon,lamp,reloading,dead,x:+x,z:+z,yaw:+yaw,pitch:+pitch};
+window.roomState=(hp,l,r,locked,health,ammo,weapon,lamp,reloading,dead,x,z,yaw,pitch,stamina,exhausted)=>{
+ const s={hp:+hp,l:+l,r:+r,locked,health:+health,ammo:+ammo,weapon,lamp,reloading,dead,x:+x,z:+z,yaw:+yaw,pitch:+pitch,stamina:+stamina,exhausted};
  if(last&&s.hp<=0&&last.hp>0)say(t('目标倒下  ·  T 重置   /   Esc 换目标','Target down  ·  T reset   /   Esc change target'));
  last=s; showState(s);
- if(dead&&!window.stopped)pause();
+ if(dead&&!window.stopped&&!changing)pause();
 };
 window.frameInput=()=>{
  const k=n=>Number(keys.has(n));
@@ -112,10 +112,23 @@ function showGuide(open){
  $('help').setAttribute('aria-expanded',String(open));
  canvas.focus({preventScroll:true});
 }
+const menu=$('veil');
+let menuFx, escapeReleaseAt=-Infinity;
+function fadeMenu(entering){
+ menuFx?.cancel();
+ menu.inert=!entering;
+ menu.hidden=!entering;
+ menu.classList.toggle('leaving',!entering);
+ if(!menu.animate||reducedMotion.matches){menu.classList.remove('leaving');return}
+ menuFx=menu.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{
+  duration:entering?420:280,direction:entering?'normal':'reverse',easing:'ease-in-out'
+ });
+ menuFx.onfinish=()=>menu.classList.remove('leaving');
+}
 function pause(){
  if(!$('veil').hidden)return;
  if(!guide.inert)showGuide(false);
- window.stopped=true;resetInput();$('veil').hidden=false;$('game').hidden=true;
+ window.stopped=true;resetInput();fadeMenu(true);$('game').hidden=true;
  if(document.pointerLockElement===look)document.exitPointerLock();
  text();
  if(document.hasFocus())play.focus({preventScroll:true});
@@ -123,7 +136,7 @@ function pause(){
 function resume(){
  if(failed){location.reload();return}
  if(!ready||!window.stopped)return;
- resetInput();window.stopped=false;started=true;$('veil').hidden=true;$('game').hidden=false;
+ resetInput();window.stopped=false;fadeMenu(false);started=true;$('game').hidden=false;
  canvas.focus({preventScroll:true});
  if(last?.dead)switchRoom(window.roomCrawler);
  if(window.soundOn)wake();
@@ -147,14 +160,28 @@ $('close-guide').onclick=()=>showGuide(false);
 play.onclick=resume;
 $('mad').onclick=()=>{if(window.roomCrawler)switchRoom(false)};
 $('crawl').onclick=()=>{if(!window.roomCrawler)switchRoom(true)};
-document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==look)pause()});
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==look && menu.hidden){
+  // Chromium can consume the first Esc, or send it just after the lock loss.
+  escapeReleaseAt=performance.now();
+  pause();
+ }});
 window.addEventListener('blur',pause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('pagehide',pause);
 const map={KeyR:'R',KeyE:'E',Digit1:'1',Digit2:'2',Digit3:'3',Space:'J'};
 window.addEventListener('keydown',e=>{
- if(!$('veil').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.code==='Escape'){pause();return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.code==='Escape'&&ready&&started&&!changing&&!failed){
+  e.preventDefault();e.stopPropagation();
+  if(e.repeat)return;
+  if(menu.hidden)pause();
+  else if(!last?.dead&&performance.now()-escapeReleaseAt>90)resume();
+  return;
+ }
+ if(!menu.hidden){
+  if(last?.dead&&e.code==='KeyT'&&ready&&!changing&&!e.repeat){e.preventDefault();resume()}
+  return;
+ }
  if(e.code==='Tab'){
   e.preventDefault();
   e.stopPropagation();
@@ -168,7 +195,7 @@ window.addEventListener('keydown',e=>{
  if(e.code==='KeyT')switchRoom(window.roomCrawler);
  if(map[e.code])queue+=map[e.code];
 },true);
-window.addEventListener('keyup',e=>keys.delete(e.code),true);
+window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='Escape')escapeReleaseAt=-Infinity},true);
 look.oncontextmenu=e=>e.preventDefault();
 document.addEventListener('mousemove',e=>{
  if(!window.stopped&&document.pointerLockElement===look){dx+=e.movementX;dy+=e.movementY}
@@ -204,7 +231,7 @@ $('gun').onpointerdown=()=>{if(!window.stopped)queue+=$('gun').textContent};
 function resize(){
  const mobile=matchMedia('(pointer:coarse)').matches;
  const limited=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
- const budget=limited?1200000:mobile?1500000:2400000;
+ const budget=mobile?(limited?1200000:1800000):limited?2073600:3840000;
  const scale=Math.min(mobile?1.5:2,devicePixelRatio,Math.sqrt(budget/Math.max(1,innerWidth*innerHeight)));
  const w=Math.max(1,Math.floor(innerWidth*scale)),h=Math.max(1,Math.floor(innerHeight*scale));
  if(canvas.width!==w)canvas.width=w;
@@ -221,7 +248,7 @@ function problem(err){
 async function boot(){
  text();
  try{
-  const mainPack='core.pck?v=9';
+  const mainPack='core.pck?v=10';
   const fileSizes={...window.ROOM_BYTES,[mainPack]:window.ROOM_BYTES['core.pck']};
   const engine=new Engine({executable:'core',canvas,canvasResizePolicy:0,focusCanvas:false,fileSizes,ensureCrossOriginIsolationHeaders:false});
   await engine.startGame({mainPack,onProgress:(n,total)=>{

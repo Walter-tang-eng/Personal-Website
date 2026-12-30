@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0b1014">
   <title>黑屋 · Walter</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="lab.css?v=9">
-  <script defer src="lab.js?v=9"></script>
+  <link rel="stylesheet" href="lab.css?v=10">
+  <script defer src="lab.js?v=10"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -15,7 +15,7 @@
   <symbol id="next" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
 </svg>
 <header class="width">
-  <a id="back" href="../?lang=zh&amp;v=9"><svg class="icon" aria-hidden="true"><use href="#next"/></svg><span data-en="Back to portfolio">返回作品集</span></a>
+  <a id="back" href="../?lang=zh&amp;v=10"><svg class="icon" aria-hidden="true"><use href="#next"/></svg><span data-en="Back to portfolio">返回作品集</span></a>
   <button class="language" type="button" aria-label="Switch to English">EN</button>
 </header>
 <main id="lab" class="containment" aria-labelledby="lab-heading">
@@ -25,12 +25,16 @@
         <div class="lab-kicker mono"><i></i> GODOT 3D &nbsp; / &nbsp; <span data-en="PLAY IN BROWSER">网页实机试玩</span></div>
         <h1 id="lab-heading" data-en="Black Room">黑屋</h1>
       </div>
-      <p data-en="Dismemberment slows the Fool. Watch your health and stamina as you switch weapons, reload and use the mounted flashlight. Listen for your breathing to quicken as the Fool closes in.">肢解会减缓愚者的移动速度。留意血条和体力槽，切换枪械、换弹，或打开枪下的手电。愚者靠近时，能听到逐渐急促的喘息声。</p>
+      <button id="oracle" type="button" aria-describedby="tip">
+        <span class="folio mono"><b>✦</b> <span data-en="FIELD NOTES">生存提示</span> <span id="folio"></span></span>
+        <span id="tip" aria-live="polite" aria-atomic="true"></span>
+        <span class="draw"><span data-en="Next tip">下一条提示</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+      </button>
     </div>
     <div class="encounters">
-      <a data-room="mad" href="../black-room/?lang=zh&amp;target=mad&amp;v=9">
+      <a data-room="mad" href="../black-room/?lang=zh&amp;target=mad&amp;v=10">
         <div class="viewfinder">
-          <img loading="lazy" decoding="async" src="../assets/black-room-mad.jpg?v=9" width="1440" height="810" alt="">
+          <img loading="lazy" decoding="async" src="../assets/black-room-mad.jpg?v=10" width="1440" height="810" alt="">
           <span class="mono">CAM 01</span>
         </div>
         <div class="enter-room">
@@ -38,9 +42,9 @@
           <span><span data-en="Play">进入</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
         </div>
       </a>
-      <a data-room="crawler" href="../black-room/?lang=zh&amp;target=crawler&amp;v=9">
+      <a data-room="crawler" href="../black-room/?lang=zh&amp;target=crawler&amp;v=10">
         <div class="viewfinder">
-          <img loading="lazy" decoding="async" src="../assets/black-room-crawler.jpg?v=9" width="1440" height="810" alt="">
+          <img loading="lazy" decoding="async" src="../assets/black-room-crawler.jpg?v=10" width="1440" height="810" alt="">
           <span class="mono">CAM 02</span>
         </div>
         <div class="enter-room">

@@ -76,7 +76,8 @@ aside h3 span{color:var(--orange)}
 aside p{font-size:17px;margin:10px 0 5px}
 aside a{color:#abbeff;gap:6px;width:fit-content}
 .email{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;color:#d4dfff;font-size:15px;padding:7px 14px;border:1px solid #a9baff80;border-radius:99px}
-.email:is(:hover,:focus-visible){color:#141622;background:var(--sun);border-color:var(--sun)}
+.email:is(:hover,:focus-visible){color:#111527;background:#ffdc65;border-color:#ffdc65}
+.email:focus-visible{outline:2px solid white;outline-offset:4px}
 @media print{.email{display:none}}
 aside a:hover,.notes a:hover{text-decoration:underline}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;max-width:260px}
@@ -369,7 +370,7 @@ html:has(dialog[open]){overflow:hidden}
 
 /* The thumbnails stay small. The reader only loads a full shot when it opens. */
 @media screen{
-  .season button[hidden], #albumFilm[hidden], #toggleMotion .resume-play, #toggleMotion.held .hold {display:none}
+  .season button[hidden], #toggleMotion .resume-play, #toggleMotion.held .hold {display:none}
   #toggleMotion {width:auto;height:33px;gap:4px;padding:0 12px 0 8px;white-space:nowrap}
   #toggleMotion.held .resume-play {display:block}
   .atlas{padding:26px 0 35px;border-top:1px solid #434756}
@@ -392,8 +393,6 @@ html:has(dialog[open]){overflow:hidden}
   .album-nav{display:flex;justify-content:space-between;padding:15px 22px 22px;gap:8px}
   .album-nav button{min-height:44px;min-width:55px;border-radius:26px;background:#ffffff15;font-size:23px}
   .album-nav button:hover{background:#ffffff30}
-  #albumFilm{display:flex;align-items:center;gap:7px;background:#ffdc65;color:#131623;font-size:15px;padding:8px 19px;font-weight:bold}
-  #albumFilm:hover{background:#ffe795}
   #memo{font-size:14px;line-height:1.74}
   #intro{transition:opacity .32s}
   #intro:not(.ready){transition:none}
@@ -439,4 +438,19 @@ html:has(dialog[open]){overflow:hidden}
   .route-arrow svg {stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;width:22px;height:22px}
   @media(max-width:1140px) and (min-width:861px), (max-width:558px) {.route{--slots:4;--space:9px}}
   @media(max-width:447px) {.route-picker{gap:3px}.route{--slots:3;--space:8px}}
+}
+
+@media screen{
+  #speech{bottom:108%;right:1%;width:max-content;max-width:min(318px,95%,75vw);padding:11px 17px 13px;line-height:1.48;font-size:14px;letter-spacing:.01em;font-weight:550;text-wrap:pretty;color:#fbfcff;border:1px solid #a7f4e7b3;border-radius:18px 18px 4px 18px;background:linear-gradient(122deg,#132640fa,#141a32fa);box-shadow:0 8px 24px #04091f55;transform-origin:bottom right}
+  #speech::before{display:block;content:attr(data-folio);font:700 11px/1.3 "Cascadia Mono",Consolas,monospace;color:#98f9df;white-space:pre;letter-spacing:.07em;padding-left:14px;margin-bottom:4px;background:radial-gradient(circle at 4px 50%,#ffbc58 3px,transparent 3.5px)}
+  #speech::after{content:"";width:10px;height:10px;position:absolute;right:-6px;bottom:9px;transform:rotate(45deg);border:1px solid #a7f4e7b3;border-width:1px 1px 0 0;background:#141b32}
+  @media(max-height:780px),(max-width:1100px){#speech{font-size:13px;line-height:1.38;bottom:105%;padding:8px 12px 9px;max-width:min(335px,98%)}}
+  @media(max-width:620px){
+    .bio:has(#speech:not(:empty)) .role{visibility:visible}
+    .hero .signature:has(#speech:not(:empty)){padding-bottom:var(--speech-room,79px)}
+    .signature:has(#speech:not(:empty)) .buddy{top:-.85vw}
+    #speech{bottom:auto;top:calc(min(16vw,90px) + 9px);right:auto;left:3px;max-width:min(340px,86vw);font-size:12px;line-height:1.4;padding:7px 12px 9px;border-radius:15px}
+    #speech::before{font-size:10px}
+    #speech::after{top:-6px;right:15%;transform:rotate(-45deg)}
+  }
 }

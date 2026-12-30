@@ -111,3 +111,5 @@ footer{font:11px/1.4 var(--mono);color:#9aa4a2;gap:10px;flex-wrap:wrap}
   #select button{font-size:clamp(12px,3vw,14px);padding:10px 3px}
   #select small{display:none}
 }
+
+#veil.leaving[hidden]{display:flex!important;pointer-events:none}
