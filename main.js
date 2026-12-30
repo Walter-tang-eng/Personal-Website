@@ -38,7 +38,7 @@ function setLanguage(english){
     if (!el.dataset.labelZh) el.dataset.labelZh = el.getAttribute("aria-label");
     el.setAttribute("aria-label",english ? el.dataset.label : el.dataset.labelZh);
   }
-  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=12";
+  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=13";
   $(".buddy svg").setAttribute("aria-label",say("机器人","Robot"));
   const home=isEN()?shareUrl():$('link[rel="canonical"]').href;
   const printLink=$(".print-link a");
@@ -156,9 +156,7 @@ for (const anchor of all("a[data-time]")){
     watch(0,anchor.dataset.clip ? anchor : null);
   });
 }
-const shareTimers=new Map();
 function shareUrl(time,clip){
-
   const link=new URL($('link[rel="canonical"]').href);
   link.searchParams.set("lang",say("zh","en"));
   if(clip) link.searchParams.set("clip",clip);
@@ -167,33 +165,41 @@ function shareUrl(time,clip){
 }
 const copyDialog=$("#copybox"), copyField=$("#copybox input");
 copyDialog.addEventListener("close",()=>{copyField.value=""});
-async function copyValue(value,status,success,title){
+const email=$("#copyEmail"), toast=$("#toast");
+let emailTimer;
+email.addEventListener("pointerdown",event=>{
+  if(event.button!==0)return;
+  email.setPointerCapture(event.pointerId);
+  email.classList.add("pressed");
+});
+email.addEventListener("lostpointercapture",()=>email.classList.remove("pressed"));
+email.addEventListener("click",async()=>{
+  if(email.getAttribute("aria-busy")==="true")return;
+  clearTimeout(emailTimer);
+  email.classList.remove("copied");
+  email.setAttribute("aria-busy","true");
+  toast.textContent=say("正在复制邮箱…","Copying email…");
+  const user=["2110","5863","d"].join("");
+  const host=["connect","polyu","hk"].join(".");
+  const address=[user,host].join("@");
   try{
-    await navigator.clipboard.writeText(value);
-    status.textContent=success;
-    clearTimeout(shareTimers.get(status));
-    shareTimers.set(status,setTimeout(()=>status.textContent="",2200));
+    await navigator.clipboard.writeText(address);
+    email.classList.add("copied");
+    toast.textContent=say("邮箱已复制","Email copied");
+    emailTimer=setTimeout(()=>{
+      toast.textContent="";
+      email.classList.remove("copied");
+    },1750);
   }catch{
-    $("#copybox h2").textContent=title;
-    copyField.setAttribute("aria-label",title);
-    copyField.value=value;
+    toast.textContent="";
+    copyField.value=address;
     openDialog(copyDialog);
     copyField.focus();
     copyField.select();
+  }finally{
+    email.removeAttribute("aria-busy");
   }
-}
-function share(time){
-  return copyValue(shareUrl(time,time===undefined?null:currentClip?.dataset.clip),time===undefined?$("#toast"):$("#copied-at"),
-    say("已复制链接","Link copied"),say("作品链接","Portfolio link"));
-}
-$("#copyEmail").addEventListener("click",()=>{
-  const user=["2110","5863","d"].join("");
-  const host=["connect","polyu","hk"].join(".");
-  copyValue([user,host].join("@"),$("#toast"),say("邮箱已复制","Email copied"),
-    say("请手动复制邮箱","Copy email manually"));
 });
-$("[data-share]").addEventListener("click",()=>share());
-$("#share-clip").addEventListener("click",()=>share(Math.min(174,Math.floor(film.currentTime))));
 setLanguage(initialParams.has("lang") ? initialParams.get("lang")==="en" : storage.get("language")==="en");
 const requestedTime=initialParams.get("t");
 const requestedClip=scenes.find(link=>link.dataset.clip===initialParams.get("clip"));
@@ -523,6 +529,8 @@ const locations=[
 ];
 const album=$("#album"), sheets=$("#locations");
 let focusStop=0;
+const photoURL=(asset,thumb=false)=>"assets/"+(thumb?"thumb-":"")+asset+
+  (thumb?".webp":".jpg")+"?v="+(asset==="tour-entry"?"13":"12");
 for(const [i, [asset,zh,en]] of locations.entries()){
   const button=document.createElement("button");
   button.type="button";
@@ -531,7 +539,7 @@ for(const [i, [asset,zh,en]] of locations.entries()){
   image.alt="";
   image.loading="lazy";
   image.decoding="async";
-  image.src="assets/thumb-"+asset+".webp?v=12";
+  image.src=photoURL(asset,true);
   const name=document.createElement("span");
   name.textContent=say(zh,en);
   name.dataset.en=en;
@@ -574,9 +582,34 @@ function showPlace(i){
   const direction=Math.sign(i-focusStop);
   focusStop=i;
   const [asset,zh,en]=locations[i];
-  const photo=$("#albumPhoto");
-  photo.src="assets/"+asset+".jpg?v=12";
+  // Give each selection its own image. An older download can only finish offscreen.
+  const photo=new Image();
+  photo.id="albumPhoto";
   photo.alt=say(zh,en);
+  photo.decoding="async";
+  const thumb=photoURL(asset,true);
+  photo.style.backgroundImage="url("+thumb+")";
+  photo.setAttribute("aria-busy","true");
+  photo.onload=()=>{
+    if(!photo.isConnected)return;
+    photo.style.backgroundImage="";
+    photo.removeAttribute("aria-busy");
+    if(album.open && !navigator.connection?.saveData){
+      const neighbor=locations[i+(direction||1)];
+      if(neighbor){
+        const prefetch=new Image();
+        prefetch.fetchPriority="low";
+        prefetch.src=photoURL(neighbor[0]);
+      }
+    }
+  };
+  photo.onerror=()=>{
+    photo.onload=photo.onerror=null;
+    photo.removeAttribute("aria-busy");
+    photo.src=thumb;
+  };
+  photo.src=photoURL(asset);
+  $("#albumPhoto").replaceWith(photo);
   $("#albumName").textContent=photo.alt;
   $("#albumIndex").textContent=twoDigits(i+1)+" / "+twoDigits(locations.length);
   const prev=$("#albumBack"),next=$("#albumNext");
@@ -585,7 +618,6 @@ function showPlace(i){
   if(!album.open)return;
   if(prev.disabled||next.disabled)(prev.disabled?next:prev).focus({preventScroll:true});
   if(!motion.matches){
-    photo.getAnimations().forEach(fx=>fx.cancel());
     photo.animate([{opacity:.4,transform:"translateX("+(direction*15)+"px)"},{opacity:1,transform:"none"}],{duration:215,easing:"ease-out"});
   }
 }

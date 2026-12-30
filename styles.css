@@ -19,13 +19,13 @@ svg{display:block;flex:none}
 .skip:focus{top:10px}
 .width{width:min(1220px,88%);margin:auto}
 .top,.foot,.sectionhead,.bar,.project-line{display:flex;align-items:center;justify-content:space-between}
-.brand,nav,.utilities,.actions,.pill,.role,.lab-tab,.sectionhead h2,.copy,.github,.clip h3,aside a{display:flex;align-items:center}
+.brand,nav,.utilities,.actions,.pill,.role,.lab-tab,.sectionhead h2,.github,.clip h3,aside a{display:flex;align-items:center}
 .top{height:86px;border-bottom:1px solid #d6d7d3;gap:42px}
 .brand{font-size:25px;font-weight:800;letter-spacing:-1.5px;gap:10px}
 .brandicon{width:36px;height:36px}
 nav{gap:clamp(22px,3vw,48px);margin-left:auto}
 nav,.utilities{font-size:14px;font-weight:600}
-nav a:hover,.foot a:hover,.copy:hover{color:var(--accent)}
+nav a:hover,.foot a:hover{color:var(--accent)}
 .utilities{gap:27px}
 .language{font:700 14px/1.5 Arial;border-left:1px solid #c9c9c9;padding-left:32px}
 .language:hover{color:var(--accent)}
@@ -60,7 +60,6 @@ time{position:absolute;padding:2px 8px;color:white;border-radius:5px;background:
 .sectionhead{gap:15px;margin-bottom:25px}
 .sectionhead h2{font-size:clamp(24px,2.25vw,31px);line-height:1.3;gap:13px;letter-spacing:-.035em}
 .sectionhead h2 svg{color:var(--accent);width:.86em;height:.86em}
-.copy{gap:5px;color:#424754;font-size:14px;font-weight:600}
 .chapter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,1.8vw,26px)}
 .clip div{border-radius:14px;overflow:hidden;position:relative}
 .clip h3{justify-content:space-between;margin-top:12px;font-size:17px;letter-spacing:-.015em;gap:6px}
@@ -76,7 +75,6 @@ aside h3 span{color:var(--orange)}
 aside p{font-size:17px;margin:10px 0 5px}
 aside a{color:#abbeff;gap:6px;width:fit-content}
 .email{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:none;display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;color:#d4dfff;font-size:15px;padding:7px 14px;border:1px solid #a9baff80;border-radius:99px}
-.email:is(:hover,:active,:focus-visible){color:#111527;background:#ffdc65;border-color:#ffdc65}
 .email:focus-visible{outline:2px solid white;outline-offset:4px}
 @media print{.email{display:none}}
 aside a:hover,.notes a:hover{text-decoration:underline}
@@ -140,7 +138,7 @@ html:has(dialog[open]){overflow:hidden}
   .bio h2{font-size:clamp(24px,6.2vw,31px)}.role{font-size:13px}.bio p{font-size:15px;line-height:1.8}
   time{font-size:11px;right:7px;bottom:7px}
   .clip h3{font-size:14px;margin-top:8px}.clip h3 .icon{width:15px;height:15px}
-  .clip div{border-radius:9px}.chapter-grid{gap:20px 12px}.copy{font-size:12px}
+  .clip div{border-radius:9px}.chapter-grid{gap:20px 12px}
   .sectionhead h2{font-size:22px;gap:8px}.chapters{padding-top:23px}.resume .sectionhead{padding-bottom:20px}
   .resume .pill{font-size:13px;min-height:41px}.tools{gap:6px}.tools span{padding:5px 9px}
   .experience>p,.notes p{font-size:15px}.project-line span{font-size:12px}.metrics dt{font-size:13px}.metrics dd{font-size:39px}.metrics{gap:12px}
@@ -163,10 +161,19 @@ html:has(dialog[open]){overflow:hidden}
   .language{border-color:#ffffff5c;padding-left:22px}
   .github{border-color:#ffffff89}
   .github:hover{background:#fff;color:#101527;text-shadow:none}
-  .lab-tab{gap:6px;font-size:14px;font-weight:600;min-height:40px}
-  .lab-tab .icon{width:23px;height:23px;color:#ffdc78}
-  .lab-tab:hover,.lab-tab:focus-visible{color:#ffdc78}
-  .lab-tab .lab-short{display:none}
+  .lab-tab{
+    min-height:38px;padding:0 14px;gap:7px;border-radius:24px;
+    background:linear-gradient(110deg,#261b21f5,#111221ed);color:#ffdfb0;
+    border:1px solid #ffc483aa;font-size:14px;font-weight:650;letter-spacing:.03em;
+    box-shadow:inset 0 0 15px #ff793410,0 2px 9px #04071433;
+    touch-action:manipulation;
+  }
+  .lab-tab .icon{width:20px;height:20px;stroke-width:1.65;color:#ffaf76}
+  .lab-tab:is(:hover,:focus-visible){color:#fff1db;border-color:#ffcd86;background:#391f21}
+  .lab-tab:active{background:#522a24}
+  @media(max-width:1150px){.lab-tab{padding-inline:10px;gap:5px}}
+  @media(max-width:480px){.lab-tab{min-height:36px;padding-inline:9px;letter-spacing:0}}
+  @media(max-width:379px){.lab-tab{padding-inline:7px}}
   .hero{--sun:#ffdc65;background:#111624;isolation:isolate;position:relative;color:#fff}
   .panorama,.panorama img,.panorama video,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .panorama{overflow:hidden;z-index:-1}
@@ -212,9 +219,6 @@ html:has(dialog[open]){overflow:hidden}
   .station-entry svg{color:var(--sun);width:17px;height:17px}
   .station-entry b{font-size:13px;color:var(--sun);margin-left:auto}
   .station-entry p{margin-top:8px;font-size:15px;line-height:1.7;color:#e9ecf8}
-  #share-clip{margin:10px 21px 0;color:#f1f3fd;font-size:13px}
-  #copied-at{color:#ffdc78}
-  #share-clip:hover{color:#ffdc78}
   @media(min-width:811px) and (max-height:820px){
     .foreground{min-height:100svh;padding-block:120px 30px}
     .signature{margin:10px 0 19px -6px}
@@ -300,10 +304,6 @@ html:has(dialog[open]){overflow:hidden}
     .language{padding-left:14px}
   }
   @media(max-width:965px){nav a[href="#chapters"]{display:none}}
-  @media(max-width:860px){
-    .lab-tab span:not(.lab-short){display:none}
-    .lab-tab .lab-short{display:inline}
-  }
   @media(max-width:740px){
     nav a[href="#work"]{display:none}
     .top{gap:12px}
@@ -373,7 +373,8 @@ html:has(dialog[open]){overflow:hidden}
   #album{width:min(94%,1080px);box-shadow:0 20px 120px #0007}
   #albumIndex{margin-left:auto}
   #album .close{margin-left:10px}
-  #albumPhoto{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:calc(91svh - 150px);background:#090d1a}
+  #albumPhoto{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:calc(91svh - 150px);background:#090d1a center/contain no-repeat}
+  #albumPhoto[aria-busy]{color:transparent}
   .album-nav{display:flex;justify-content:space-between;padding:15px 22px 22px;gap:8px}
   .album-nav button{min-height:44px;min-width:55px;border-radius:26px;background:#ffffff15;font-size:23px}
   .album-nav button:hover{background:#ffffff30}
@@ -442,7 +443,11 @@ html:has(dialog[open]){overflow:hidden}
 #station{font-weight:500;color:#ffde83}
 #station:before{content:"/";color:#ffffff80;margin-right:9px}
 #copyEmail{background:#ffdf80;color:#12172a;border-color:transparent}
-#copyEmail:is(:hover,:focus-visible,:active){background:#ffedaf;color:#101527;box-shadow:0 0 0 3px #ffdf8040}
+@media(hover:hover){#copyEmail:hover{background:#ffedaf;box-shadow:0 0 0 3px #ffdf8040}}
+#copyEmail:is(.pressed,:active,[aria-busy]){background:#fff4ce;box-shadow:0 0 0 4px #ffdf8066;transform:scale(.96)}
+#copyEmail.copied{background:#abf4d5;box-shadow:0 0 0 3px #abf4d530}
+#copyEmail.copied svg{display:none}
+#copyEmail.copied::after{content:"✓";width:1.26em;text-align:center;font-weight:bold}
 #copyEmail>*{pointer-events:none}
 #toast{z-index:7}
 #album{overflow-x:hidden;overscroll-behavior:contain}

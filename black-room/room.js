@@ -4,6 +4,7 @@ const canvas=$('world'), look=$('look'), play=$('play'), params=new URLSearchPar
 let en=params.get('lang')==='en', ready=false, started=false, failed=false, last=null, loaded=0, changing=false;
 const t=(a,b)=>en?b:a;
 Object.assign(window,{roomCrawler:params.get('target')==='crawler',stopped:true,resetRoom:false,savedLamp:false,soundOn:true,zoom:false});
+const touchControls=matchMedia('(pointer:coarse)'), victoryReset=$('victoryReset');
 const keys=new Set(), touches=new Map();
 const curtain=$('curtain'),guide=$('guide');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,7 +15,7 @@ function text(){
  document.documentElement.lang=t('zh-Hans','en');
  $('language').textContent=t('EN','中文');
  document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=t(el.dataset.zh,el.dataset.en)});
- $('back').href='../?lang='+t('zh','en')+'&v=12';
+ $('back').href='../?lang='+t('zh','en')+'&v=13';
  $('pause').setAttribute('aria-label',t('暂停','Pause'));
  $('title').textContent=last?.dead?t('你已死亡','You died'):started?t('暂停','Paused'):t('黑屋','Black Room');
  $('sound').textContent=t('声音 ','Audio ')+(window.soundOn?t('开','on'):t('关','off'));
@@ -30,6 +31,7 @@ function text(){
  if(last)showState(last);
 }
 function showState(s){
+ victoryReset.hidden=s.hp>0||s.dead||changing||failed;
  $('who').textContent=(window.roomCrawler?t('愚者（爬行）','Fool (Crawling)'):t('愚者（步行）','Fool (Walking)'))+'  /  '+(s.hp<=0?t('已倒下','Down'):s.locked?t('追击','Alert'):t('游荡','Roaming'));
  $('vital').firstElementChild.style.width=Math.max(0,s.hp*100/(window.roomCrawler?150:60))+'%';
  const label=window.roomCrawler?t('后腿','Hind legs'):t('手臂','Arms');
@@ -42,7 +44,7 @@ function say(s){
 }
 window.roomState=(hp,l,r,locked,health,ammo,weapon,lamp,reloading,dead,x,z,yaw,pitch,stamina,exhausted)=>{
  const s={hp:+hp,l:+l,r:+r,locked,health:+health,ammo:+ammo,weapon,lamp,reloading,dead,x:+x,z:+z,yaw:+yaw,pitch:+pitch,stamina:+stamina,exhausted};
- if(last&&s.hp<=0&&last.hp>0)say(t('目标倒下  ·  T 重置   /   Esc 换目标','Target down  ·  T reset   /   Esc change target'));
+ if(last&&s.hp<=0&&last.hp>0)say(touchControls.matches?'':t('目标倒下  ·  T 重置   /   Esc 换目标','Target down  ·  T reset   /   Esc change target'));
  last=s; showState(s);
  if(dead&&!window.stopped&&!changing)pause();
 };
@@ -73,6 +75,7 @@ function watchReset(){
 async function switchRoom(crawler){
  if(!ready||changing||failed)return;
  ready=false;changing=true;window.stopped=true;started=$('veil').hidden;
+ victoryReset.hidden=true;
  resetInput();curtain.hidden=false;
  try{
   await fade(1);
@@ -154,6 +157,9 @@ if(window.AudioContext){
 function wake(){for(const ctx of contexts)if(ctx.state==='suspended')ctx.resume().catch(()=>{});}
 $('sound').onclick=()=>{window.soundOn=!window.soundOn;if(window.soundOn)wake();text()};
 $('language').onclick=()=>{en=!en;text()};
+victoryReset.onclick=()=>{
+ if(!window.stopped&&last?.hp<=0&&!last.dead)switchRoom(window.roomCrawler);
+};
 $('pause').onclick=pause;
 $('help').onclick=()=>showGuide(true);
 $('close-guide').onclick=()=>showGuide(false);

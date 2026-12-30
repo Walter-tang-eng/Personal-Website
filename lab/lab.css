@@ -88,3 +88,50 @@ header :is(a,button):hover{color:#ff875b}
     .encounters a:is(:hover,:focus-visible) :is(.icon,img){transform:none}
   }
 }
+
+/* The engraved dial shares the printed moon's centre at 50%, 14% of the art width. */
+.arcana{position:absolute;inset:0 0 auto;height:calc(var(--art)*.54);overflow:hidden;pointer-events:none;z-index:-1}
+@media(prefers-reduced-motion:no-preference){
+  .arcana::before,.arcana::after{content:"";position:absolute}
+  .arcana::before{
+    width:calc(var(--art)*.302);height:calc(var(--art)*.302);
+    top:calc(var(--art)*-.0105);left:50%;margin-left:calc(var(--art)*-.151);
+    border-radius:50%;
+    background:conic-gradient(from 15deg,transparent 0deg,#ffbc69 18deg,transparent 28deg 164deg,#ffeed1 189deg,transparent 195deg 278deg,#cb7239 300deg,transparent 335deg);
+    -webkit-mask-image:radial-gradient(circle,transparent 59%,#0003 60%,black 61%,transparent 61.6%,transparent 66%,#000a 66.6%,transparent 67%);
+    mask-image:radial-gradient(circle,transparent 59%,#0003 60%,black 61%,transparent 61.6%,transparent 66%,#000a 66.6%,transparent 67%);
+    animation:orbit 21s linear infinite
+  }
+  .arcana::after{
+    inset:0;background:radial-gradient(ellipse 25% 34% at 50% 28%,#fb94411d,transparent),
+    radial-gradient(ellipse 32% 13% at 66% 42%,#8fbdb02e,transparent),
+    radial-gradient(ellipse 26% 8% at 31% 35%,#afbeb924,transparent);
+    animation:mist 9s ease-in-out infinite alternate;
+  }
+  .arcana i{
+    position:absolute;left:var(--x);top:48%;width:3px;height:3px;border-radius:50%;
+    background:#ffcd81;box-shadow:0 0 7px 1px #ff883d;opacity:0;
+    animation:ember var(--life,9s) ease-in-out var(--delay) infinite;
+  }
+  .arcana i:nth-child(even){--life:12s;width:2px;height:2px;--drift:-21px}
+  .arcana i:nth-child(3n){--life:7s;--drift:9px}
+  .arcana i:nth-child(1){--x:18%;--delay:-3s}
+  .arcana i:nth-child(2){--x:26%;--delay:-10s}
+  .arcana i:nth-child(3){--x:37%;--delay:-4.1s}
+  .arcana i:nth-child(4){--x:40%;--delay:-5.2s}
+  .arcana i:nth-child(5){--x:42%;--delay:-7s}
+  .arcana i:nth-child(6){--x:45%;--delay:-1s}
+  .arcana i:nth-child(7){--x:53%;--delay:-6s}
+  .arcana i:nth-child(8){--x:57%;--delay:-4s}
+  .arcana i:nth-child(9){--x:61%;--delay:-5s}
+  .arcana i:nth-child(10){--x:65%;--delay:-9.3s}
+  .arcana i:nth-child(11){--x:74%;--delay:-2s}
+  .arcana i:nth-child(12){--x:83%;--delay:-3.7s}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes mist{from{opacity:.22;transform:translateX(-6%)}to{opacity:.94;transform:translateX(5%)}}
+  @keyframes ember{
+    0%{transform:translate(0,0) scale(.55);opacity:0}
+    27%{opacity:.82}51%{opacity:.35}66%{opacity:.92}
+    100%{transform:translate(var(--drift,28px),calc(var(--art)*-.235)) scale(.72);opacity:0}
+  }
+}

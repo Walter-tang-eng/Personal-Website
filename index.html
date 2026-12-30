@@ -20,10 +20,10 @@
   <meta name="twitter:description" content="Watch PolyU Campus 3D and explore Walter’s interactive portfolio.">
   <link rel="canonical" href="https://walter-tang-eng.github.io/Personal-Website/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=12">
-  <script defer src="main.js?v=12"></script>
-  <link rel="stylesheet" href="music.css?v=12">
-  <script defer src="music.js?v=12"></script>
+  <link rel="stylesheet" href="styles.css?v=13">
+  <script defer src="main.js?v=13"></script>
+  <link rel="stylesheet" href="music.css?v=13">
+  <script defer src="music.js?v=13"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -31,9 +31,8 @@
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.2A1.4 1.4 0 0 1 8.1 3l12.4 7.8a1.4 1.4 0 0 1 0 2.4L8.1 21A1.4 1.4 0 0 1 6 19.8Z"/></symbol>
   <symbol id="next" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1 7Q21 22 16 16H8Q3 22 2 17l1-7q1-5 5-5Z"/><path d="M6 11h4M8 9v4m7-1h.1m2.4-2h.1"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -.5 22 12 12 24.5 2 12Z"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1v2M5 3l1 1.6M19 3l-1 1.6"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
-  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6.5.5L5 13a4.2 4.2 0 0 0 6 6l2.5-2.5M10.5 7.5 13 5a4.2 4.2 0 0 1 6 6l-2.5 2.5"/></symbol>
   <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" d="M13 0h6v10l7-7 4 4-7 7h9v5h-9l7 7-4 4-7-7v9h-6v-9l-7 7-4-4 7-7H0v-5h9L2 7l4-4 7 7z"/></symbol>
 </svg>
 <a href="#main" class="skip" data-en="Skip to work">跳到作品</a>
@@ -45,7 +44,7 @@
     <a href="#resume" data-en="Résumé">个人简历</a>
   </nav>
   <div class="utilities">
-    <a class="lab-tab" href="lab/?lang=zh&amp;v=12" aria-label="恐怖游戏实验室" data-label="Horror game lab"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg><span data-en="Horror lab">恐怖游戏实验室</span><span class="lab-short" data-en="Horror lab">恐怖试玩</span></a>
+    <a class="lab-tab" href="lab/?lang=zh&amp;v=13"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg><span data-en="Horror lab">恐怖研究所</span></a>
     <button type="button" class="music" id="music" hidden aria-pressed="false">
       <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="music-label">音乐</span>
@@ -94,7 +93,7 @@
     <h2 data-en="I turned my campus into a game.">我把香港理工大学<br>做成了一款游戏。</h2>
     <p data-en="In PolyU Campus 3D, I rebuilt the walk from Hung Hom Station to The Hong Kong Polytechnic University. Given a rope on your way to class, would you climb Innovation Tower for the sunset?">在《理大漫步》里，我重建了从红磡站到学校的路。如果半路递给你一根攀绳，你会爬上创新楼看日落吗？</p>
     <div class="actions">
-      <a class="pill primary" href="assets/campus-film.mp4?v=10" data-time="0"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Watch film">完整实机演示</span><small>02:55</small></a>
+      <a class="pill primary" href="assets/campus-film.mp4?v=13" data-time="0"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Watch film">完整实机演示</span><small>02:55</small></a>
       <a class="pill secondary" href="#resume"><span data-en="Résumé">查看简历</span><svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
     </div>
   </div>
@@ -140,7 +139,6 @@
 <section class="width chapters" id="chapters" aria-labelledby="clips">
   <div class="sectionhead">
     <h2 id="clips"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Gameplay">玩法展示</span></h2>
-    <button type="button" class="copy" data-share><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span data-en="Copy portfolio link">复制作品链接</span></button>
   </div>
   <div class="chapter-grid">
     <a class="clip web-note" href="assets/plays/skate.mp4" data-clip="skate" data-time="12">
@@ -246,18 +244,17 @@
 </dialog>
 <dialog id="cinema" class="dialog" aria-labelledby="filmTitle">
   <div class="bar"><h2 id="filmTitle" data-en="PolyU Campus 3D · Gameplay 02">理大漫步 · 实机演示 02</h2><button type="button" class="close" aria-label="关闭" data-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
-  <video id="film" controls playsinline preload="none" poster="assets/campus.jpg" src="assets/campus-film.mp4?v=10">
+  <video id="film" controls playsinline preload="none" poster="assets/campus.jpg" src="assets/campus-film.mp4?v=13">
     <track src="assets/zh.vtt?v=12" kind="subtitles" srclang="zh-Hans" label="简体中文">
     <track src="assets/en.vtt?v=12" kind="subtitles" srclang="en" label="English">
   </video>
   <p id="stalled" hidden><span data-en="If playback is stuck, try continuing without sound.">画面卡住了？可以尝试静音继续。</span> <button id="silent" type="button" data-en="Continue muted">静音继续</button></p>
-  <p id="filmError" hidden><a href="assets/campus-film.mp4?v=10" data-en="Open the MP4 directly">直接打开 MP4 视频</a></p>
-  <button class="copy" type="button" id="share-clip"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span data-en="Copy link at this time">复制当前时间链接</span><span id="copied-at" role="status"></span></button>
+  <p id="filmError" hidden><a href="assets/campus-film.mp4?v=13" data-en="Open the MP4 directly">直接打开 MP4 视频</a></p>
   <div class="scene-list" aria-label="片段" data-label="Scenes"></div>
 </dialog>
 <dialog id="copybox" class="dialog">
-  <div class="bar"><h2 data-en="Portfolio link">作品链接</h2><button class="close" aria-label="关闭" data-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
-  <input readonly aria-label="作品链接" data-label="Portfolio link" value="https://walter-tang-eng.github.io/Personal-Website/">
+  <div class="bar"><h2 data-en="Copy email manually">请手动复制邮箱</h2><button class="close" aria-label="关闭" data-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <input readonly aria-label="个人邮箱" data-label="Personal email">
 </dialog>
 <p id="toast" role="status" aria-live="polite"></p>
 </body>

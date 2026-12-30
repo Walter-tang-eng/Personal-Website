@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>黑屋 · Black Room — Walter</title>
 <meta name="theme-color" content="#0a1011"><link rel="icon" href="../favicon.svg">
-<link href="room.css?v=12" rel="stylesheet">
+<link href="room.css?v=13" rel="stylesheet">
 </head>
 <body>
 <canvas id="world" width="1280" height="720" tabindex="-1"></canvas>
@@ -37,11 +37,16 @@
         <dt data-en="Fire">开火</dt><dd data-en="Shoot at the crosshair">朝准星射击</dd>
         <dt>1 / 2</dt><dd data-en="Pistol / Shotgun">手枪 / 霰弹枪</dd>
         <dt>R / ☼</dt><dd data-en="Reload / Flashlight">装弹 / 手电</dd>
+        <dt data-en="Reset round">重置本局</dt><dd data-en="Appears after you win">击倒愚者后出现</dd>
         <dt>Ⅱ</dt><dd data-en="Pause / Change target">暂停 / 更换目标</dd>
       </dl>
       <button id="close-guide"><kbd>Tab</kbd><span data-en="Return to game">收起并继续</span></button>
     </div>
   </section>
+  <button id="victoryReset" type="button" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+    <span data-en="Reset round">重置本局</span>
+  </button>
   <div id="feedback" role="status"></div>
   <div class="mobile"><div id="stick"><i></i></div>
     <div id="pad"><button data-act="E">☼</button><button data-act="R">R</button><button id="gun">1/2</button><button id="trigger" data-act="F" data-en="Fire">开火</button></div>
@@ -65,5 +70,5 @@
   <footer><span>© Walter Tang &nbsp; · &nbsp; Concrete / Poly Haven</span><span>Godot &nbsp; <a href="godot-license.txt" target="_blank" rel="noopener">License</a> / <a href="godot-copyright.txt" target="_blank" rel="noopener">Credits</a></span></footer>
 </div>
 <div id="curtain" hidden aria-hidden="true"></div>
-<script src="sizes.js?v=12"></script><script src="core.js"></script><script src="room.js?v=12"></script>
+<script src="sizes.js?v=12"></script><script src="core.js"></script><script src="room.js?v=13"></script>
 </body></html>

@@ -35,13 +35,21 @@
   @media(max-width:480px){
     .top .utilities{gap:8px}
     .top .music:not([hidden]){min-width:34px;width:34px;height:36px}
-    .top .lab-tab .icon{display:none}
+    .top .lab-tab .icon{width:16px;height:16px}
+  }
+  @media(max-width:435px){
+    .top.width{width:93%;gap:6px}
+    .top .brand{font-size:19px;gap:6px}
+    .top .brandicon{width:27px;height:27px}
+    .top .utilities{gap:7px}
   }
   @media(max-width:379px){
     .top.width{width:95%}
+    .top .lab-tab .icon{display:none}
     .top .utilities{gap:6px}
-    .top .github{padding-inline:6px}
+    .top .github{padding-inline:6px;font-size:12px}
     .top .music:not([hidden]){border-color:transparent;background:none;min-width:31px;width:31px}
     header:has(#back) .music:not([hidden]){margin-right:6px;padding:0 9px}
   }
+  @media(max-width:345px){.top .brand{gap:4px;font-size:17px}.top .brandicon{width:24px;height:24px}.top .utilities{gap:5px}}
 }

@@ -16,10 +16,11 @@
   function render() {
     const en = document.documentElement.lang === "en";
     const active = enabled && !blocked;
-    label.textContent = en ? "Music" : "音乐";
+    const needsTap = !cinema && blocked && enabled;
+    label.textContent = needsTap ? (en ? "Tap for sound" : "点按开声") : (en ? "Music" : "音乐");
     button.dataset.state = !enabled ? "off" : blocked ? "ready" : playing ? "playing" : "idle";
     button.setAttribute("aria-pressed", String(active));
-    button.setAttribute("aria-label", en ? "Background music" : "背景音乐");
+    button.setAttribute("aria-label", needsTap ? label.textContent : en ? "Background music" : "背景音乐");
     button.title = active ? (en ? "Mute music" : "关闭音乐") : (en ? "Play music" : "播放音乐");
   }
   const allowed = () => enabled && !away && !document.hidden &&
@@ -35,7 +36,8 @@
     if (!allowed()) return stop();
     if (!score.paused) return;
     const ticket = ++request;
-    score.volume = .001;
+    const initial = cinema ? .001 : level * .42;
+    score.volume = initial;
     try {
       await score.play();
       if (ticket !== request || !allowed()) return;
@@ -45,8 +47,8 @@
       const start = performance.now();
       const ramp = now => {
         if (ticket !== request) return;
-        const t = Math.max(0,Math.min(1,(now-start)/800));
-        score.volume = level * t * (2-t);
+        const t = Math.max(0,Math.min(1,(now-start)/(cinema ? 800 : 180)));
+        score.volume = initial + (level-initial) * t * (2-t);
         if (t < 1) fade = requestAnimationFrame(ramp);
       };
       fade = requestAnimationFrame(ramp);
@@ -70,10 +72,29 @@
   }
   // A browser can decline play until a real interaction on this document.
   document.addEventListener("click", unlock);
+  if (!cinema) {
+    // Retry inside the first trusted gesture if autoplay was denied on entry.
+    document.addEventListener("touchend", unlock, {passive:true});
+    document.addEventListener("pointerdown", e=>{ if (e.pointerType==="mouse") unlock(e); });
+  }
   document.addEventListener("keydown", event => {
     if (!event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) unlock(event);
   });
   if (cinema) {
+    // Warm only the lab score. The game download still starts only on entering a room.
+    const lab = document.querySelector(".lab-tab");
+    let warmed=false;
+    function warmLab() {
+      if (warmed || !enabled || navigator.connection?.saveData) return;
+      warmed=true;
+      const hint=document.createElement("link");
+      hint.rel="prefetch";
+      hint.href="assets/fool-loop.mp3?v=12";
+      hint.as="audio";
+      document.head.append(hint);
+    }
+    for(const event of ["pointerenter","focus","touchstart"]) lab.addEventListener(event, warmLab, {passive:true});
+    window.addEventListener("load",warmLab,{once:true});
     new MutationObserver(sync).observe(cinema,{attributes:true,attributeFilter:["open"]});
     film.addEventListener("play",stop);
     cinema.addEventListener("close",sync);
