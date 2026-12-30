@@ -1,98 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hans">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Walter-tang-eng 的个人主页。姓名、简介、项目和联系方式留待填写。">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f4efe6">
-    <title>个人主页 · Walter-tang-eng</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <!--
-      填写位置：
-      1. 姓名（h1）
-      2. 简介
-      3. 项目（article.project 可整块复制）
-      4. 联系方式中的邮箱、其他
-      页眉的 Walter-tang-eng 是 GitHub 登录名，不是姓名。
-    -->
-    <a class="skip" href="#content">跳到正文</a>
-    <header class="site-header">
-      <a class="wordmark" rel="me" href="https://github.com/Walter-tang-eng">
-        Walter-tang-eng
-        <small>GitHub 登录名</small>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Walter · 游戏设计与开发</title>
+  <meta name="description" content="Walter 的游戏设计与开发作品集。看《理大漫步》实机演示，了解从香港理工大学的红砖校园到第一人称玩法的设计过程。">
+  <meta property="og:title" content="Walter · 理大漫步 | PolyU Campus 3D">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="从红磡站走到天桥，踩上滑板，爬上创新楼看日落。2 分 55 秒实机演示。">
+  <meta property="og:image" content="https://walter-tang-eng.github.io/Personal-Website/assets/campus.jpg">
+  <meta property="og:url" content="https://walter-tang-eng.github.io/Personal-Website/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://walter-tang-eng.github.io/Personal-Website/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#254bf7"/><path fill="#fff" d="M5 10h6.6l3.5 12.4 3-9.4h4l3 9.4 3.4-12.4H35l-6.4 20h-6l-2.5-8.1-2.6 8.1h-6z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.2A1.4 1.4 0 0 1 8.1 3l12.4 7.8a1.4 1.4 0 0 1 0 2.4L8.1 21A1.4 1.4 0 0 1 6 19.8Z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1 7Q21 22 16 16H8Q3 22 2 17l1-7q1-5 5-5Z"/><path d="M6 11h4M8 9v4m7-1h.1m2.4-2h.1"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6.5.5L5 13a4.2 4.2 0 0 0 6 6l2.5-2.5M10.5 7.5 13 5a4.2 4.2 0 0 1 6 6l-2.5 2.5"/></symbol>
+  <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" d="M13 0h6v10l7-7 4 4-7 7h9v5h-9l7 7-4 4-7-7v9h-6v-9l-7 7-4-4 7-7H0v-5h9L2 7l4-4 7 7z"/></symbol>
+</svg>
+<a href="#main" class="skip" data-en="Skip to work">跳到作品</a>
+<header class="width top">
+  <a class="brand" href="./" aria-label="Walter"><svg class="brandicon" aria-hidden="true"><use href="#mark"/></svg>Walter</a>
+  <nav aria-label="主页" data-label="Main">
+    <a href="#work" data-en="Project">代表作</a>
+    <a href="#chapters" data-en="Chapters">精彩片段</a>
+    <a href="#resume" data-en="Résumé">个人简历</a>
+  </nav>
+  <div class="utilities">
+    <button class="language" type="button" aria-label="Switch to English">EN</button>
+    <a class="github" href="https://github.com/Walter-tang-eng" rel="me" target="_blank">GitHub <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<section class="hero width" id="work">
+  <div class="bio">
+    <div class="role"><i></i><span data-en="GAME DESIGNER &amp; DEVELOPER">游戏设计与开发</span></div>
+    <div class="signature">
+      <h1>Walter<span>.</span></h1>
+      <button type="button" data-game class="buddy" aria-label="玩一个接星星小游戏" data-label="Play a star-catching mini game">
+        <svg viewBox="0 0 110 110" role="img" aria-label="机器人"><g transform="rotate(9 54 58)">
+          <ellipse cx="53" cy="94" rx="30" ry="5" fill="#101525" opacity=".12"/>
+          <g fill="#254bf7" stroke="#101525" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M46 77 36 89m28-12 8 10" stroke-width="8"/>
+            <rect x="25" y="83" width="23" height="11" rx="5" fill="#ff7337"/><rect x="62" y="83" width="23" height="11" rx="5" fill="#ff7337"/>
+            <path d="M38 62C30 73 23 77 19 70m51-8c12 8 18 1 22-9" fill="none" stroke-width="7"/>
+            <circle cx="17" cy="69" r="7.5" fill="#fff"/><circle cx="93" cy="52" r="7.5" fill="#fff"/>
+            <rect x="33" y="51" width="42" height="32" rx="11"/>
+            <path d="m57 27 4-12"/><circle cx="62" cy="12" r="6" fill="#ff7337"/>
+            <rect x="13" y="33" width="80" height="17" rx="7" fill="#ff7337"/>
+            <rect x="20" y="21" width="66" height="40" rx="20" fill="white"/>
+            <rect x="27" y="28" width="52" height="26" rx="13" fill="#101525"/>
+            <g class="eyes" stroke="none" fill="#91ffdb"><rect x="37" y="34" width="6" height="12" rx="3"/><rect x="63" y="34" width="6" height="12" rx="3"/><path d="M47 44Q53 49 59 44" fill="none" stroke="#91ffdb" stroke-width="2"/></g>
+            <path d="m45 67 4 9 5-8 5 8 4-9" stroke="#fff" fill="none"/>
+            <path d="M88 18 95 9m-2 17 11-3" stroke="#ff632e" stroke-width="4"/>
+          </g>
+        </g></svg>
+      </button>
+    </div>
+    <h2 data-en="I turned Hong Kong Polytechnic University into a game.">我把香港理工大学<br>做成了一款游戏。</h2>
+    <p data-en="I'm Walter. In PolyU Campus 3D, you can skate across the red-brick plaza, climb Innovation Tower and catch the sunset over the harbour.">我是 Walter。《理大漫步》是我的第一人称校园游戏。踩上滑板穿过红砖广场，爬上创新楼，刚好赶上维港的日落。</p>
+    <div class="actions">
+      <a class="pill primary" href="assets/campus-film.mp4" data-time="0"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Watch the film">看实机演示</span></a>
+      <a class="pill secondary" href="#resume"><span data-en="View résumé">查看简历</span><svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+  </div>
+  <div class="showcase">
+    <div class="dots"></div>
+    <svg class="spark" aria-hidden="true"><use href="#star"/></svg>
+    <div class="cabinet">
+      <div class="display-top">
+        <span class="mono"><i></i> POLYU CAMPUS 3D</span>
+        <span class="stripes"></span>
+      </div>
+      <a class="screen" data-time="0" href="assets/campus-film.mp4" aria-label="播放完整演示片" data-label="Play the full film">
+        <img src="assets/campus.jpg" width="1600" height="900" alt="从天桥上空俯瞰游戏中的理大校园" fetchpriority="high">
+        <span class="play-circle"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+        <span class="duration mono">02:55</span>
       </a>
-      <nav aria-label="页内">
-        <a href="#intro">简介</a>
-        <a href="#projects">项目</a>
-        <a href="#contact">联系</a>
-      </nav>
-    </header>
-
-    <main id="content">
-      <section class="hero" aria-labelledby="name-label">
-        <p class="seal" id="name-label">姓名</p>
-        <h1 class="slot">在这里写上你的名字</h1>
-        <p class="hint">页眉上的 Walter-tang-eng 是 GitHub 登录名，这一行才是姓名。</p>
-      </section>
-
-      <section id="intro" aria-labelledby="intro-label">
-        <h2 id="intro-label"><span class="mark" aria-hidden="true"></span>简介</h2>
-        <p class="slot-card">用两三句话介绍自己。</p>
-      </section>
-
-      <section id="projects" aria-labelledby="projects-label">
-        <h2 id="projects-label"><span class="mark" aria-hidden="true"></span>项目</h2>
-        <p class="section-note">还没有项目。写好下面这一条后，把整块复制一份，就能再加一条。</p>
-        <article class="project">
-          <div class="project-head">
-            <span class="index">01</span>
-            <span class="chip">待填写</span>
-          </div>
-          <dl>
-            <div>
-              <dt>名称</dt>
-              <dd class="slot">项目名称</dd>
-            </div>
-            <div>
-              <dt>说明</dt>
-              <dd class="slot">用一句话说明这个项目。</dd>
-            </div>
-            <div>
-              <dt>链接</dt>
-              <dd class="slot">项目链接</dd>
-            </div>
-          </dl>
-        </article>
-      </section>
-
-      <section id="contact" aria-labelledby="contact-label">
-        <h2 id="contact-label"><span class="mark" aria-hidden="true"></span>联系</h2>
-        <dl class="contact">
-          <div>
-            <dt>GitHub</dt>
-            <dd><a rel="me" href="https://github.com/Walter-tang-eng">Walter-tang-eng</a></dd>
-          </div>
-          <div>
-            <dt>邮箱</dt>
-            <dd class="slot">填上你的邮箱</dd>
-          </div>
-          <div>
-            <dt>其他</dt>
-            <dd class="slot">填上其他联系方式</dd>
-          </div>
+      <div class="display-bottom">
+        <span class="mono">GAMEPLAY <b>/</b> 02</span>
+        <button data-game type="button" class="arcade"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg><span data-en="Play mini game">玩个小游戏</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="width chapters" id="chapters" aria-labelledby="clips">
+  <div class="sectionhead">
+    <h2 id="clips"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Gameplay highlights">精彩片段</span></h2>
+    <button type="button" class="copy" data-share><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span data-en="Copy portfolio link">复制作品链接</span></button>
+  </div>
+  <div class="chapter-grid">
+    <a class="clip" href="assets/campus-film.mp4#t=28" data-time="28">
+      <div><img src="assets/tower.jpg" width="1600" height="900" alt=""><time datetime="PT28S">00:28</time></div>
+      <h3><span data-en="Climb Innovation Tower">攀上创新楼</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
+    </a>
+    <a class="clip" href="assets/campus-film.mp4#t=65" data-time="65">
+      <div><img src="assets/stage.jpg" width="1600" height="900" alt=""><time datetime="PT65S">01:05</time></div>
+      <h3><span data-en="Glass Plaza after dark">玻璃广场热舞</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
+    </a>
+    <a class="clip" href="assets/campus-film.mp4#t=82" data-time="82">
+      <div><img src="assets/shuttle.jpg" width="1600" height="900" alt=""><time datetime="PT82S">01:22</time></div>
+      <h3><span data-en="Badminton rally">文康羽毛球对拉</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
+    </a>
+    <a class="clip" href="assets/campus-film.mp4#t=137" data-time="137">
+      <div><img src="assets/pool.jpg" width="1600" height="900" alt=""><time datetime="PT137S">02:17</time></div>
+      <h3><span data-en="Poolside ring toss">泳池套鸭挑战</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
+    </a>
+  </div>
+</section>
+<section id="resume" class="resume" aria-labelledby="cv">
+  <div class="width">
+    <div class="sectionhead">
+      <h2 id="cv"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Résumé">个人简历</span></h2>
+      <a id="pdf" class="pill" href="assets/Walter-Portfolio-ZH.pdf" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Download PDF">下载 PDF</span></a>
+    </div>
+    <div class="cv-grid">
+      <aside>
+        <h3>Walter<span>.</span></h3>
+        <p data-en="Game design and development">游戏设计与开发</p>
+        <a href="https://github.com/Walter-tang-eng" rel="me" target="_blank">@Walter-tang-eng <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+        <div class="tools"><span>Godot 4</span><span>GDScript</span><span>WebGL 2</span><span>Windows</span></div>
+        <p class="print-link"><a href="https://walter-tang-eng.github.io/Personal-Website/">walter-tang-eng.github.io/Personal-Website/</a></p>
+      </aside>
+      <article class="experience">
+        <div class="project-line"><h3 data-en="PolyU Campus 3D">理大漫步 · PolyU Campus 3D</h3><span class="mono">2026</span></div>
+        <p data-en="I designed and built a first-person campus game in Godot. A walk from Hung Hom Station takes you into sports halls, a library and up to the rooftops.">我用 Godot 搭建了香港理工大学的第一人称校园游戏。从红磡站出发，沿天桥走进校园，可以进球馆打比赛，也可以逛图书馆、上天台看风景。</p>
+        <dl class="metrics">
+          <div><dt data-en="Achievements">项成就</dt><dd>66</dd></div>
+          <div><dt data-en="Guide robots">位向导机器人</dt><dd>23</dd></div>
+          <div><dt data-en="Weather &amp; light presets">种天气与光照</dt><dd>04</dd></div>
         </dl>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>
-        <a href="https://github.com/Walter-tang-eng/Personal-Website">Personal-Website</a>
-      </p>
-      <p>姓名、简介、项目和其余联系方式留待填写。</p>
-    </footer>
-  </body>
+        <div class="notes">
+          <details open><summary data-en="Designing a playable campus">让建筑成为关卡</summary>
+            <p data-en="I connected the footbridge, stairs and sports halls through walkable routes. At the Communal Building, a glimpse of the court from the stairs guides players toward the entrance. At Innovation Tower, climbing turns the skyline into a reward.">我把天桥、楼梯和球馆连成玩家能自己走通的路线。在文康，玩家下楼时就能看到球场，顺着视线找到入口。在创新楼，玩家沿外墙攀上天台，就能俯瞰日落时的维港。</p>
+            <a href="assets/campus-film.mp4#t=28" data-time="28"><span data-en="Watch the climb">看攀登实机</span> ↗</a>
+          </details>
+          <details><summary data-en="Making interactions feel physical">打磨第一人称交互</summary>
+            <p data-en="I built the badminton loop from borrowing a racket to serving, rallying and returning it. When you spray a guide robot, it flinches once per burst. Water marks stick to the part you hit.">我把借拍、发球、对拉和还拍串成一局完整的羽毛球体验。向导机器人小圆也会回应玩家的动作。每轮喷水，它只轻抖一次，水痕留在被击中的部位。</p>
+            <a href="assets/campus-film.mp4#t=82" data-time="82"><span data-en="Watch the rally">看羽球对拉</span> ↗</a>
+          </details>
+          <details><summary data-en="Rendering on Windows and WebGL">适配桌面与浏览器</summary>
+            <p data-en="I batched static geometry, simplified distant foliage and reduced hidden draws. In a WebGL test at the same entrance viewpoint, draw calls dropped from about 3,700 to 1,140 per frame on the low preset. I also warmed up shaders during loading.">我合并静态模型，简化远景植被，减少被墙体遮挡的绘制。WebGL 流畅档测试中，同一正门视角每帧的绘制调用从约 3,700 次降至约 1,140 次。我还把常用着色器的预热放进了加载阶段。</p>
+          </details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="width foot">
+  <a class="brand" href="#main"><svg class="brandicon" aria-hidden="true"><use href="#mark"/></svg>Walter</a>
+  <a target="_blank" href="https://github.com/Walter-tang-eng/Personal-Website" rel="noopener" data-en="Website source ↗">主页源码 ↗</a>
+  <a href="https://github.com/Walter-tang-eng" target="_blank" rel="me" data-en="Find me on GitHub ↗">在 GitHub 找我 ↗</a>
+</footer>
+<dialog id="cinema" class="dialog" aria-labelledby="filmTitle">
+  <div class="bar"><h2 id="filmTitle" data-en="PolyU Campus 3D · Gameplay 02">理大漫步 · 实机演示 02</h2><button type="button" class="close" aria-label="关闭" data-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <video id="film" controls playsinline preload="none" poster="assets/campus.jpg" src="assets/campus-film.mp4">
+    <track src="assets/zh.vtt" kind="subtitles" srclang="zh-Hans" label="简体中文">
+    <track src="assets/en.vtt" kind="subtitles" srclang="en" label="English">
+  </video>
+  <p id="stalled" hidden><span data-en="If playback is stuck, try continuing without sound.">画面卡住了？可以尝试静音继续。</span> <button id="silent" type="button" data-en="Continue muted">静音继续</button></p>
+  <p id="filmError" hidden><a href="assets/campus-film.mp4" data-en="Open the MP4 directly">直接打开 MP4 视频</a></p>
+  <div class="scene-list" aria-label="片段" data-label="Scenes"></div>
+</dialog>
+<dialog id="arcade" class="dialog" aria-labelledby="starTitle">
+  <div class="bar"><h2 id="starTitle" data-en="Catch the stars">小圆接星星</h2><button class="close" type="button" aria-label="关闭" data-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div class="scores mono"><span id="round">15.0 s</span><span id="score">★ 0</span><span id="best">BEST 0</span></div>
+  <canvas width="680" height="340" id="game" aria-label="左右移动小圆接住落下的星星" data-label="Move left or right to catch stars"></canvas>
+  <div class="game-panel"><div><p data-en="Move with ← →, your mouse or a finger. Catch as many stars as you can in 15 seconds.">方向键、鼠标或手指左右移动，15 秒内尽量多接星星。</p><p role="status" id="result"></p></div><button id="begin" type="button" data-en="Start">开始挑战</button></div>
+</dialog>
+<dialog id="copybox" class="dialog">
+  <div class="bar"><h2 data-en="Portfolio link">作品链接</h2><button class="close" aria-label="关闭" data-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <input readonly aria-label="作品链接" data-label="Portfolio link" value="https://walter-tang-eng.github.io/Personal-Website/">
+</dialog>
+<p id="toast" role="status" aria-live="polite"></p>
+</body>
 </html>
