@@ -104,3 +104,10 @@ footer{font:11px/1.4 var(--mono);color:#9aa4a2;gap:10px;flex-wrap:wrap}
  #select button{font-size:14px}#select small{margin-right:4px}
  footer{font-size:10px}
 }
+
+#select button{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0}
+#select small{flex-shrink:0}
+@media(max-width:560px),(max-height:510px){
+  #select button{font-size:clamp(12px,3vw,14px);padding:10px 3px}
+  #select small{display:none}
+}

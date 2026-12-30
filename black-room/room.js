@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const canvas=$('world'), look=$('look'), play=$('play'), params=new URLSearchParams(location.search);
 let en=params.get('lang')==='en', ready=false, started=false, failed=false, last=null, loaded=0, changing=false;
 const t=(a,b)=>en?b:a;
-Object.assign(window,{roomCrawler:params.get('target')==='crawler',stopped:true,resetRoom:false,soundOn:false,zoom:false});
+Object.assign(window,{roomCrawler:params.get('target')==='crawler',stopped:true,resetRoom:false,savedLamp:false,soundOn:true,zoom:false});
 const keys=new Set(), touches=new Map();
 const curtain=$('curtain'),guide=$('guide');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,14 +14,14 @@ function text(){
  document.documentElement.lang=t('zh-Hans','en');
  $('language').textContent=t('EN','中文');
  document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=t(el.dataset.zh,el.dataset.en)});
- $('back').href='../?lang='+t('zh','en')+'&v=8';
+ $('back').href='../?lang='+t('zh','en')+'&v=9';
  $('pause').setAttribute('aria-label',t('暂停','Pause'));
  $('title').textContent=last?.dead?t('失联','Signal lost'):started?t('暂停','Paused'):t('黑屋','Black Room');
  $('sound').textContent=t('声音 ','Audio ')+(window.soundOn?t('开','on'):t('关','off'));
  $('sound').setAttribute('aria-pressed',window.soundOn);
  $('mad').setAttribute('aria-pressed',!window.roomCrawler);
  $('crawl').setAttribute('aria-pressed',window.roomCrawler);
- $('hint').textContent=window.roomCrawler?t('听地面。瞄准同一条后腿，观察它怎么继续爬。','Listen to the floor. Target one hind leg and watch how it crawls.'):t('它听得见脚步。朝同一条手臂开两枪，观察它的反应。','It hears your footsteps. Hit the same arm twice and watch it react.');
+ $('hint').textContent=window.roomCrawler?t('绕到铁柜后躲开视线。打断后腿可以减缓它的移动速度。','Break sight behind the cabinets. Sever a hind leg to slow the Fool.'):t('按 E 打开手电，在黑暗中找到愚者。打断手臂可以减缓它的移动速度。','Press E to find the Fool in the dark. Sever an arm to slow it down.');
  $('action').textContent=failed?t('重新加载','Retry'):ready?(last?.dead?t('重新开始','Restart'):started?t('继续','Resume'):t('进入黑屋','Enter the room')):changing?t('重置场景','Resetting'):loaded>=100?t('准备场景','Preparing scene'):t('加载三维场景','Loading 3D scene');
  $('num').textContent=ready||failed?'↗':loaded+'%';
  play.disabled=!ready&&!failed;
@@ -30,7 +30,7 @@ function text(){
  if(last)showState(last);
 }
 function showState(s){
- $('who').textContent=(window.roomCrawler?t('爬行者','Crawler'):t('疯子','Mad Fool'))+'  /  '+(s.hp<=0?t('已倒下','Down'):s.locked?t('追击','Alert'):t('游荡','Roaming'));
+ $('who').textContent=(window.roomCrawler?t('愚者（爬行）','Fool (Crawling)'):t('愚者（步行）','Fool (Walking)'))+'  /  '+(s.hp<=0?t('已倒下','Down'):s.locked?t('追击','Alert'):t('游荡','Roaming'));
  $('vital').firstElementChild.style.width=Math.max(0,s.hp*100/(window.roomCrawler?150:60))+'%';
  const label=window.roomCrawler?t('后腿','Hind legs'):t('手臂','Arms');
  $('parts').textContent=label+'  '+Math.max(0,s.l)+'  /  '+Math.max(0,s.r);
@@ -127,8 +127,9 @@ function resume(){
  canvas.focus({preventScroll:true});
  if(last?.dead)switchRoom(window.roomCrawler);
  if(window.soundOn)wake();
+ if(!window.roomCrawler&&!last?.lamp)say(matchMedia('(pointer: coarse)').matches?t('轻触 ☼ 打开手电','Tap ☼ for light'):t('E  ·  打开手电','E  ·  Flashlight'));
  if(!matchMedia('(pointer: coarse)').matches){
-   const drag=()=>say(t('按住拖动转向，轻点射击','Drag to look, tap to fire'));
+   const drag=()=>say(t('E 手电  ·  按住拖动转向，轻点射击','E for light  ·  Drag to look, tap to fire'));
    try{if(look.requestPointerLock)look.requestPointerLock()?.catch(drag);else drag()}catch{drag()}
  }
 }
@@ -220,7 +221,7 @@ function problem(err){
 async function boot(){
  text();
  try{
-  const mainPack='core.pck?v=8';
+  const mainPack='core.pck?v=9';
   const fileSizes={...window.ROOM_BYTES,[mainPack]:window.ROOM_BYTES['core.pck']};
   const engine=new Engine({executable:'core',canvas,canvasResizePolicy:0,focusCanvas:false,fileSizes,ensureCrossOriginIsolationHeaders:false});
   await engine.startGame({mainPack,onProgress:(n,total)=>{

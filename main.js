@@ -38,9 +38,8 @@ function setLanguage(english){
     if (!el.dataset.labelZh) el.dataset.labelZh = el.getAttribute("aria-label");
     el.setAttribute("aria-label",english ? el.dataset.label : el.dataset.labelZh);
   }
-  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=8";
+  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=9";
   $(".buddy svg").setAttribute("aria-label",say("机器人","Robot"));
-  $("#pdf").href = "assets/Walter-Portfolio-"+say("ZH","EN")+".pdf?v=8";
   const home=isEN()?shareUrl():$('link[rel="canonical"]').href;
   const printLink=$(".print-link a");
   printLink.href=home;
@@ -134,20 +133,33 @@ function shareUrl(time){
   if(time!==undefined) link.searchParams.set("t",String(time));
   return link.href;
 }
-async function share(time){
-  const address=shareUrl(time);
+const copyDialog=$("#copybox"), copyField=$("#copybox input");
+copyDialog.addEventListener("close",()=>{copyField.value=""});
+async function copyValue(value,status,success,title){
   try{
-    await navigator.clipboard.writeText(address);
-    const status=time===undefined ? $("#toast") : $("#copied-at");
-    status.textContent=say("已复制链接","Link copied");
+    await navigator.clipboard.writeText(value);
+    status.textContent=success;
     clearTimeout(shareTimers.get(status));
     shareTimers.set(status,setTimeout(()=>status.textContent="",2200));
   }catch{
-    $("#copybox input").value=address;
-    openDialog($("#copybox"));
-    $("#copybox input").select();
+    $("#copybox h2").textContent=title;
+    copyField.setAttribute("aria-label",title);
+    copyField.value=value;
+    openDialog(copyDialog);
+    copyField.focus();
+    copyField.select();
   }
 }
+function share(time){
+  return copyValue(shareUrl(time),time===undefined?$("#toast"):$("#copied-at"),
+    say("已复制链接","Link copied"),say("作品链接","Portfolio link"));
+}
+$("#copyEmail").addEventListener("click",()=>{
+  const user=["2110","5863","d"].join("");
+  const host=["connect","polyu","hk"].join(".");
+  copyValue([user,host].join("@"),$("#toast"),say("邮箱已复制","Email copied"),
+    say("请手动复制邮箱","Copy email manually"));
+});
 $("[data-share]").addEventListener("click",()=>share());
 $("#share-clip").addEventListener("click",()=>share(Math.min(174,Math.floor(film.currentTime))));
 const requestedTime=initialParams.get("t");
@@ -170,7 +182,7 @@ window.addEventListener("beforeprint",()=>{
 });
 window.addEventListener("afterprint",()=>{
   if (printState) all("details").forEach((el,i)=>el.open=printState[i]);
-  for (const clip of all(".clip")) clip.href = "assets/campus-film.mp4?v=8#t=" + clip.dataset.time;
+  for (const clip of all(".clip")) clip.href = "assets/campus-film.mp4?v=9#t=" + clip.dataset.time;
   printState = null;
 });
 
@@ -178,41 +190,16 @@ setLanguage(initialParams.has("lang") ? initialParams.get("lang")==="en" : stora
 
 // Weather is independent of the destination. Indoor venues and the night stage have dedicated camera tracks.
 const tour = [
-  {
-    name:["红磡天桥","Hung Hom footbridge"], photo:"campus", time:0, media:["vista-day","vista-gold","vista-rain"],
-    note:["每天从红磡站走到理大，我通常只顾着赶路。做游戏时，我第一次停下来，数天桥的柱子，看车从桥下开过。我想让开场也有这个停顿。先让你认出脚下的路，再把镜头升高，看清这座城市把校园围得有多紧。",
-      "On the walk from Hung Hom Station I’m usually in a hurry. Building this bridge made me stop, count the columns and watch traffic pass underneath. I wanted the opening to have that pause. Start on a path you recognise, then lift the camera until you can see how tightly the city wraps around the campus."]
-  },
-  {
-    name:["赛马会创新楼","Innovation Tower"], photo:"tower", time:28, media:["spire-day","spire-gold","spire-rain"],
-    note:["在楼下看，创新楼最抢眼的是一层层白色曲线。挂上攀绳后，我总盯着眼前那一小截墙。我把最后一次翻身留到屋顶边缘，让视野一下子打开。现在切到日落，再试试雨天，看看哪一道弧线最先接住光。",
-      "From the ground, I notice the building’s long white curves. On the rope, I stare at a tiny patch of wall. I saved the last pull for the roof edge so the skyline fills the screen all at once. Try dusk and rain from the same angle and watch which curve catches the light first."]
-  },
-  {
-    name:["玻璃广场舞台","Glass Plaza stage"], photo:"stage", time:65, media:["showtime"],
-    note:["白天，从玻璃顶棚下经过，这里只是一段去上课的路。等天黑，走到舞台前的光圈里，选一首歌。短音点一下，长音跟着节拍按住。连击成功时，身边的光柱会扫过整个广场。",
-      "By day, the glass canopy shelters a shortcut to class. Come back at night and step into the circle to pick a track. Tap the short notes and hold the long ones. Build a streak and beams of light sweep across the plaza."]
-  },
-  {
-    name:["文康大楼","Communal Building"], photo:"stairs", time:82, media:["hallcourt"],
-    note:["我沿着文康的楼梯反复走，找能从玻璃后面看见球网的第一级台阶。进场后，你要从长椅上借拍，打完还得送回原处。中途想重来，对手会慢慢退场，再出现在发球位。这样，球馆里的一局就有了开头和结尾。",
-      "I kept walking down these stairs to find the first step where the net comes into view. Inside, you borrow a racket from the bench and return it after the match. Restart a rally and your opponent fades out, then reappears at the service line. Those small routines give a visit to the court a beginning and an end."]
-  },
-  {
-    name:["邵逸夫体育馆","Shaw Sports Hall"], photo:"shaw", time:110, media:["shaw"],
-    note:["穿过红白色走廊，刷卡进馆，两副篮架就在眼前。先在篮下试投，再退到三分线外。蓄力条经过绿色区域时松手，听球是碰了篮筐，还是干净地穿过球网。",
-      "Follow the red and white corridor and tap in at the gate. Try a shot from under the basket, then step beyond the arc. Release in the green zone and listen for the difference between a rim shot and a clean swish."]
-  },
-  {
-    name:["X 座室内足球","Block X futsal"], photo:"pitch", time:121, media:["pitch"],
-    note:["从天桥入口下楼，先到二层看台。隔着栏杆能看清整片球场，到了场上，视线却只剩眼前几米。试着带球把防守队员引到边线，回传给中路的队友，再跑到门前要球。",
-      "The stairs from the footbridge open onto a balcony. From there you can read the whole pitch. Down at court level, the nearest defender fills your view. Draw them wide, pass inside and run to the goal to call for the ball."]
-  },
-  {
-    name:["室外泳池","Outdoor pool"], photo:"pool", time:137, media:["lap","lap-gold","lap-rain"],
-    note:["我第一次套中小鸭，下一秒就被弹出的文字挡住了视线。后来我把计分和时间收进底部的小条，让向导站到长椅旁。再回到池边，最先抓住眼睛的就是水里晃动的黄色小点。等它游到第六道，再试着出手。",
-      "When I landed my first ring, a message popped up right over the action. I moved the score and timer to a small strip at the bottom and gave the guide a spot beside the bench. Now the first thing I notice is a tiny yellow dot bobbing on the water. Wait until it reaches lane six, then throw."]
-  }
+  {"name": ["红磡天桥", "Hung Hom footbridge"], "photo": "campus", "time": 0, "media": ["vista-day", "vista-gold", "vista-rain"], "note": ["从红磡站出来，跟着桥下的车流走一段。先看天桥尽头那排红砖楼，再切到日落，同一排窗户会映出一条金边。下雨时，顺着有盖的一侧就能一路走进校园。", "Follow the traffic beneath the footbridge from Hung Hom Station. At sunset, the windows at the far end pick up a thin band of gold. In the rain, the covered side leads all the way to campus."]},
+  {"name": ["赛马会创新楼", "Innovation Tower"], "photo": "tower", "time": 28, "media": ["spire-day", "spire-gold", "spire-rain"], "note": ["在红砖楼之间找那道白色的弧线。白天能看清一层层向外伸出的楼板，傍晚转角先亮起来。顺着外墙的绳索往上爬，翻过最后一道边沿，就能看见维港。", "Look for a white curve among the brick buildings. Daylight reveals the overhanging floors. At dusk the corners catch the last of the sun. Follow the rope over the final ledge for a view of Victoria Harbour."]},
+  {"name": ["中央草坪", "Central lawn"], "photo": "lawn", "time": 50, "media": ["quad-day", "quad-gold", "quad-rain"], "note": ["从旁边的连廊看，中央草坪只是一块安静的空地。走进草地开始躲避球，四周都有来球。退到边线能多看见几个方向，留给自己躲闪的距离也更短。", "The central lawn looks quiet from the walkway. Start a dodgeball round and balls come in from every side. From the edge you can see more of the field, but you have less room to dodge."]},
+  {"name": ["室外泳池", "Outdoor pool"], "photo": "pool", "time": 137, "media": ["lap", "lap-gold", "lap-rain"], "note": ["天气一变，最先看出区别的是水面。黄昏时，楼影横过整条泳道。雨点打散倒影后，可以沿着浮标找准方向，赶在小黄鸭游出射程前抛出手里的圈。", "The changing light is easiest to see on the water. At dusk a building’s shadow stretches across the lanes. When rain breaks up its reflection, use the lane ropes to line up a throw before a duck swims out of reach."]},
+  {"name": ["校园俯瞰", "Campus from above"], "photo": "bird", "time": 7, "media": ["bird-day", "bird-gold", "bird-rain"], "note": ["把视线从正门移到屋顶上方，找找白色的创新楼、中央草坪和室外泳池。从地面走过去要转好几次弯，在空中却一眼就能看清它们之间的距离。", "Look beyond the main entrance for the white tower, central lawn and outdoor pool. On foot it takes several turns to get from one to the next. From the rooftops you can see how close they are."]},
+  {"name": ["玻璃广场舞台", "Glass Plaza stage"], "photo": "stage", "time": 65, "media": ["showtime"], "note": ["雨天或入夜后，广场上会亮起一个光圈。走进去选一首曲子，短音点按，长音按住。连着踩准几拍，再看灯光怎么沿着舞台铺开。", "At night or in the rain, step into the circle of light on the plaza. Pick a track, tap short notes and hold the long ones. Keep a streak going to see the lights spread across the stage."]},
+  {"name": ["文康大楼", "Communal Building"], "photo": "stairs", "time": 82, "media": ["hallcourt"], "note": ["从检录处往里走，借一把球拍，站进发球区。接高远球时先往后退一点，回球后尽快回到中场。想再打一局可以直接重开，离开球馆前记得还拍。", "Walk past check-in, borrow a racket and take your place in the service court. Step back for a high clear and recover to the centre after the return. Play another round or return the racket before you leave."]},
+  {"name": ["邵逸夫体育馆", "Shaw Sports Hall"], "photo": "shaw", "time": 110, "media": ["shaw"], "note": ["先站在罚球线试投，再挪到侧翼。篮板的角度变了，出手时机也得跟着调。等投篮条进入绿区再松手，看看这一球是擦板入筐，还是弹到队友面前。", "Try a free throw, then step out to the wing. Watch how the angle to the backboard changes. Release in the green zone and see whether the shot banks in or leaves a rebound for a teammate."]},
+  {"name": ["X 座室内足球", "Block X futsal"], "photo": "pitch", "time": 121, "media": ["pitch"], "note": ["从二楼栏杆边能看清整块五人制球场。下场后，视野一下子窄了。先看队友的位置，再带球吸引防守，等边路空出来就把球分过去。", "From the upstairs railing the whole futsal court fits in view. At pitch level there is much less to see. Check where your teammates are, draw a defender in and pass wide as the space opens up."]},
+  {"name": ["室内泳池 · 障碍挑战", "Indoor obstacle swim"], "photo": "dive", "time": 147, "media": ["dive"], "note": ["在水面上能看清下一道障碍，却不一定看得见下面的空隙。先侧移避开漂浮物，靠近横杆时下潜，从底下穿过去，再浮上来找下一条路线。", "From the surface you can spot the next obstacle but not always the gap underneath. Dodge the floats, dive just before the crossbar and come up on the other side to plan your next move."]}
 ];
 const stops=all(".route button"), screenLink=$(".screen"), cover=$(".panorama img");
 const intro=$("#intro"), pano=$(".panorama"), views=all(".season [data-view]");
@@ -227,6 +214,8 @@ function allowReel(){
 function motionLabel(){
   const paused=!allowReel();
   $("#toggleMotion").setAttribute("aria-label", paused?say("播放动态背景","Play background video"):say("暂停动态背景","Pause background video"));
+  const indoor=tour[stopIndex].media.length===1;
+  $("#motionText").textContent=paused ? (indoor?say("播放画面","Play video"):say("播放","Play")) : (indoor?say("暂停画面","Pause video"):say("暂停","Pause"));
   $("#toggleMotion").classList.toggle("held",paused);
 }
 function syncReel(){
@@ -280,7 +269,7 @@ function chooseStop(index){
   const timing=[Math.floor(stop.time/60),stop.time%60].map(twoDigits).join(":");
   $(".duration").textContent=index?timing:"02:55";
   screenLink.dataset.time=stop.time;
-  screenLink.href="assets/campus-film.mp4?v=8"+(index?"#t="+stop.time:"");
+  screenLink.href="assets/campus-film.mp4?v=9"+(index?"#t="+stop.time:"");
   screenLink.setAttribute("aria-label",index?say("播放"+stop.name[0]+"片段","Play from "+stop.name[1]):say("播放完整演示片","Play the full film"));
   views.forEach((button,i)=>{
     button.hidden=!outdoor;
@@ -324,6 +313,21 @@ chooseStop(0);
 // The guide follows a nearby pointer. Touch users can tap to talk.
 const buddy = $(".buddy"), speech = $("#speech");
 const guideLines = {
+  lawn:[
+    ["往左躲！等下，那是我的左边。","Dodge left! Oh, that was my left."],
+    ["草地上那颗球刚才还在我头顶。","That ball on the grass just grazed my antenna."],
+    ["去边线歇会儿？我帮你望风。","Need a break? I’ll watch the sidelines."]
+  ],
+  bird:[
+    ["看见我了吗？草坪边上那个小白点。","See that little white dot by the lawn? That’s me."],
+    ["从这里看，泳池像块蓝色的橡皮。","The pool looks like a blue eraser from up here."],
+    ["下去的时候，能顺便捎我一程吗？","Can I catch a ride back down?"]
+  ],
+  dive:[
+    ["你潜水，我在岸上掐表。","You dive. I’ll run the stopwatch."],
+    ["前面那一杆，记得从水下过！","Go under that next bar!"],
+    ["我只防泼水，潜水可不行。","I’m splashproof. Diving is a different story."]
+  ],
   campus:[
     ["嗨，我是小圆。跟紧我，别跟丢了！","I’m Yuan. Stay close!"],
     ["你走天桥，我数红砖。","You lead. I’ll count the bricks."],
@@ -422,24 +426,26 @@ lang.addEventListener("click",()=>{
 
 // Each photograph comes from the campus project. Only link to a film cue when
 // there's a matching scene. The full-resolution image is requested on demand.
-const locations=[["visit-metropolis","红磡站外","Hung Hom",null,"走出车站，我想先看见楼和车，再找到通往校园的那座天桥。远处的窗带做了几种深浅，让同一片玻璃在白天也有层次。","Outside the station I wanted the footbridge to stand out against a busy skyline. Alternating bands of glass give the towers depth in daylight."],
-  ["vista-gold","红磡天桥","Footbridge",0,"我把最熟悉的上学路放在第一幕。镜头从天桥起步，沿着车流退开，刚才还挡住视野的红砖墙慢慢拼成了一座校园。","The opening follows my commute. Pull back over the traffic and the brick wall that filled the frame becomes part of a whole campus."],
-  ["visit-pq","P / Q 座","Blocks P & Q",null,"天桥尽头的红砖楼是我的方向标。沿着入口的路牌走到广场，试着在一块块发光的落点间踩着滑板转弯。","These red brick towers are my compass at the end of the bridge. Follow the signs to the plaza, then try to carve between the glowing skateboard targets."],
-  ["visit-gate","畅运道正门","Main entrance",12,"正门的楼梯最适合拿来练滑板。走路时只会看一眼的台阶，站上板以后得一边看坡度，一边找下一个圈。","On foot I barely notice these steps. Put a skateboard under me and I have to read the slope while lining up the next ring."],
-  ["spire-gold","创新楼","Innovation Tower",28,"攀到最后几米，你只能看到白色外墙。我把屋顶的视野留到翻过边沿才揭开，让那一整段攀登有个值得停下来的终点。","The last few metres are almost all white wall. I kept the view hidden until the final pull over the ledge so there’s a reason to stop at the top."],
-  ["visit-lawn","中央草坪","Central lawn",50,"站在草坪中间，离哪边都不远，也最容易被不同方向的球包围。我的躲避球测试常常从这里开始，先看一圈，再决定往哪跑。","The centre looks safe until balls start arriving from every side. I test the dodgeball game here by checking the edges before committing to a run."],
-  ["visit-court","钟楼广场","Clock tower",null,"雨天我最喜欢看钟楼下面这一段路。广场上脚下有水声，再往前走几步进了棚，脚步应该马上干下来。屋顶的边界也要用耳朵来检查。","I check this route by ear in the rain. Across the plaza each step sounds wet. A few steps under cover and the sound should change exactly at the roofline."],
-  ["stage","玻璃广场","Glass Plaza",65,"白天可以从广场穿过去。下雨或入夜再来，同一块地方会亮起舞台。站上去跟着节拍跳，平时路过的看台就有了用处。","Walk straight through in daylight. Come back at night or in the rain and the plaza lights up for a rhythm game. The steps along the edge become the audience seats."],
-  ["hallcourt","文康大楼","Communal Building",82,"球馆埋得很深。下楼时我让玩家从玻璃后面先瞥见球场，到门口再借拍。场上的对手会等你走进半场，才开始这一局。","The hall sits deep underground. You glimpse a court through glass on the way down, borrow a racket at the entrance and walk into your half to start."],
-  ["visit-hoop","邵逸夫体育馆","Shaw Sports Hall",110,"第一人称投篮时，侧移一小步也可能让手臂挡住篮筐。我把瞄准动作和走路摆臂分开，让你能边挪位置边等出手时机。","In first person a single sidestep could swing an arm across the basket. Separating the shooting pose from the walk cycle keeps the rim in sight while you line up a shot."],
-  ["visit-driver","地下车道","Kart tunnel",null,"VA 和 X 座之间的通道很长，我索性把它变成往返赛道。你可以从任一端上车，倒车打方向，再听着电机声加速。","The tunnel between VA and Block X was a long walk, so I made it a two-way kart route. Start at either end, steer in reverse and listen for the motor as you accelerate."],
-  ["visit-futsal","X 座体育中心","Block X",121,"下楼梯时，墙挡着球场。转出楼梯间，视线越过二层横栏，整片木地板才出现。再下一层，就能从看球的人变成上场的人。","A wall screens the court on the stairs. Turn onto the gallery and the whole floor opens up beyond one long rail. Another flight takes you from spectator to player."],
-  ["visit-roof","天台球场","Rooftop court",131,"我把球场放在围网里面，把视线留给外面的楼群。发球时抬起头，先看到球，再看到夕阳下的天际线。","The fence keeps the ball in but leaves the skyline open. Look up to serve and the city comes into view just behind the ball."],
-  ["lap","室外泳池","Outdoor pool",137,"泳道线给了我一把现成的尺。看着鸭子从一条线游向另一条线，玩家能估算浮圈飞到水面时，它会游到哪儿。","Lane ropes make a useful ruler. Watch a duck cross from one to the next and estimate where it will be when the ring reaches the water."],
-  ["visit-indoor","室内泳池","Indoor pool",147,"在水面上换道躲鸭，遇到横在前面的障碍就潜下去。相同的五十米泳道，加入深度以后，多了一条从下方绕过去的路。","Switch lanes around the ducks, then dive under a barrier. Adding depth gives a familiar fifty-metre lane another route."],
-  ["visit-lib","包玉刚图书馆","Library",155,"平常找书，我靠书架编号认路。追机器人的时候，长书架先挡住它，再在下一个转角把它交还给你。原来的排架就够我做一座迷宫。","I usually navigate by shelf numbers. When I chase a robot here, the same shelves hide it and give it away at the next turn. The library already had a maze."],
-  ["visit-nightbridge","天桥夜景","Bridge at night",161,"夜里从校园往车站走，栏杆上的灯一路延伸到站口。走到中间回头，能看见天桥另一端的红砖楼群。","On the walk back, the rail lights lead to the station. Turn around halfway to see the brick buildings at the campus end of the bridge."],
-  ["visit-green","U Garden","U Garden",null,"有些门在这版里仍然关着。我给餐厅加了玻璃双门，隔着玻璃能看见里面的餐桌。走到门口，你可以判断这是什么地方，也知道今天进不去。","Some doors still stay closed in this build. Through the glass you can see the dining tables. The room tells you what it is, and the sign tells you it’s closed."]];
+const locations=[
+  ["bird-day", "校园俯瞰", "Campus from above", 7, "从桥头升到屋顶上方，能看清车站、红砖楼和正门之间的步行路线。", "Rise above the bridge to trace the walking route from the station past the red brick buildings to the main entrance."],
+  ["visit-metropolis", "红磡站外", "Hung Hom", null, "从红磡站出来，先看车流，再找横跨车道的天桥。桥那头，红砖楼之间露出的路口就是进校园的方向。", "Outside Hung Hom Station, look across the traffic for the footbridge. The gap between the brick buildings at the far end marks the way onto campus."],
+  ["vista-gold", "红磡天桥", "Footbridge", 0, "傍晚过桥，右手边的玻璃开始反光。走到桥中间回头，正好能看见车站和脚下的几条车道。", "At dusk the glass on the right catches the sun. Turn around halfway across the bridge to see the station and the traffic below."],
+  ["visit-pq", "P / Q 座", "Blocks P & Q", null, "在天桥尽头沿 P、Q 座的路牌走到广场。亮起的落点有高有低，先看好下一步再起跳。", "Follow the signs for Blocks P and Q into the plaza. The lit landing spots vary in height, so pick the next one before you jump."],
+  ["visit-gate", "畅运道正门", "Main entrance", 12, "正门的楼梯最适合拿来练滑板。走路时只会看一眼的台阶，站上板以后得一边看坡度，一边找下一个圈。", "On foot I barely notice these steps. Put a skateboard under me and I have to read the slope while lining up the next ring."],
+  ["spire-gold", "创新楼", "Innovation Tower", 28, "最后几米，视野里几乎只剩下白色外墙。翻过天台边沿，维港和两岸的楼群才一起出现。", "For the last few metres all you can see is the white facade. Pull over the roof edge and the harbour opens up between the two skylines."],
+  ["visit-lawn", "中央草坪", "Central lawn", 50, "站在草地中央，退路最多，也最容易被来球包围。先侧身让过第一颗球，落脚前看一眼斜后方。", "At midfield there is room to dodge in any direction. Slip past the first ball and check over your shoulder before committing to a second step."],
+  ["visit-court", "钟楼广场", "Clock tower", null, "沿钟楼往连廊走几步，雨声还在，脚下溅起的水声却停了。走出屋檐，能听见鞋底重新踩上湿地。", "Take a few steps from the clock tower into the arcade. You can still hear the rain, but the splashing stops until you step out from under the roof."],
+  ["stage", "玻璃广场", "Glass Plaza", 65, "白天可以从广场穿过去。下雨或入夜再来，同一块地方会亮起舞台。站上去跟着节拍跳，平时路过的看台就有了用处。", "Walk straight through in daylight. Come back at night or in the rain and the plaza lights up for a rhythm game. The steps along the edge become the audience seats."],
+  ["hallcourt", "文康大楼", "Communal Building", 82, "沿楼梯下到球馆，经过检录处，在门口借拍。对手会等你发球。比赛结束后，回到入口把球拍放回原位。", "Follow the stairs down to check-in and pick up a racket by the entrance. Your opponent waits for the serve. Return the racket on the way out."],
+  ["visit-hoop", "邵逸夫体育馆", "Shaw Sports Hall", 110, "从底角运球到侧翼，篮板在视野里慢慢转正。起跳后留意投篮条，指针进入绿区就可以松手。", "Dribble out of the corner and watch the backboard come into view. Jump and release as the marker enters the green zone."],
+  ["visit-driver", "地下车道", "Kart tunnel", null, "地下车道连着 VA 和 X 座。两头都能上车，选好方向，沿着车道穿过弯道，开到另一边下车。", "The tunnel links Blocks VA and X. Pick up a kart at either end, follow the bends and get out at the opposite end."],
+  ["visit-futsal", "X 座体育中心", "Block X", 121, "下楼梯时，墙挡着球场。转出楼梯间，视线越过二层横栏，整片木地板才出现。再下一层，就能从看球的人变成上场的人。", "A wall screens the court on the stairs. Turn onto the gallery and the whole floor opens up beyond one long rail. Another flight takes you from spectator to player."],
+  ["visit-roof", "天台球场", "Rooftop court", 131, "围网里是网球场，围网外是整排楼群。傍晚发球，抛起来的球会短暂越过天际线。", "A mesh fence separates the rooftop court from the skyline. Toss the ball for a serve at dusk and it briefly clears the buildings."],
+  ["lap", "室外泳池", "Outdoor pool", 137, "浮标把水面分成一条条泳道。看小黄鸭游过一条泳道要多久，朝它前面一点抛圈。", "Use the lane ropes to judge how fast the duck is swimming. Aim a little ahead so the ring and the duck arrive together."],
+  ["visit-indoor", "室内泳池", "Indoor pool", 147, "在水面上换道躲鸭，遇到横在前面的障碍就潜下去。相同的五十米泳道，加入深度以后，多了一条从下方绕过去的路。", "Switch lanes around the ducks, then dive under a barrier. Adding depth gives a familiar fifty-metre lane another route."],
+  ["visit-lib", "包玉刚图书馆", "Library", 155, "机器人钻进书架间的小路，到了转角就看不见了。记住它经过的书架编号，换一条走道去前面堵它。", "The robot disappears around the end of a shelf. Check the shelf number and cut through the next aisle to intercept it."],
+  ["visit-nightbridge", "天桥夜景", "Bridge at night", 161, "夜里从校园往车站走，栏杆上的灯一路延伸到站口。走到中间回头，能看见天桥另一端的红砖楼群。", "On the walk back, the rail lights lead to the station. Turn around halfway to see the brick buildings at the campus end of the bridge."],
+  ["visit-green", "U Garden", "U Garden", null, "黄铜门框和双扇玻璃门后面是 U Garden。餐厅暂未开放，从门外能看到里面的桌椅。", "Behind the brass frame and double glass doors is U Garden. The restaurant is closed, but the tables are visible through the glass."]];
 const album=$("#album"), sheets=$("#locations");
 let focusStop=0;
 for(const [i, [asset,zh,en]] of locations.entries()){

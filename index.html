@@ -20,8 +20,8 @@
   <meta name="twitter:description" content="Watch PolyU Campus 3D and explore Walter’s interactive portfolio.">
   <link rel="canonical" href="https://walter-tang-eng.github.io/Personal-Website/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script defer src="main.js?v=8"></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script defer src="main.js?v=9"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -29,7 +29,6 @@
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.2A1.4 1.4 0 0 1 8.1 3l12.4 7.8a1.4 1.4 0 0 1 0 2.4L8.1 21A1.4 1.4 0 0 1 6 19.8Z"/></symbol>
   <symbol id="next" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
   <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1 7Q21 22 16 16H8Q3 22 2 17l1-7q1-5 5-5Z"/><path d="M6 11h4M8 9v4m7-1h.1m2.4-2h.1"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
   <symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6.5.5L5 13a4.2 4.2 0 0 0 6 6l2.5-2.5M10.5 7.5 13 5a4.2 4.2 0 0 1 6 6l-2.5 2.5"/></symbol>
@@ -40,11 +39,11 @@
   <a class="brand" href="./?lang=zh" aria-label="Walter"><svg class="brandicon" aria-hidden="true"><use href="#mark"/></svg>Walter</a>
   <nav aria-label="主页" data-label="Main">
     <a href="#work" data-en="Campus tour">校园手记</a>
-    <a href="#chapters" data-en="Chapters">精彩片段</a>
+    <a href="#chapters" data-en="Gameplay">玩法展示</a>
     <a href="#resume" data-en="Résumé">个人简历</a>
   </nav>
   <div class="utilities">
-    <a class="lab-tab" href="lab/?lang=zh&amp;v=8" aria-label="恐怖游戏实验室" data-label="Horror game lab"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg><span data-en="Horror lab">恐怖游戏实验室</span><span class="lab-short" data-en="Horror lab">恐怖试玩</span></a>
+    <a class="lab-tab" href="lab/?lang=zh&amp;v=9" aria-label="恐怖游戏实验室" data-label="Horror game lab"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg><span data-en="Horror lab">恐怖游戏实验室</span><span class="lab-short" data-en="Horror lab">恐怖试玩</span></a>
     <button class="language" type="button" aria-label="Switch to English">EN</button>
     <a class="github" href="https://github.com/Walter-tang-eng" rel="me" target="_blank">GitHub <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
   </div>
@@ -84,13 +83,13 @@
     <h2 data-en="I turned my campus into a game.">我把香港理工大学<br>做成了一款游戏。</h2>
     <p data-en="In PolyU Campus 3D, I rebuilt the walk from Hung Hom Station to The Hong Kong Polytechnic University. Given a rope on your way to class, would you climb Innovation Tower for the sunset?">在《理大漫步》里，我重建了从红磡站到学校的路。如果半路递给你一根攀绳，你会爬上创新楼看日落吗？</p>
     <div class="actions">
-      <a class="pill primary" href="assets/campus-film.mp4?v=8" data-time="0"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Watch film">完整实机演示</span><small>02:55</small></a>
+      <a class="pill primary" href="assets/campus-film.mp4?v=9" data-time="0"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Watch film">完整实机演示</span><small>02:55</small></a>
       <a class="pill secondary" href="#resume"><span data-en="Résumé">查看简历</span><svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
     </div>
   </div>
     <div class="showcase">
       <div class="cabinet">
-        <a class="screen" data-time="0" href="assets/campus-film.mp4?v=8" aria-label="播放完整演示片">
+        <a class="screen" data-time="0" href="assets/campus-film.mp4?v=9" aria-label="播放完整演示片">
           <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="orbital" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1 -96 0"/></defs>
             <text fill="currentColor"><textPath href="#orbital" textLength="299">POLYU CAMPUS 3D · WATCH FILM · </textPath></text>
@@ -113,7 +112,7 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14C0 11 2 6 6 6c2-6 11-5 12 1 5 0 6 7 1 7M9 13l-3 6m8-6-4 9m8-8-3 6"/></svg>
         <span data-en="Rain">雨天</span>
       </button>
-      <button type="button" id="toggleMotion" aria-label="暂停动态背景"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="hold" fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="resume-play" fill="currentColor" d="M6 3v18l15-9z"/></svg></button>
+      <button type="button" id="toggleMotion" aria-label="暂停动态背景"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="hold" fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="resume-play" fill="currentColor" d="M6 3v18l15-9z"/></svg><span id="motionText">暂停</span></button>
     </div>
     <div class="itinerary" hidden>
       <div class="route-picker">
@@ -121,16 +120,19 @@
         <div id="stops" class="route" role="group" aria-label="选择校园站点" data-label="Select a campus stop">
           <button type="button" aria-pressed="true"><img src="assets/thumb-vista-day.webp" alt=""><span data-en="Bridge">天桥</span></button>
           <button type="button" aria-pressed="false"><img src="assets/thumb-spire-day.webp" alt=""><span data-en="Tower">创新楼</span></button>
-          <button type="button" aria-pressed="false"><img src="assets/thumb-showtime.webp" alt=""><span data-en="Stage">舞台</span></button>
-          <button type="button" aria-pressed="false"><img src="assets/thumb-hallcourt.webp" alt=""><span data-en="Court">文康</span></button>
+          <button type="button" aria-pressed="false"><img src="assets/thumb-quad-day.webp" alt=""><span data-en="Lawn">中央草坪</span></button>
+          <button type="button" aria-pressed="false"><img src="assets/thumb-lap.webp" alt=""><span data-en="Pool">室外泳池</span></button>
+          <button type="button" aria-pressed="false"><img src="assets/thumb-bird-day.webp" alt=""><span data-en="Aerial">校园俯瞰</span></button>
+          <button type="button" aria-pressed="false"><img src="assets/thumb-showtime.webp" alt=""><span data-en="Stage">玻璃舞台</span></button>
+          <button type="button" aria-pressed="false"><img src="assets/thumb-hallcourt.webp" alt=""><span data-en="SH2">文康</span></button>
           <button type="button" aria-pressed="false"><img src="assets/thumb-shaw.webp" alt=""><span data-en="Shaw">邵逸夫</span></button>
           <button type="button" aria-pressed="false"><img src="assets/thumb-pitch.webp" alt=""><span data-en="Futsal">室内足球</span></button>
-          <button type="button" aria-pressed="false"><img src="assets/thumb-lap.webp" alt=""><span data-en="Pool">泳池</span></button>
+          <button type="button" aria-pressed="false"><img src="assets/thumb-dive.webp" alt=""><span data-en="Dive">室内障碍</span></button>
         </div>
         <button type="button" class="route-arrow" id="nextStop" aria-controls="stops" aria-label="下一站" data-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
       <div class="station-entry" aria-live="polite" aria-atomic="true">
-        <h3><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Walter’s field notes">校园手记</span><b class="mono" id="stop-index">01 / 07</b></h3>
+        <h3><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Walter’s field notes">校园手记</span><b class="mono" id="stop-index">01 / 10</b></h3>
         <p id="memo"></p>
       </div>
     </div>
@@ -138,55 +140,55 @@
 </section>
 <section class="width chapters" id="chapters" aria-labelledby="clips">
   <div class="sectionhead">
-    <h2 id="clips"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Gameplay highlights">精彩片段</span></h2>
+    <h2 id="clips"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Gameplay">玩法展示</span></h2>
     <button type="button" class="copy" data-share><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span data-en="Copy portfolio link">复制作品链接</span></button>
   </div>
   <div class="chapter-grid">
-    <a class="clip web-note" href="assets/campus-film.mp4?v=8#t=12" data-time="12">
+    <a class="clip web-note" href="assets/campus-film.mp4?v=9#t=12" data-time="12">
       <div><img src="assets/thumb-visit-gate.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT12S">00:12</time></div>
       <h3><span data-en="Skating at the main gate">正门滑板穿环</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip" href="assets/campus-film.mp4?v=8#t=28" data-time="28">
+    <a class="clip" href="assets/campus-film.mp4?v=9#t=28" data-time="28">
       <div><img src="assets/thumb-tower.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT28S">00:28</time></div>
       <h3><span data-en="Climb Innovation Tower">攀上创新楼</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip web-note" href="assets/campus-film.mp4?v=8#t=50" data-time="50">
+    <a class="clip web-note" href="assets/campus-film.mp4?v=9#t=50" data-time="50">
       <div><img src="assets/thumb-visit-lawn.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT50S">00:50</time></div>
       <h3><span data-en="Dodgeball on the lawn">中央草坪躲避球</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip" href="assets/campus-film.mp4?v=8#t=65" data-time="65">
+    <a class="clip" href="assets/campus-film.mp4?v=9#t=65" data-time="65">
       <div><img src="assets/thumb-stage.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT65S">01:05</time></div>
       <h3><span data-en="Glass Plaza after dark">玻璃广场热舞</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip" href="assets/campus-film.mp4?v=8#t=82" data-time="82">
+    <a class="clip" href="assets/campus-film.mp4?v=9#t=82" data-time="82">
       <div><img src="assets/thumb-shuttle.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT82S">01:22</time></div>
       <h3><span data-en="Badminton rally">文康羽毛球对拉</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip web-note" href="assets/campus-film.mp4?v=8#t=110" data-time="110">
+    <a class="clip web-note" href="assets/campus-film.mp4?v=9#t=110" data-time="110">
       <div><img src="assets/thumb-visit-hoop.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT110S">01:50</time></div>
       <h3><span data-en="Shooting hoops at Shaw">邵逸夫馆投篮</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip web-note" href="assets/campus-film.mp4?v=8#t=121" data-time="121">
+    <a class="clip web-note" href="assets/campus-film.mp4?v=9#t=121" data-time="121">
       <div><img src="assets/thumb-visit-futsal.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT121S">02:01</time></div>
       <h3><span data-en="Futsal in Block X">X 座室内足球</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip web-note" href="assets/campus-film.mp4?v=8#t=131" data-time="131">
+    <a class="clip web-note" href="assets/campus-film.mp4?v=9#t=131" data-time="131">
       <div><img src="assets/thumb-visit-roof.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT131S">02:11</time></div>
       <h3><span data-en="Rooftop tennis">天台发球</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip" href="assets/campus-film.mp4?v=8#t=137" data-time="137">
+    <a class="clip" href="assets/campus-film.mp4?v=9#t=137" data-time="137">
       <div><img src="assets/thumb-lap.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT137S">02:17</time></div>
       <h3><span data-en="Poolside ring toss">泳池套鸭挑战</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip web-note" href="assets/campus-film.mp4?v=8#t=147" data-time="147">
+    <a class="clip web-note" href="assets/campus-film.mp4?v=9#t=147" data-time="147">
       <div><img src="assets/thumb-visit-indoor.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT147S">02:27</time></div>
       <h3><span data-en="Underwater obstacles">室内障碍泳</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip web-note" href="assets/campus-film.mp4?v=8#t=155" data-time="155">
+    <a class="clip web-note" href="assets/campus-film.mp4?v=9#t=155" data-time="155">
       <div><img src="assets/thumb-visit-lib.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT155S">02:35</time></div>
       <h3><span data-en="Library chase">书架间追逐</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
-    <a class="clip web-note" href="assets/campus-film.mp4?v=8#t=161" data-time="161">
+    <a class="clip web-note" href="assets/campus-film.mp4?v=9#t=161" data-time="161">
       <div><img src="assets/thumb-visit-nightbridge.webp" loading="lazy" width="544" height="306" alt=""><time datetime="PT161S">02:41</time></div>
       <h3><span data-en="One last walk">再走一遍校园</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3>
     </a>
@@ -196,13 +198,13 @@
   <div class="width">
     <div class="sectionhead">
       <h2 id="cv"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Résumé">个人简历</span></h2>
-      <a id="pdf" class="pill" href="assets/Walter-Portfolio-ZH.pdf?v=8" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Download PDF">下载 PDF</span></a>
     </div>
     <div class="cv-grid">
       <aside>
         <h3>Walter<span>.</span></h3>
         <p data-en="Game design and development">游戏设计与开发</p>
         <a href="https://github.com/Walter-tang-eng" rel="me" target="_blank">@Walter-tang-eng <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+        <button class="email" type="button" id="copyEmail"><span data-en="Copy Email">复制邮箱</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
         <div class="tools"><span>Godot 4</span><span>GDScript</span><span>WebGL 2</span><span>Windows</span></div>
         <p class="print-link"><a href="https://walter-tang-eng.github.io/Personal-Website/?lang=zh">walter-tang-eng.github.io/Personal-Website/?lang=zh</a></p>
       </aside>
@@ -212,32 +214,24 @@
         <dl class="metrics">
           <div><dt data-en="Achievements">项成就</dt><dd>66</dd></div>
           <div><dt data-en="Guide robots">位向导机器人</dt><dd>23</dd></div>
-          <div><dt data-en="Weather &amp; light presets">种天气与光照</dt><dd>04</dd></div>
+          <div><dt data-en="Weather conditions">种天气</dt><dd>4</dd></div>
         </dl>
         <section class="atlas" aria-labelledby="atlasTitle">
-          <div class="atlas-head"><h3 id="atlasTitle" data-en="Inside the campus">走进校园</h3><span class="mono" data-en="18 PLACES">18 处实景</span></div>
+          <div class="atlas-head"><h3 id="atlasTitle" data-en="Inside the campus">走进校园</h3><span class="mono" data-en="19 PLACES">19 处实景</span></div>
           <p data-en="Explore each location through in-game views and gameplay notes.">选择地点，查看实机画面和场景玩法。</p>
           <div id="locations"></div>
         </section>
         <div class="notes">
-          <details open><summary data-en="Designing a playable campus">让建筑成为关卡</summary>
-            <p data-en="Continuous walking routes connect the footbridge, stairs and sports halls. At the Communal Building, a glimpse of the court from the stairs guides players toward the entrance. At Innovation Tower, climbing turns the skyline into a reward.">天桥、楼梯和球馆由可步行的路线连接。在文康，玩家下楼时就能看到球场，顺着视线找到入口。在创新楼，玩家沿外墙攀上天台，就能俯瞰日落时的维港。</p>
-            <a href="assets/campus-film.mp4?v=8#t=28" data-time="28"><span data-en="Watch the climb">看攀登实机</span> ↗</a>
+          <details open><summary data-en="Architecture as level design">让建筑成为关卡</summary>
+            <p data-en="The footbridge leads from the station to the skate route at the main entrance. Across the lawn, the white face of Innovation Tower doubles as a climbing wall. Landmarks guide players from one game to the next.">从红磡站过天桥，正门的台阶就是滑板路线的起点。穿过草坪，远处那座白色的创新楼，走近了又是一面能攀登的墙。一路上用来认路的地标，也把各处的玩法串在了一起。</p>
+            <a href="assets/campus-film.mp4?v=9#t=28" data-time="28"><span data-en="Watch the climb">看攀登实机</span> ↗</a>
           </details>
-          <details><summary data-en="Court sports">羽毛球、篮球与室内足球</summary>
-            <p data-en="Read the shuttle’s landing point, release a jump shot in the green zone or draw a defender out of position before passing to an open teammate.">羽毛球要判断来球的落点，篮球要在投篮条进入绿区时松手。室内足球可以向队友要球，也可以等防守队员上前，再传给空位队友。</p>
-            <a href="assets/campus-film.mp4?v=8#t=121" data-time="121"><span data-en="Watch futsal">看室内足球</span> ↗</a>
+          <details><summary data-en="Weather, sound and play">天气与环境音效</summary>
+            <p data-en="Cross the plaza in the rain and each footstep splashes. Under the arcade the splashes stop, but you can still hear rain outside. Return to Glass Plaza in the rain or after dark and the walkway becomes a rhythm stage.">下雨时跑过广场，每一步都带着水声。拐进连廊，脚下的水声停了，屋檐外还在下雨。雨天或夜里再去玻璃广场，白天路过的空地上会亮起一座节奏舞台。</p>
+            <a href="assets/campus-film.mp4?v=9#t=65" data-time="65"><span data-en="Watch the stage">看舞台实机</span> ↗</a>
           </details>
-          <details class="web-note"><summary data-en="Glass Plaza after dark">玻璃广场节奏挑战</summary>
-            <p data-en="In rain or after dark, step into the illuminated circle and choose a track. Tap or hold the indicated keys on the beat. The stage lights respond to the rhythm and the length of each streak.">雨天或入夜后，广场中央亮起登台光圈。选曲后，按节拍点按或长按方向键，舞台灯光会随节奏和连击变化。</p>
-            <a href="assets/campus-film.mp4?v=8#t=65" data-time="65"><span data-en="Watch the stage">看舞台演出</span> ↗</a>
-          </details>
-          <details class="web-note"><summary data-en="Weather and sound">天气与环境音效</summary>
-            <p data-en="At dusk, warm light moves across glass and red brick. In the rain, footsteps splash on the open plaza. Cross under a covered walkway and the steps sound dry while rain continues outside.">日落时，玻璃幕墙和红砖立面逐渐染上暖色。雨天走过广场，脚下能听见水声。踏进有顶的连廊，脚步声随之变干，棚外仍有雨声。</p>
-            <a href="assets/campus-film.mp4?v=8#t=50" data-time="50"><span data-en="See the weather">看校园天气</span> ↗</a>
-          </details>
-          <details><summary data-en="Rendering on Windows and WebGL">适配桌面与浏览器</summary>
-            <p data-en="The renderer batches static geometry, simplifies distant foliage and skips hidden objects. In a WebGL test at the same entrance viewpoint, draw calls dropped from about 3,700 to 1,140 per frame on the low preset. Shaders warm up during loading.">静态模型合批、远景植被简化和遮挡剔除减少了每帧需要绘制的物体。WebGL 流畅档测试中，同一正门视角每帧的绘制调用从约 3,700 次降至约 1,140 次。常用着色器在加载阶段预热。</p>
+          <details><summary data-en="Windows and web versions">适配桌面与浏览器</summary>
+            <p data-en="PolyU Campus 3D has two builds. The Windows desktop version keeps detailed shadows and distant views. The Web version runs in a browser and groups static objects to reduce the number of draw calls.">《理大漫步》有 Windows 桌面版和 Web 浏览器版。桌面版保留了更细的阴影和远景。网页版可以直接在浏览器里运行，把路灯、窗框等静态物件合并绘制，减轻渲染负担。</p>
           </details>
         </div>
       </article>
@@ -262,12 +256,12 @@
 </dialog>
 <dialog id="cinema" class="dialog" aria-labelledby="filmTitle">
   <div class="bar"><h2 id="filmTitle" data-en="PolyU Campus 3D · Gameplay 02">理大漫步 · 实机演示 02</h2><button type="button" class="close" aria-label="关闭" data-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
-  <video id="film" controls playsinline preload="none" poster="assets/campus.jpg" src="assets/campus-film.mp4?v=8">
-    <track src="assets/zh.vtt" kind="subtitles" srclang="zh-Hans" label="简体中文">
-    <track src="assets/en.vtt" kind="subtitles" srclang="en" label="English">
+  <video id="film" controls playsinline preload="none" poster="assets/campus.jpg" src="assets/campus-film.mp4?v=9">
+    <track src="assets/zh.vtt?v=9" kind="subtitles" srclang="zh-Hans" label="简体中文">
+    <track src="assets/en.vtt?v=9" kind="subtitles" srclang="en" label="English">
   </video>
   <p id="stalled" hidden><span data-en="If playback is stuck, try continuing without sound.">画面卡住了？可以尝试静音继续。</span> <button id="silent" type="button" data-en="Continue muted">静音继续</button></p>
-  <p id="filmError" hidden><a href="assets/campus-film.mp4?v=8" data-en="Open the MP4 directly">直接打开 MP4 视频</a></p>
+  <p id="filmError" hidden><a href="assets/campus-film.mp4?v=9" data-en="Open the MP4 directly">直接打开 MP4 视频</a></p>
   <button class="copy" type="button" id="share-clip"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span data-en="Copy link at this time">复制当前时间链接</span><span id="copied-at" role="status"></span></button>
   <div class="scene-list" aria-label="片段" data-label="Scenes"></div>
 </dialog>

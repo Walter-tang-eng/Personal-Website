@@ -75,6 +75,9 @@ aside h3{font:800 60px/1 Arial;letter-spacing:-.08em}
 aside h3 span{color:var(--orange)}
 aside p{font-size:17px;margin:10px 0 5px}
 aside a{color:#abbeff;gap:6px;width:fit-content}
+.email{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;color:#d4dfff;font-size:15px;padding:7px 14px;border:1px solid #a9baff80;border-radius:99px}
+.email:is(:hover,:focus-visible){color:#141622;background:var(--sun);border-color:var(--sun)}
+@media print{.email{display:none}}
 aside a:hover,.notes a:hover{text-decoration:underline}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;max-width:260px}
 .tools span{border:1px solid #555b6e;border-radius:30px;font:600 13px/1.5 Consolas,monospace;padding:6px 14px}
@@ -367,7 +370,7 @@ html:has(dialog[open]){overflow:hidden}
 /* The thumbnails stay small. The reader only loads a full shot when it opens. */
 @media screen{
   .season button[hidden], #albumFilm[hidden], #toggleMotion .resume-play, #toggleMotion.held .hold {display:none}
-  #toggleMotion {width:35px;height:33px;padding:0}
+  #toggleMotion {width:auto;height:33px;gap:4px;padding:0 12px 0 8px;white-space:nowrap}
   #toggleMotion.held .resume-play {display:block}
   .atlas{padding:26px 0 35px;border-top:1px solid #434756}
   .atlas-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
@@ -417,7 +420,7 @@ html:has(dialog[open]){overflow:hidden}
     .album-nav{padding:14px 15px 16px}
     #album .bar h2{font-size:16px}
     #albumIndex{font-size:11px;white-space:nowrap}
-    #toggleMotion{height:33px;width:30px}
+    #toggleMotion{height:33px;width:auto;padding-inline:6px;gap:2px} #toggleMotion svg{width:14px}
     #album .close{flex-shrink:0;margin-left:0}
     .panorama img,.panorama video{object-position:66% 50%}
   }

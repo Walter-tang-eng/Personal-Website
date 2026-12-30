@@ -26,7 +26,7 @@ header :is(a,button):hover{color:#ff875b}
   .encounters a{display:flex;flex-direction:column;overflow:hidden;border:1px solid #485157;border-radius:18px;background:#161f24;transition:border-color .2s}
   .encounters a:nth-child(2){--heat:#83e3dc}
   .viewfinder{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b1014}
-  .viewfinder img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .viewfinder img{display:block;width:100%;height:100%;object-fit:cover;scale:2.55;transition:transform .4s ease}
   .viewfinder .mono{position:absolute;top:6%;left:4%;padding:3px 8px;background:#0b1014d9;font-size:12px;color:var(--heat);border-left:2px solid currentColor;line-height:1.4}
   .enter-room{gap:15px;flex:1;padding:clamp(15px,1.65vw,24px)}
   .enter-room h3{font-size:clamp(22px,2vw,28px);line-height:1.22;letter-spacing:-.025em}
