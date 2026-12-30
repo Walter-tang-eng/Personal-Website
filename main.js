@@ -15,8 +15,6 @@ const storage = {
   put(key,value){ try { localStorage.setItem("walter."+key,value); } catch {} }
 };
 const scenes = [$(".primary"), ...all(".clip")];
-// The canteen is a tour stop without a separate highlight tile.
-scenes.push({dataset:{time:101},label:["学生饭堂","Student canteen"]});
 scenes.sort((a,b)=>a.dataset.time-b.dataset.time);
 const buttons = scenes.map(link => {
   const el = document.createElement("button");
@@ -40,9 +38,9 @@ function setLanguage(english){
     if (!el.dataset.labelZh) el.dataset.labelZh = el.getAttribute("aria-label");
     el.setAttribute("aria-label",english ? el.dataset.label : el.dataset.labelZh);
   }
-  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=7";
+  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=8";
   $(".buddy svg").setAttribute("aria-label",say("机器人","Robot"));
-  $("#pdf").href = "assets/Walter-Portfolio-"+say("ZH","EN")+".pdf";
+  $("#pdf").href = "assets/Walter-Portfolio-"+say("ZH","EN")+".pdf?v=8";
   const home=isEN()?shareUrl():$('link[rel="canonical"]').href;
   const printLink=$(".print-link a");
   printLink.href=home;
@@ -172,13 +170,13 @@ window.addEventListener("beforeprint",()=>{
 });
 window.addEventListener("afterprint",()=>{
   if (printState) all("details").forEach((el,i)=>el.open=printState[i]);
-  for (const clip of all(".clip")) clip.href = "assets/campus-film.mp4?v=7#t=" + clip.dataset.time;
+  for (const clip of all(".clip")) clip.href = "assets/campus-film.mp4?v=8#t=" + clip.dataset.time;
   printState = null;
 });
 
 setLanguage(initialParams.has("lang") ? initialParams.get("lang")==="en" : storage.get("language")==="en");
 
-// Weather is independent of the destination. The two interiors have their own camera tracks.
+// Weather is independent of the destination. Indoor venues and the night stage have dedicated camera tracks.
 const tour = [
   {
     name:["红磡天桥","Hung Hom footbridge"], photo:"campus", time:0, media:["vista-day","vista-gold","vista-rain"],
@@ -191,14 +189,24 @@ const tour = [
       "From the ground, I notice the building’s long white curves. On the rope, I stare at a tiny patch of wall. I saved the last pull for the roof edge so the skyline fills the screen all at once. Try dusk and rain from the same angle and watch which curve catches the light first."]
   },
   {
+    name:["玻璃广场舞台","Glass Plaza stage"], photo:"stage", time:65, media:["showtime"],
+    note:["白天，从玻璃顶棚下经过，这里只是一段去上课的路。等天黑，走到舞台前的光圈里，选一首歌。短音点一下，长音跟着节拍按住。连击成功时，身边的光柱会扫过整个广场。",
+      "By day, the glass canopy shelters a shortcut to class. Come back at night and step into the circle to pick a track. Tap the short notes and hold the long ones. Build a streak and beams of light sweep across the plaza."]
+  },
+  {
     name:["文康大楼","Communal Building"], photo:"stairs", time:82, media:["hallcourt"],
     note:["我沿着文康的楼梯反复走，找能从玻璃后面看见球网的第一级台阶。进场后，你要从长椅上借拍，打完还得送回原处。中途想重来，对手会慢慢退场，再出现在发球位。这样，球馆里的一局就有了开头和结尾。",
       "I kept walking down these stairs to find the first step where the net comes into view. Inside, you borrow a racket from the bench and return it after the match. Restart a rally and your opponent fades out, then reappears at the service line. Those small routines give a visit to the court a beginning and an end."]
   },
   {
-    name:["学生饭堂","Student canteen"], photo:"canteen", time:101, media:["lunchrush"],
-    note:["最初，我把做好的汉堡交回窗口就算完成一单。走过一排排空椅子时，我改了主意。现在客人坐在不同桌前等你。煎台上有肉，隔壁锅里的面也快熟了。是先送走手上这盘，还是回头捞面？饭堂的大小，终于影响了你的决定。",
-      "At first, dropping a burger at the counter finished the order. Then I walked past all those empty chairs. Now diners wait at different tables. A patty is sizzling and the noodles are nearly done. Do you deliver the plate in your hand or go back for the noodles? Suddenly the size of the room matters."]
+    name:["邵逸夫体育馆","Shaw Sports Hall"], photo:"shaw", time:110, media:["shaw"],
+    note:["穿过红白色走廊，刷卡进馆，两副篮架就在眼前。先在篮下试投，再退到三分线外。蓄力条经过绿色区域时松手，听球是碰了篮筐，还是干净地穿过球网。",
+      "Follow the red and white corridor and tap in at the gate. Try a shot from under the basket, then step beyond the arc. Release in the green zone and listen for the difference between a rim shot and a clean swish."]
+  },
+  {
+    name:["X 座室内足球","Block X futsal"], photo:"pitch", time:121, media:["pitch"],
+    note:["从天桥入口下楼，先到二层看台。隔着栏杆能看清整片球场，到了场上，视线却只剩眼前几米。试着带球把防守队员引到边线，回传给中路的队友，再跑到门前要球。",
+      "The stairs from the footbridge open onto a balcony. From there you can read the whole pitch. Down at court level, the nearest defender fills your view. Draw them wide, pass inside and run to the goal to call for the ball."]
   },
   {
     name:["室外泳池","Outdoor pool"], photo:"pool", time:137, media:["lap","lap-gold","lap-rain"],
@@ -256,7 +264,11 @@ if("IntersectionObserver" in window){
 }
 for(const box of all("dialog")) box.addEventListener("close",syncReel);
 function chooseStop(index){
-  stopIndex=index;
+  stopIndex=(index+tour.length)%tour.length;
+  index=stopIndex;
+  const strip=$("#stops"),active=stops[index];
+  const offset=active.getBoundingClientRect().left-strip.getBoundingClientRect().left;
+  strip.scrollTo({left:strip.scrollLeft+offset+(active.offsetWidth-strip.clientWidth)/2,behavior:motion.matches?"instant":"smooth"});
   const stop=tour[index], outdoor=stop.media.length>1;
   const light=outdoor?lightIndex:0;
   const media=stop.media[light];
@@ -268,7 +280,7 @@ function chooseStop(index){
   const timing=[Math.floor(stop.time/60),stop.time%60].map(twoDigits).join(":");
   $(".duration").textContent=index?timing:"02:55";
   screenLink.dataset.time=stop.time;
-  screenLink.href="assets/campus-film.mp4?v=7"+(index?"#t="+stop.time:"");
+  screenLink.href="assets/campus-film.mp4?v=8"+(index?"#t="+stop.time:"");
   screenLink.setAttribute("aria-label",index?say("播放"+stop.name[0]+"片段","Play from "+stop.name[1]):say("播放完整演示片","Play the full film"));
   views.forEach((button,i)=>{
     button.hidden=!outdoor;
@@ -291,6 +303,18 @@ function chooseStop(index){
 $(".itinerary").hidden=false;
 $(".season").hidden=false;
 stops.forEach((button,index)=>button.addEventListener("click",()=>chooseStop(index)));
+function stepRoute(direction) {
+  dismissGuide();
+  chooseStop(stopIndex+direction);
+}
+$("#backStop").addEventListener("click",()=>stepRoute(-1));
+$("#nextStop").addEventListener("click",()=>stepRoute(1));
+$(".route-picker").addEventListener("keydown",e=>{
+  if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
+  e.preventDefault();
+  stepRoute(e.key==="ArrowLeft"?-1:1);
+  if(e.target.closest(".route"))stops[stopIndex].focus({preventScroll:true});
+});
 views.forEach((button,index)=>button.addEventListener("click",()=>{
   lightIndex=index;
   chooseStop(stopIndex);
@@ -318,11 +342,23 @@ const guideLines = {
     ["刚才那球……我眨眼了。","That last one… I blinked."],
     ["记得还拍，下一场轮到我！","Racket back, please. I’m next!"]
   ],
-  canteen:[
-    ["我排了半天。这里没有卖电池。","All that queuing. No batteries."],
-    ["我要芝士堡，给充电口留个洞。","One burger. Leave room for USB."],
-    ["闻到焦味了，你的肉还在锅里！","Smell that? Check the grill!"],
-    ["我能帮忙端盘子。直线限定。","I carry trays. No turns, please."]
+  stage:[
+    ["这里的灯比我的眼睛还亮。","Those spotlights outshine my eyes."],
+    ["短的点，长的按住。","Tap the short notes. Hold the long ones."],
+    ["左，左，右……我还在上一拍！","Left, left, right… I’m a beat behind!"],
+    ["最后一拍，别松太早。","Hold that last beat!"]
+  ],
+  shaw:[
+    ["投进了算你的，篮板算我的。","Your shot. My rebound."],
+    ["绿区一到，松手！","Green zone. Let go!"],
+    ["再退一步，就到三分线了。","One more step to the arc."],
+    ["刚才是空心吧？","Was that a swish?"]
+  ],
+  pitch:[
+    ["右边有空位！","Space on the right!"],
+    ["传给我也行。先教我停球。","Pass to me. How do I stop it?"],
+    ["过了边线就没地方跑了。","Mind the touchline."],
+    ["从看台上看，传球容易多了。","Passing looks easy from up there."]
   ],
   pool:[
     ["第六道那只鸭子刚刚超了我。","A duck in lane six just beat me."],
@@ -340,7 +376,7 @@ const guideLines = {
     ["你带伞了吗？我只带了天线。","Got a brolly? I brought an antenna."],
     ["往棚里挪挪，给我留一小格。","A little room under that roof?"],
     ["刚才是雨滴在替你点我吗？","Did a raindrop just tap me?"],
-    ["雨停之前，我们去饭堂躲一躲。","Canteen until it clears?"]
+    ["雨停之前，去舞台听一曲吧。","A song until it clears?"]
   ]
 };
 const guideTurns=new Map();
@@ -395,7 +431,6 @@ const locations=[["visit-metropolis","红磡站外","Hung Hom",null,"走出车�
   ["visit-court","钟楼广场","Clock tower",null,"雨天我最喜欢看钟楼下面这一段路。广场上脚下有水声，再往前走几步进了棚，脚步应该马上干下来。屋顶的边界也要用耳朵来检查。","I check this route by ear in the rain. Across the plaza each step sounds wet. A few steps under cover and the sound should change exactly at the roofline."],
   ["stage","玻璃广场","Glass Plaza",65,"白天可以从广场穿过去。下雨或入夜再来，同一块地方会亮起舞台。站上去跟着节拍跳，平时路过的看台就有了用处。","Walk straight through in daylight. Come back at night or in the rain and the plaza lights up for a rhythm game. The steps along the edge become the audience seats."],
   ["hallcourt","文康大楼","Communal Building",82,"球馆埋得很深。下楼时我让玩家从玻璃后面先瞥见球场，到门口再借拍。场上的对手会等你走进半场，才开始这一局。","The hall sits deep underground. You glimpse a court through glass on the way down, borrow a racket at the entrance and walk into your half to start."],
-  ["lunchrush","学生饭堂","Student canteen",101,"一个档口煎肉，另一个煮面。几张餐票各自倒计时，客人也各有座位。忙起来之后，我才发现最难的选择是要不要顺手再开一口锅。","Burgers and noodles cook at different stations. Each order has a seat and a deadline. At the height of lunch the tough call is whether to start one more pan."],
   ["visit-hoop","邵逸夫体育馆","Shaw Sports Hall",110,"第一人称投篮时，侧移一小步也可能让手臂挡住篮筐。我把瞄准动作和走路摆臂分开，让你能边挪位置边等出手时机。","In first person a single sidestep could swing an arm across the basket. Separating the shooting pose from the walk cycle keeps the rim in sight while you line up a shot."],
   ["visit-driver","地下车道","Kart tunnel",null,"VA 和 X 座之间的通道很长，我索性把它变成往返赛道。你可以从任一端上车，倒车打方向，再听着电机声加速。","The tunnel between VA and Block X was a long walk, so I made it a two-way kart route. Start at either end, steer in reverse and listen for the motor as you accelerate."],
   ["visit-futsal","X 座体育中心","Block X",121,"下楼梯时，墙挡着球场。转出楼梯间，视线越过二层横栏，整片木地板才出现。再下一层，就能从看球的人变成上场的人。","A wall screens the court on the stairs. Turn onto the gallery and the whole floor opens up beyond one long rail. Another flight takes you from spectator to player."],
@@ -403,6 +438,7 @@ const locations=[["visit-metropolis","红磡站外","Hung Hom",null,"走出车�
   ["lap","室外泳池","Outdoor pool",137,"泳道线给了我一把现成的尺。看着鸭子从一条线游向另一条线，玩家能估算浮圈飞到水面时，它会游到哪儿。","Lane ropes make a useful ruler. Watch a duck cross from one to the next and estimate where it will be when the ring reaches the water."],
   ["visit-indoor","室内泳池","Indoor pool",147,"在水面上换道躲鸭，遇到横在前面的障碍就潜下去。相同的五十米泳道，加入深度以后，多了一条从下方绕过去的路。","Switch lanes around the ducks, then dive under a barrier. Adding depth gives a familiar fifty-metre lane another route."],
   ["visit-lib","包玉刚图书馆","Library",155,"平常找书，我靠书架编号认路。追机器人的时候，长书架先挡住它，再在下一个转角把它交还给你。原来的排架就够我做一座迷宫。","I usually navigate by shelf numbers. When I chase a robot here, the same shelves hide it and give it away at the next turn. The library already had a maze."],
+  ["visit-nightbridge","天桥夜景","Bridge at night",161,"夜里从校园往车站走，栏杆上的灯一路延伸到站口。走到中间回头，能看见天桥另一端的红砖楼群。","On the walk back, the rail lights lead to the station. Turn around halfway to see the brick buildings at the campus end of the bridge."],
   ["visit-green","U Garden","U Garden",null,"有些门在这版里仍然关着。我给餐厅加了玻璃双门，隔着玻璃能看见里面的餐桌。走到门口，你可以判断这是什么地方，也知道今天进不去。","Some doors still stay closed in this build. Through the glass you can see the dining tables. The room tells you what it is, and the sign tells you it’s closed."]];
 const album=$("#album"), sheets=$("#locations");
 let focusStop=0;

@@ -6,6 +6,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffbfa1;outline-offset:4p
 [hidden],.mobile,#err:empty{display:none!important}
 #world,#look,#veil,#game{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #world,#game{pointer-events:none}
+#world:focus{outline:none}
 #veil{background:linear-gradient(90deg,rgba(3,9,10,.99),rgba(5,10,12,.85) 29%,rgba(4,9,10,.14) 73%),linear-gradient(0deg,#050809e6,transparent 32%,transparent 75%,#04080887);padding:clamp(16px,4vh,52px) clamp(24px,6vw,120px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;overflow-y:auto;touch-action:pan-y}
 header,footer,header div,#select,#play,#serial{display:flex;justify-content:space-between;align-items:center}
 header{font-size:14px;letter-spacing:.04em;font-weight:600}
@@ -44,6 +45,14 @@ footer{font:11px/1.4 var(--mono);color:#9aa4a2;gap:10px;flex-wrap:wrap}
 #game kbd{font:12px var(--mono);border:1px solid currentColor;border-radius:4px;padding:2px 5px}
 #guide{position:fixed;inset:0;display:flex;z-index:2;pointer-events:auto;background:#01050980;overflow-y:auto;touch-action:pan-y;padding:14px}
 #guide>div{margin:auto;background:#091213f7;border:1px solid #526262;box-shadow:0 16px 55px #0008;padding:clamp(16px,3vh,28px);width:min(395px,100%)}
+#guide{transition:opacity .2s ease,visibility 0s;overflow-x:hidden}
+#guide[inert]{visibility:hidden;opacity:0;pointer-events:none;transition-delay:0s,.22s}
+#guide>div{transition:transform .26s cubic-bezier(.18,.76,.23,1)}
+#guide[inert]>div{transform:translateX(clamp(64px,11vw,164px));transition:transform .22s ease-in}
+#curtain{position:fixed;inset:0;z-index:10;background:#000;opacity:0;pointer-events:auto;touch-action:none}
+@media(prefers-reduced-motion:reduce){
+ #guide,#guide>div,#guide[inert],#guide[inert]>div{transition:none;transform:none}
+}
 #guide h2{margin:0;font-size:24px}
 #guide p{font-size:13px;color:#b6c2c2}
 #guide dl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 22px;font-size:14px;padding-block:13px;border-block:1px solid #ffffff24}

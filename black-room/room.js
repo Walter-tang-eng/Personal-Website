@@ -5,12 +5,16 @@ let en=params.get('lang')==='en', ready=false, started=false, failed=false, last
 const t=(a,b)=>en?b:a;
 Object.assign(window,{roomCrawler:params.get('target')==='crawler',stopped:true,resetRoom:false,soundOn:false,zoom:false});
 const keys=new Set(), touches=new Map();
+const curtain=$('curtain'),guide=$('guide');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+let resetWatch=0;
 let dx=0,dy=0,queue='',stickX=0,stickY=0,grip=null,noticeTimer=0;
 function text(){
  document.documentElement.lang=t('zh-Hans','en');
  $('language').textContent=t('EN','中文');
  document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=t(el.dataset.zh,el.dataset.en)});
- $('back').href='../?lang='+t('zh','en')+'&v=7';
+ $('back').href='../?lang='+t('zh','en')+'&v=8';
  $('pause').setAttribute('aria-label',t('暂停','Pause'));
  $('title').textContent=last?.dead?t('失联','Signal lost'):started?t('暂停','Paused'):t('黑屋','Black Room');
  $('sound').textContent=t('声音 ','Audio ')+(window.soundOn?t('开','on'):t('关','off'));
@@ -21,6 +25,7 @@ function text(){
  $('action').textContent=failed?t('重新加载','Retry'):ready?(last?.dead?t('重新开始','Restart'):started?t('继续','Resume'):t('进入黑屋','Enter the room')):changing?t('重置场景','Resetting'):loaded>=100?t('准备场景','Preparing scene'):t('加载三维场景','Loading 3D scene');
  $('num').textContent=ready||failed?'↗':loaded+'%';
  play.disabled=!ready&&!failed;
+ $('mad').disabled=$('crawl').disabled=changing||failed;
  const url=new URL(location.href);url.searchParams.set('lang',t('zh','en'));url.searchParams.set('target',window.roomCrawler?'crawler':'mad');history.replaceState(null,'',url);
  if(last)showState(last);
 }
@@ -50,26 +55,66 @@ function resetInput(){
  keys.clear();touches.clear();window.zoom=false;dx=dy=stickX=stickY=0;grip=null;queue='';
  $('stick').firstElementChild.style.transform='';say('');
 }
-function switchRoom(crawler){
- if(!ready)return;
- resetInput();last=null;ready=false;changing=true;started=!window.stopped;window.roomCrawler=crawler;window.resetRoom=true;text();
+async function fade(to){
+ const from=1-to;
+ curtain.style.opacity=String(to);
+ if(curtain.animate){
+  const duration=reducedMotion.matches?100:to?460:580;
+  await curtain.animate([{opacity:from},{opacity:to}],{duration,easing:'ease-in-out'}).finished;
+ }
 }
-window.sceneReady=()=>{
+function watchReset(){
+ resetWatch=setTimeout(()=>{
+  // Background tabs can suspend the engine entirely.
+  if(document.hidden)watchReset();
+  else problem('Scene reset timed out');
+ },25000);
+}
+async function switchRoom(crawler){
+ if(!ready||changing||failed)return;
+ ready=false;changing=true;window.stopped=true;started=$('veil').hidden;
+ resetInput();curtain.hidden=false;
+ try{
+  await fade(1);
+  // Paint one fully black frame before replacing any scene or HUD data.
+  await nextFrame();await nextFrame();
+  if(failed)return;
+  last=null;window.roomCrawler=crawler;text();
+  watchReset();
+  window.resetRoom=true;
+ }catch(err){problem(err)}
+}
+window.sceneReady=async()=>{
+ if(failed||ready)return;
+ if(changing){
+  if(!resetWatch)return;
+  clearTimeout(resetWatch);resetWatch=0;
+  try{
+   // The Godot callback runs before that frame reaches the compositor.
+   await nextFrame();await nextFrame();
+   if(failed)return;
+   await fade(0);
+  }catch(err){problem(err);return}
+  if(failed)return;
+  resetInput();curtain.hidden=true;
+  window.stopped=!$('veil').hidden;
+ }
  ready=true;changing=false;text();
- if(window.stopped)play.focus({preventScroll:true});
+ if(document.hasFocus())(window.stopped?play:canvas).focus({preventScroll:true});
 };
 // The guide freezes the simulation while retaining the player's mouse lock.
 // The pause menu releases it and leaves normal browser Tab navigation intact.
 function showGuide(open){
+ if(open&&(!ready||changing||!$('veil').hidden))return;
  resetInput();
  window.stopped=open;
- $('guide').hidden=!open;
+ guide.inert=!open;
  $('help').setAttribute('aria-expanded',String(open));
  canvas.focus({preventScroll:true});
 }
 function pause(){
  if(!$('veil').hidden)return;
- if(!$('guide').hidden)showGuide(false);
+ if(!guide.inert)showGuide(false);
  window.stopped=true;resetInput();$('veil').hidden=false;$('game').hidden=true;
  if(document.pointerLockElement===look)document.exitPointerLock();
  text();
@@ -112,10 +157,10 @@ window.addEventListener('keydown',e=>{
  if(e.code==='Tab'){
   e.preventDefault();
   e.stopPropagation();
-  if(!e.repeat&&ready)showGuide($('guide').hidden);
+  if(!e.repeat&&ready)showGuide(guide.inert);
   return;
  }
- if(window.stopped)return;
+ if(window.stopped||changing)return;
  if(!(e.code in map)&&!['KeyW','KeyA','KeyS','KeyD','KeyC','KeyT','ShiftLeft','ShiftRight'].includes(e.code))return;
  e.preventDefault();if(e.repeat)return;
  keys.add(e.code);
@@ -145,7 +190,7 @@ window.addEventListener('pointerup',e=>{
 });
 look.onpointercancel=e=>{window.zoom=false;touches.delete(e.pointerId)};
 const stick=$('stick');
-stick.onpointerdown=e=>{grip=e.pointerId;stick.setPointerCapture(grip);stick.onpointermove(e)};
+stick.onpointerdown=e=>{if(window.stopped)return;grip=e.pointerId;stick.setPointerCapture(grip);stick.onpointermove(e)};
 stick.onpointermove=e=>{
  if(e.pointerId!==grip)return;
  const b=stick.getBoundingClientRect(),x=e.clientX-b.left-b.width*.5,y=e.clientY-b.top-b.height*.5;
@@ -153,22 +198,32 @@ stick.onpointermove=e=>{
  stick.firstElementChild.style.transform='translate('+stickX*32+'px,'+stickY*32+'px)';
 };
 stick.onlostpointercapture=()=>{stickX=stickY=0;grip=null;stick.firstElementChild.style.transform=''};
-document.querySelectorAll('[data-act]').forEach(b=>b.onpointerdown=()=>{queue+=b.dataset.act});
-$('gun').onpointerdown=()=>{queue+=$('gun').textContent};
+document.querySelectorAll('[data-act]').forEach(b=>b.onpointerdown=()=>{if(!window.stopped)queue+=b.dataset.act});
+$('gun').onpointerdown=()=>{if(!window.stopped)queue+=$('gun').textContent};
 function resize(){
- const scale=Math.min(1.5,devicePixelRatio,Math.sqrt(1400000/(innerWidth*innerHeight)));
- canvas.width=Math.round(innerWidth*scale);canvas.height=Math.round(innerHeight*scale);
+ const mobile=matchMedia('(pointer:coarse)').matches;
+ const limited=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
+ const budget=limited?1200000:mobile?1500000:2400000;
+ const scale=Math.min(mobile?1.5:2,devicePixelRatio,Math.sqrt(budget/Math.max(1,innerWidth*innerHeight)));
+ const w=Math.max(1,Math.floor(innerWidth*scale)),h=Math.max(1,Math.floor(innerHeight*scale));
+ if(canvas.width!==w)canvas.width=w;
+ if(canvas.height!==h)canvas.height=h;
 }
 resize();window.addEventListener('resize',resize);
 function problem(err){
- console.error(err);failed=true;pause();
+ if(failed)return;
+ console.error(err);failed=true;changing=false;ready=false;
+ clearTimeout(resetWatch);resetWatch=0;window.resetRoom=false;
+ curtain.hidden=true;pause();
  $('err').textContent=t('场景加载失败。请启用 WebGL 2，检查网络后重试。','Could not load the room. Enable WebGL 2 and check your connection.');text();
 }
 async function boot(){
  text();
  try{
-  const engine=new Engine({executable:'core',canvas,canvasResizePolicy:0,focusCanvas:false,fileSizes:window.ROOM_BYTES,ensureCrossOriginIsolationHeaders:false});
-  await engine.startGame({onProgress:(n,total)=>{
+  const mainPack='core.pck?v=8';
+  const fileSizes={...window.ROOM_BYTES,[mainPack]:window.ROOM_BYTES['core.pck']};
+  const engine=new Engine({executable:'core',canvas,canvasResizePolicy:0,focusCanvas:false,fileSizes,ensureCrossOriginIsolationHeaders:false});
+  await engine.startGame({mainPack,onProgress:(n,total)=>{
    if(!total||ready)return;
    loaded=Math.min(100,Math.floor(n/total*100));play.style.setProperty('--done',loaded+'%');$('num').textContent=loaded+'%';
    if(loaded===100)text();
