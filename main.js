@@ -36,6 +36,12 @@ function setLanguage(english){
   }
   $(".buddy svg").setAttribute("aria-label",say("机器人","Robot"));
   $("#pdf").href = "assets/Walter-Portfolio-"+say("ZH","EN")+".pdf";
+  const home=shareUrl();
+  const printLink=$(".print-link a");
+  printLink.href=home;
+  printLink.textContent=home.replace("https://","");
+  $(".top .brand").href="./?lang="+say("zh","en");
+  $(".foot .brand").href="./?lang="+say("zh","en")+"#main";
   buttons.forEach((button,i) => {
     if(!i) button.textContent=say("从头看","Start");
     else if(scenes[i].label) button.textContent=say(...scenes[i].label);
