@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>黑屋 · Black Room — Walter</title>
+<meta name="theme-color" content="#0a1011"><link rel="icon" href="../favicon.svg">
+<link href="room.css" rel="stylesheet">
+</head>
+<body>
+<canvas id="world" width="1280" height="720" tabindex="-1"></canvas>
+<div id="look" aria-hidden="true"></div>
+<div id="game" hidden>
+  <div id="readout"><span id="who"></span><div id="vital"><i></i></div><output id="parts"></output></div>
+  <button id="pause" aria-label="Pause">Ⅱ</button>
+  <div id="feedback" role="status"></div>
+  <div class="mobile"><div id="stick"><i></i></div>
+    <div id="pad"><button data-act="E">☼</button><button data-act="R">R</button><button id="gun">1/2</button><button id="trigger" data-act="F" data-en="Fire">开火</button></div>
+  </div>
+</div>
+<div id="veil">
+  <header><a id="back" href="../?lang=zh#lab" data-en="←  Walter  /  Portfolio">←  Walter  /  作品集</a><div><button id="sound" aria-pressed="false">声音 关</button><button id="language">EN</button></div></header>
+  <main>
+    <div id="serial"><i></i> W. TANG &nbsp; / &nbsp; CONTAINMENT &nbsp; <b>04</b></div>
+    <h1 id="title">黑屋</h1>
+    <p id="warn" data-en="First-person horror · Blood, dismemberment and sudden attacks">第一人称恐怖试玩 · 含血腥、肢解和突然袭击</p>
+    <div id="select"><button id="mad" aria-pressed="true"><small>01</small> <span data-en="Mad Fool">疯子</span></button><button id="crawl" aria-pressed="false"><small>02</small> <span data-en="Crawler">爬行者</span></button></div>
+    <p id="hint"></p>
+    <button id="play" disabled><span id="action"></span><span id="num"></span><i></i></button>
+    <div id="keys"><p data-en="WASD  Move   ·   Shift  Run   ·   E  Light   ·   R  Reload">WASD 移动　Shift 跑　E 手电　R 装弹</p>
+    <p data-en="Left click  Fire   ·   Right  Aim   ·   1 / 2  Pistol / Shotgun">左键 射击　右键 瞄准　1 / 2 手枪与霰弹枪</p>
+    <p data-en="T  Reset   ·   Esc  Pause / Release mouse">T 重置　Esc 暂停并释放鼠标</p></div>
+    <div class="mobile"><p data-en="Use landscape mode. Left stick to move, drag right to look.">建议横屏，左侧摇杆移动，右侧滑动转向。</p></div>
+    <p id="err" role="alert"></p>
+  </main>
+  <footer><span>© Walter Tang &nbsp; · &nbsp; Concrete / Poly Haven</span><span>Godot &nbsp; <a href="godot-license.txt" target="_blank" rel="noopener">License</a> / <a href="godot-copyright.txt" target="_blank" rel="noopener">Credits</a></span></footer>
+</div>
+<script src="sizes.js"></script><script src="core.js"></script><script src="room.js"></script>
+</body></html>

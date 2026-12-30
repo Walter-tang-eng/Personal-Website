@@ -34,6 +34,9 @@ function setLanguage(english){
     if (!el.dataset.labelZh) el.dataset.labelZh = el.getAttribute("aria-label");
     el.setAttribute("aria-label",english ? el.dataset.label : el.dataset.labelZh);
   }
+  for (const link of all("[data-room]")){
+    link.href="black-room/?lang="+say("zh","en")+"&target="+link.dataset.room;
+  }
   $(".buddy svg").setAttribute("aria-label",say("机器人","Robot"));
   $("#pdf").href = "assets/Walter-Portfolio-"+say("ZH","EN")+".pdf";
   const home=shareUrl();
