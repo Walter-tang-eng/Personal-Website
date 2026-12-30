@@ -1,3 +1,4 @@
+(() => {
 "use strict";
 const address=new URL(location.href);
 const button=document.querySelector(".language");
@@ -38,17 +39,18 @@ function show(lang){
   document.title=(english?"Black Room":"黑屋")+" · Walter";
   button.textContent=english?"中文":"EN";
   button.setAttribute("aria-label",english?"切换至中文":"Switch to English");
-  document.querySelector("#back").href="../?lang="+lang+"&v=13";
+  document.querySelector("#back").href="../?lang="+lang+"&v=15";
   for(const el of labels) el.textContent=el.dataset[lang];
   reveal(english);
   for(const link of document.querySelectorAll("[data-room]")){
-    link.href="../black-room/?lang="+lang+"&target="+link.dataset.room+"&v=13";
+    link.href="../black-room/?lang="+lang+"&target="+link.dataset.room+"&v=15";
   }
 }
 button.addEventListener("click",()=>{
   const lang=document.documentElement.lang==="en"?"zh":"en";
   address.searchParams.set("lang",lang);
-  history.replaceState(null,"",address);
+  history.replaceState(history.state,"",address);
   show(lang);
 });
 show(address.searchParams.get("lang")==="en"?"en":"zh");
+})();

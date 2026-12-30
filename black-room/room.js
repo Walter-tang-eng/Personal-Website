@@ -15,7 +15,7 @@ function text(){
  document.documentElement.lang=t('zh-Hans','en');
  $('language').textContent=t('EN','中文');
  document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=t(el.dataset.zh,el.dataset.en)});
- $('back').href='../?lang='+t('zh','en')+'&v=13';
+ $('back').href='../?lang='+t('zh','en')+'&v=15';
  $('pause').setAttribute('aria-label',t('暂停','Pause'));
  $('title').textContent=last?.dead?t('你已死亡','You died'):started?t('暂停','Paused'):t('黑屋','Black Room');
  $('sound').textContent=t('声音 ','Audio ')+(window.soundOn?t('开','on'):t('关','off'));
@@ -254,7 +254,7 @@ function problem(err){
 async function boot(){
  text();
  try{
-  const mainPack='core.pck?v=12';
+  const mainPack='core.pck?v=15';
   const fileSizes={...window.ROOM_BYTES,[mainPack]:window.ROOM_BYTES['core.pck']};
   const engine=new Engine({executable:'core',canvas,canvasResizePolicy:0,focusCanvas:false,fileSizes,ensureCrossOriginIsolationHeaders:false});
   await engine.startGame({mainPack,onProgress:(n,total)=>{

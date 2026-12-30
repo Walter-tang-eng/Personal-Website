@@ -29,7 +29,7 @@ function setLanguage(english){
     if (!el.dataset.labelZh) el.dataset.labelZh = el.getAttribute("aria-label");
     el.setAttribute("aria-label",english ? el.dataset.label : el.dataset.labelZh);
   }
-  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=13";
+  $(".lab-tab").href="lab/?lang="+say("zh","en")+"&v=15";
   $(".buddy svg").setAttribute("aria-label",say("机器人","Robot"));
   const home=isEN()?shareUrl():$('link[rel="canonical"]').href;
   const printLink=$(".print-link a");
@@ -229,6 +229,7 @@ function motionLabel(){
   $("#toggleMotion").classList.toggle("held",paused);
 }
 function syncReel(){
+  if(!intro.isConnected) return;
   motionLabel();
   if(!allowReel() || !inView || document.hidden || document.querySelector("dialog[open]")){
     intro.pause();
@@ -508,7 +509,7 @@ const locations=[
 const album=$("#album"), sheets=$("#locations");
 let focusStop=0;
 const photoURL=(asset,thumb=false)=>"assets/"+(thumb?"thumb-":"")+asset+
-  (thumb?".webp":".jpg")+"?v="+(asset==="tour-entry"?"13":"12");
+  (thumb?".webp":".jpg")+"?v="+(asset==="visit-passage"?"15":asset==="tour-entry"?"13":"12");
 for(const [i, [asset,zh,en]] of locations.entries()){
   const button=document.createElement("button");
   button.type="button";
