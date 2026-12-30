@@ -18,8 +18,8 @@ svg{display:block;flex:none}
 .skip{position:fixed;top:-100px;z-index:8;background:white;padding:.7em 1em}
 .skip:focus{top:10px}
 .width{width:min(1220px,88%);margin:auto}
-.top,.foot,.sectionhead,.bar,.scores,.project-line,.game-panel{display:flex;align-items:center;justify-content:space-between}
-.brand,nav,.utilities,.actions,.pill,.role,.arcade,.sectionhead h2,.copy,.github,.clip h3,aside a{display:flex;align-items:center}
+.top,.foot,.sectionhead,.bar,.project-line{display:flex;align-items:center;justify-content:space-between}
+.brand,nav,.utilities,.actions,.pill,.role,.lab-tab,.sectionhead h2,.copy,.github,.clip h3,aside a{display:flex;align-items:center}
 .top{height:86px;border-bottom:1px solid #d6d7d3;gap:42px}
 .brand{font-size:25px;font-weight:800;letter-spacing:-1.5px;gap:10px}
 .brandicon{width:36px;height:36px}
@@ -47,7 +47,7 @@ h1 span,aside h3 span{color:var(--accent)}
 .bio p{font-size:clamp(15px,1.15vw,17px);margin-top:18px;max-width:min(96%,26em)}
 .actions{gap:15px;margin-top:30px}
 .pill{justify-content:center;gap:8px;font-weight:650;line-height:1.4;font-size:15px;min-height:50px;border-radius:50px;padding:12px 23px;white-space:nowrap;transition:transform .2s,background-color .2s,color .2s}
-.pill:hover,.arcade:hover{transform:translateY(-3px)}
+.pill:hover{transform:translateY(-3px)}
 .primary{background:var(--accent);color:white}
 .primary:hover{background:#1534c2}
 .secondary{border:1.25px solid #c7c9cd}
@@ -107,14 +107,8 @@ html:has(dialog[open]){overflow:hidden}
 #film{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:68dvh;background:black}
 .scene-list{display:flex;padding:14px;gap:8px;flex-wrap:wrap}
 .scene-list button{flex:1;padding:7px 12px;border-radius:8px;font-size:14px;white-space:nowrap}
-.scene-list button[aria-current=true],#begin{background:var(--accent);color:white}
+.scene-list button[aria-current=true]{background:var(--accent);color:white}
 #filmError,#stalled{padding:12px 20px;font-size:14px}#filmError a,#silent{color:#ffdc78;text-decoration:underline}
-#arcade{width:min(92%,680px)}
-.scores{border-top:1px solid #373b4c;padding:9px 20px;font-size:14px}
-#game{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
-.game-panel{padding:18px 24px;gap:18px;font-size:14px}
-#result,#score{color:#ffdc78}
-#begin{flex:none;padding:12px 17px;border-radius:50px;font-weight:700}
 #copybox{width:min(465px,92%)}
 #copybox input{display:block;width:90%;background:none;border:1px solid #fff5;padding:10px;border-radius:10px;margin:0 auto 25px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);color:white;background:#142ad0;padding:10px 22px;font-size:14px;border-radius:30px;box-shadow:0 6px 20px #0003;pointer-events:none}
@@ -148,7 +142,7 @@ html:has(dialog[open]){overflow:hidden}
   .experience>p,.notes p{font-size:15px}.project-line span{font-size:12px}.metrics dt{font-size:13px}.metrics dd{font-size:39px}.metrics{gap:12px}
   .foot .brand{width:100%}.foot{font-size:13px;padding-block:27px}
   .scene-list{gap:3px;padding:10px}.scene-list button{font-size:12px;padding:6px 7px}
-  .game-panel{padding:15px 16px;gap:14px;font-size:13px}.bar h2{font-size:15px}
+  .bar h2{font-size:15px}
 }
 @media(max-width:375px){
   .actions .pill{font-size:13px;padding:10px 14px}
@@ -165,9 +159,10 @@ html:has(dialog[open]){overflow:hidden}
   .language{border-color:#ffffff5c;padding-left:22px}
   .github{border-color:#ffffff89}
   .github:hover{background:#fff;color:#101527;text-shadow:none}
-  .arcade{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
-  .arcade .icon{width:23px;height:23px;color:#ffdc78}
-  .arcade:hover{color:#ffdc78}
+  .lab-tab{gap:6px;font-size:14px;font-weight:600;min-height:40px}
+  .lab-tab .icon{width:23px;height:23px;color:#ffdc78}
+  .lab-tab:hover,.lab-tab:focus-visible{color:#ffdc78}
+  .lab-tab .lab-short{display:none}
   .hero{--sun:#ffdc65;background:#111624;isolation:isolate;position:relative;color:#fff}
   .panorama,.panorama img,.panorama video,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .panorama{overflow:hidden;z-index:-1}
@@ -257,7 +252,7 @@ html:has(dialog[open]){overflow:hidden}
     .foreground{min-height:auto;padding-top:130px}
     .season:not([hidden]){top:107px}
     .bio p{font-size:15px}
-    .arcade{font-size:13px}
+    .lab-tab{font-size:13px}
   }
   @media(max-width:810px){
     nav{gap:13px}
@@ -265,27 +260,25 @@ html:has(dialog[open]){overflow:hidden}
     .foreground{padding-top:119px;grid-template-columns:59% 36%;padding-bottom:32px}
     .itinerary:not([hidden]){grid-template-columns:1fr;gap:21px;padding-top:22px}
     .route img{max-height:75px;object-fit:cover}
-    .arcade span{display:none}
     .season:not([hidden]){top:92px}
     .season button{font-size:12px;padding:5px 10px}
     .bio h2{font-size:27px}
     h1{font-size:min(12vw,90px)}
     .buddy{right:-23%}
-    #speech{bottom:111%;right:0;max-width:none;white-space:nowrap;font-size:12px;padding:6px 10px}
+    #speech{bottom:111%;right:0;width:max-content;max-width:min(250px,100%);font-size:12px;padding:6px 10px}
     .signature{margin-left:-4px}
   }
   @media(max-width:630px){
     .foreground{display:block;padding-top:151px}.language{padding-left:0}
     .season:not([hidden]){top:90px}
     .showcase{position:absolute;top:183px;right:2%}
-    .arcade span{display:inline}
     .bio h2{font-size:clamp(25px,6.5vw,32px)}
     .bio p{font-size:15px;max-width:97%;line-height:1.7}
     .hero .role{font-size:12px}
     .hero .signature{margin:13px 0 21px -3px}
     .hero h1{font-size:min(15.5vw,85px)}
     .buddy{width:25%;right:-24%;top:-19%}
-    #speech{right:0;bottom:111%}
+    #speech{right:auto;left:0;bottom:110%;max-width:min(270px,74vw)}
     .buddy:hover,.buddy:focus-visible{transform:rotate(-7deg)}
     .panorama img,.panorama video{height:72%;object-position:center}
     .panorama:after{background:linear-gradient(0deg,#0c1021 0%,#0c1021 28%,#0f152acc 44%,#10152511 74%,#0b0f25a6 100%),linear-gradient(90deg,#060a24a6,transparent 92%)}
@@ -298,7 +291,7 @@ html:has(dialog[open]){overflow:hidden}
     .station-entry p{font-size:14px;line-height:1.65}
   }
   @media(max-width:410px){
-    .arcade span{display:none}.utilities{gap:13px}.top{gap:9px}
+    .utilities{gap:13px}.top{gap:9px}
     .actions .pill{font-size:13px;padding:10px 14px}
     .primary small{font-size:11px}
   }
@@ -310,7 +303,7 @@ html:has(dialog[open]){overflow:hidden}
   }
 }
 @media screen {
-  nav a,.arcade,.github{white-space:nowrap}
+  nav a,.lab-tab,.github{white-space:nowrap}
   @media(max-width:1100px){
     .top{gap:22px}
     nav{gap:16px}
@@ -318,21 +311,26 @@ html:has(dialog[open]){overflow:hidden}
     .language{padding-left:14px}
   }
   @media(max-width:965px){nav a[href="#chapters"]{display:none}}
-  @media(max-width:860px){.arcade span{display:none}}
+  @media(max-width:860px){
+    .lab-tab span:not(.lab-short){display:none}
+    .lab-tab .lab-short{display:inline}
+  }
   @media(max-width:740px){
     nav a[href="#work"]{display:none}
     .top{gap:12px}
     .github{padding:7px 11px}
   }
-  .lab-tab{display:flex;align-items:center;gap:10px;position:absolute;z-index:2;right:0;top:245px;padding:15px 8px 15px 10px;border:1px solid #ffffff45;border-right:0;border-radius:14px 0 0 14px;writing-mode:vertical-rl;color:white;background:#0c152db0;backdrop-filter:blur(12px);font-size:13px;line-height:1.3;letter-spacing:.08em;font-weight:600}
-  .lab-tab:hover,.lab-tab:focus-visible{background:var(--accent)}
   @media(max-width:630px){
-    .lab-tab{top:90px;right:auto;left:0;writing-mode:horizontal-tb;gap:5px;font-size:12px;letter-spacing:0;padding:10px 11px 10px 14px;border:1px solid #ffffff45;border-left:0;border-radius:0 20px 20px 0}
     .buddy{-webkit-tap-highlight-color:transparent}
     .top .language{white-space:nowrap;padding-left:0}
   }
+  @media(max-width:440px){
+    .top .utilities{gap:8px}
+    .top .github{padding-inline:8px}
+    .top .github .icon{display:none}
+    .top .lab-tab{font-size:12px}
+  }
   @media(max-width:360px){
-    .lab-tab{padding-inline:10px}
     .lab-tab .icon{display:none}
     .season button{padding-inline:8px}
   }
@@ -365,3 +363,63 @@ html:has(dialog[open]){overflow:hidden}
   summary{padding:10px 0 4px;font-size:16px}.notes p,.experience>p{font-size:14px;line-height:1.7}
   details[open]{padding-bottom:12px}
 }
+
+/* The thumbnails stay small. The reader only loads a full shot when it opens. */
+@media screen{
+  .season button[hidden], #albumFilm[hidden], #toggleMotion .resume-play, #toggleMotion.held .hold {display:none}
+  #toggleMotion {width:35px;height:33px;padding:0}
+  #toggleMotion.held .resume-play {display:block}
+  .atlas{padding:26px 0 35px;border-top:1px solid #434756}
+  .atlas-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .atlas-head h3{font-size:21px}
+  .atlas-head span,#albumIndex{font-size:13px;color:#ffda72}
+  .atlas>p{margin-top:4px;color:#c7cbd7;font-size:15px}
+  #locations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:19px}
+  #locations button{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1.55;isolation:isolate;background:#272c3a}
+  #locations img,#locations button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+  #locations button:after{content:"";background:linear-gradient(0deg,#06091af0 0%,#090e2261 36%,transparent 70%);z-index:-1}
+  #locations button span{position:absolute;inset:auto 11px 9px;text-align:left;font-size:15px;font-weight:bold;line-height:1.24;text-shadow:0 1px 2px #000}
+  #locations button:hover img,#locations button:focus-visible img{transform:scale(1.08)}
+  #locations button:hover span,#locations button:focus-visible span{color:#ffdf80}
+  #album{width:min(94%,1080px);box-shadow:0 20px 120px #0007}
+  #albumIndex{margin-left:auto}
+  #album .close{margin-left:10px}
+  #albumPhoto{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:58svh;background:#090d1a}
+  #albumNote{padding:18px 25px 0;line-height:1.75;color:#e4e8f2;max-width:87ch}
+  .album-nav{display:flex;justify-content:space-between;padding:15px 22px 22px;gap:8px}
+  .album-nav button{min-height:44px;min-width:55px;border-radius:26px;background:#ffffff15;font-size:23px}
+  .album-nav button:hover{background:#ffffff30}
+  #albumFilm{display:flex;align-items:center;gap:7px;background:#ffdc65;color:#131623;font-size:15px;padding:8px 19px;font-weight:bold}
+  #albumFilm:hover{background:#ffe795}
+  #memo{font-size:14px;line-height:1.74}
+  #intro{transition:opacity .32s}
+  #intro:not(.ready){transition:none}
+  .season button[data-view]{min-height:33px}
+  .panorama[data-view="rain"] video,.panorama[data-view="rain"] img{filter:contrast(1.16) saturate(1.17) brightness(1.12)}
+  .chapter-grid .clip img{aspect-ratio:16/9;object-fit:cover}
+  @media(min-width:861px){
+    .cv-grid aside{align-self:start;position:sticky;top:50px}
+    .itinerary:not([hidden]){grid-template-columns:48% 48%;margin-top:clamp(25px,4vh,55px)}
+    .station-entry{min-height:132px}
+    .station-entry:lang(en){min-height:157px}
+  }
+  @media(max-width:1000px){
+    #locations button span{font-size:14px}
+    #locations{gap:9px}
+  }
+  @media(max-width:680px){
+    #locations{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #locations button{aspect-ratio:1.45}
+    #locations button span{inset:auto 8px 8px;font-size:13px}
+    .atlas>p{font-size:14px}
+    #albumNote{font-size:15px;padding:16px 16px 0}
+    #album .bar{padding-left:15px}
+    .album-nav{padding:14px 15px 16px}
+    #album .bar h2{font-size:16px}
+    #albumIndex{font-size:11px;white-space:nowrap}
+    #toggleMotion{height:33px;width:30px}
+    #album .close{flex-shrink:0;margin-left:0}
+    .panorama img,.panorama video{object-position:66% 50%}
+  }
+}
+@media print{.web-note,.atlas{display:none!important}}

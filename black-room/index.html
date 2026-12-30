@@ -4,21 +4,50 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>黑屋 · Black Room — Walter</title>
 <meta name="theme-color" content="#0a1011"><link rel="icon" href="../favicon.svg">
-<link href="room.css" rel="stylesheet">
+<link href="room.css?v=7" rel="stylesheet">
 </head>
 <body>
 <canvas id="world" width="1280" height="720" tabindex="-1"></canvas>
 <div id="look" aria-hidden="true"></div>
 <div id="game" hidden>
   <div id="readout"><span id="who"></span><div id="vital"><i></i></div><output id="parts"></output></div>
-  <button id="pause" aria-label="Pause">Ⅱ</button>
+  <div id="actions">
+    <button id="help" aria-controls="guide" aria-expanded="false"><kbd>Tab</kbd><span data-en="Controls">操作说明</span></button>
+    <button id="pause" aria-label="暂停">Ⅱ</button>
+  </div>
+  <section id="guide" hidden aria-labelledby="guide-title">
+    <div>
+      <h2 id="guide-title" data-en="Controls">操作说明</h2>
+      <p data-en="Paused while you read">查看期间游戏暂停</p>
+      <dl class="keyboard">
+        <dt>W A S D</dt><dd data-en="Move">移动</dd>
+        <dt>Shift / C</dt><dd data-en="Run / Crouch">跑步 / 蹲下</dd>
+        <dt>Space</dt><dd data-en="Jump">跳跃</dd>
+        <dt data-en="Mouse">鼠标</dt><dd data-en="Look around">转动视角</dd>
+        <dt data-en="Left / Right">左键 / 右键</dt><dd data-en="Fire / Aim">射击 / 瞄准</dd>
+        <dt>1 / 2</dt><dd data-en="Pistol / Shotgun">手枪 / 霰弹枪</dd>
+        <dt>R / E</dt><dd data-en="Reload / Flashlight">装弹 / 手电</dd>
+        <dt>T</dt><dd data-en="Reset room">重置场景</dd>
+        <dt>Esc</dt><dd data-en="Pause &amp; release mouse">暂停并释放鼠标</dd>
+      </dl>
+      <dl class="touch">
+        <dt data-en="Left stick">左侧摇杆</dt><dd data-en="Move">移动</dd>
+        <dt data-en="Drag right side">右侧滑动</dt><dd data-en="Look around">转动视角</dd>
+        <dt data-en="Fire">开火</dt><dd data-en="Shoot at the crosshair">朝准星射击</dd>
+        <dt>1 / 2</dt><dd data-en="Pistol / Shotgun">手枪 / 霰弹枪</dd>
+        <dt>R / ☼</dt><dd data-en="Reload / Flashlight">装弹 / 手电</dd>
+        <dt>Ⅱ</dt><dd data-en="Pause / Change target">暂停 / 更换目标</dd>
+      </dl>
+      <button id="close-guide"><kbd>Tab</kbd><span data-en="Return to game">收起并继续</span></button>
+    </div>
+  </section>
   <div id="feedback" role="status"></div>
   <div class="mobile"><div id="stick"><i></i></div>
     <div id="pad"><button data-act="E">☼</button><button data-act="R">R</button><button id="gun">1/2</button><button id="trigger" data-act="F" data-en="Fire">开火</button></div>
   </div>
 </div>
 <div id="veil">
-  <header><a id="back" href="../?lang=zh&amp;v=6" data-en="←  Walter  /  Portfolio">←  Walter  /  作品集</a><div><button id="sound" aria-pressed="false">声音 关</button><button id="language">EN</button></div></header>
+  <header><a id="back" href="../?lang=zh&amp;v=7" data-en="←  Walter  /  Portfolio">←  Walter  /  作品集</a><div><button id="sound" aria-pressed="false">声音 关</button><button id="language">EN</button></div></header>
   <main>
     <div id="serial"><i></i> W. TANG &nbsp; / &nbsp; CONTAINMENT &nbsp; <b>04</b></div>
     <h1 id="title">黑屋</h1>
@@ -28,11 +57,11 @@
     <button id="play" disabled><span id="action"></span><span id="num"></span><i></i></button>
     <div id="keys"><p data-en="WASD  Move   ·   Shift  Run   ·   E  Light   ·   R  Reload">WASD 移动　Shift 跑　E 手电　R 装弹</p>
     <p data-en="Left click  Fire   ·   Right  Aim   ·   1 / 2  Pistol / Shotgun">左键 射击　右键 瞄准　1 / 2 手枪与霰弹枪</p>
-    <p data-en="T  Reset   ·   Esc  Pause / Release mouse">T 重置　Esc 暂停并释放鼠标</p></div>
+    <p data-en="Tab  Controls   ·   T  Reset   ·   Esc  Pause / Release mouse">Tab 操作说明　T 重置　Esc 暂停并释放鼠标</p></div>
     <div class="mobile"><p data-en="Use landscape mode. Left stick to move, drag right to look.">建议横屏，左侧摇杆移动，右侧滑动转向。</p></div>
     <p id="err" role="alert"></p>
   </main>
   <footer><span>© Walter Tang &nbsp; · &nbsp; Concrete / Poly Haven</span><span>Godot &nbsp; <a href="godot-license.txt" target="_blank" rel="noopener">License</a> / <a href="godot-copyright.txt" target="_blank" rel="noopener">Credits</a></span></footer>
 </div>
-<script src="sizes.js"></script><script src="core.js"></script><script src="room.js?v=6"></script>
+<script src="sizes.js"></script><script src="core.js"></script><script src="room.js?v=7"></script>
 </body></html>

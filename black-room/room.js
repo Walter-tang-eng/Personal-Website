@@ -10,7 +10,8 @@ function text(){
  document.documentElement.lang=t('zh-Hans','en');
  $('language').textContent=t('EN','中文');
  document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=t(el.dataset.zh,el.dataset.en)});
- $('back').href='../?lang='+t('zh','en')+'&v=6';
+ $('back').href='../?lang='+t('zh','en')+'&v=7';
+ $('pause').setAttribute('aria-label',t('暂停','Pause'));
  $('title').textContent=last?.dead?t('失联','Signal lost'):started?t('暂停','Paused'):t('黑屋','Black Room');
  $('sound').textContent=t('声音 ','Audio ')+(window.soundOn?t('开','on'):t('关','off'));
  $('sound').setAttribute('aria-pressed',window.soundOn);
@@ -57,16 +58,28 @@ window.sceneReady=()=>{
  ready=true;changing=false;text();
  if(window.stopped)play.focus({preventScroll:true});
 };
+// The guide freezes the simulation while retaining the player's mouse lock.
+// The pause menu releases it and leaves normal browser Tab navigation intact.
+function showGuide(open){
+ resetInput();
+ window.stopped=open;
+ $('guide').hidden=!open;
+ $('help').setAttribute('aria-expanded',String(open));
+ canvas.focus({preventScroll:true});
+}
 function pause(){
- if(window.stopped)return;
+ if(!$('veil').hidden)return;
+ if(!$('guide').hidden)showGuide(false);
  window.stopped=true;resetInput();$('veil').hidden=false;$('game').hidden=true;
  if(document.pointerLockElement===look)document.exitPointerLock();
  text();
+ if(document.hasFocus())play.focus({preventScroll:true});
 }
 function resume(){
  if(failed){location.reload();return}
  if(!ready||!window.stopped)return;
  resetInput();window.stopped=false;started=true;$('veil').hidden=true;$('game').hidden=false;
+ canvas.focus({preventScroll:true});
  if(last?.dead)switchRoom(window.roomCrawler);
  if(window.soundOn)wake();
  if(!matchMedia('(pointer: coarse)').matches){
@@ -83,6 +96,8 @@ function wake(){for(const ctx of contexts)if(ctx.state==='suspended')ctx.resume(
 $('sound').onclick=()=>{window.soundOn=!window.soundOn;if(window.soundOn)wake();text()};
 $('language').onclick=()=>{en=!en;text()};
 $('pause').onclick=pause;
+$('help').onclick=()=>showGuide(true);
+$('close-guide').onclick=()=>showGuide(false);
 play.onclick=resume;
 $('mad').onclick=()=>{if(window.roomCrawler)switchRoom(false)};
 $('crawl').onclick=()=>{if(!window.roomCrawler)switchRoom(true)};
@@ -92,8 +107,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('pagehide',pause);
 const map={KeyR:'R',KeyE:'E',Digit1:'1',Digit2:'2',Digit3:'3',Space:'J'};
 window.addEventListener('keydown',e=>{
- if(window.stopped||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(!$('veil').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.code==='Escape'){pause();return}
+ if(e.code==='Tab'){
+  e.preventDefault();
+  e.stopPropagation();
+  if(!e.repeat&&ready)showGuide($('guide').hidden);
+  return;
+ }
+ if(window.stopped)return;
  if(!(e.code in map)&&!['KeyW','KeyA','KeyS','KeyD','KeyC','KeyT','ShiftLeft','ShiftRight'].includes(e.code))return;
  e.preventDefault();if(e.repeat)return;
  keys.add(e.code);
