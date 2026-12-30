@@ -5,7 +5,7 @@
 I built *PolyU Campus 3D* around the walk from Hung Hom Station into The Hong Kong Polytechnic University. Pick a stop to see a gameplay clip and read why I designed that moment the way I did.
 
 - [Campus tour](https://walter-tang-eng.github.io/Personal-Website/?lang=en#work) — explore five stops and switch between daylight, sunset and rain.
-- [Interactive study](https://walter-tang-eng.github.io/Personal-Website/?lang=en#lab) — hold the robot and drag to spray it. Switch between A and B to compare the two responses.
+- [Playable horror encounter](https://walter-tang-eng.github.io/Personal-Website/?lang=en#lab) · [中文试玩](https://walter-tang-eng.github.io/Personal-Website/?lang=zh#lab) — aim at one arm twice with the pistol or try three hits on a crawler’s hind leg. Each shotgun pellet has its own impact point.
 - [Gameplay](https://walter-tang-eng.github.io/Personal-Website/?lang=en&t=82) — jump to the sports hall. The full film includes English and Chinese scene captions. Use the player’s share button to link to any second.
 - **Catch stars** — open the controller in the header and use the arrow keys, mouse or touch to play a 15-second round.
 
@@ -13,7 +13,9 @@ I built *PolyU Campus 3D* around the walk from Hung Hom Station into The Hong Ko
 
 [Full gameplay film](assets/campus-film.mp4) · [Silent opening shot](assets/aerial-intro.mp4) · [Social preview](assets/walter-preview.jpg)
 
-The five-second opening plays once. Visitors who prefer reduced motion or data saving see a still frame. Sound starts only when the visitor plays the full film.
+The five-second opening plays once. Visitors who prefer reduced motion or data saving see a still frame. The horror encounter also starts muted. Select Sound to enable gunfire and reload effects.
+
+The browser demo uses pre-rendered layers from my Godot project. It tests your shots against the visible parts of the current pose, tracks damage on each side and animates the detached parts. Click or tap to shoot. With the scene focused, use the arrow keys and Space, 1 or 2 to switch weapons, R to reload and T to reset. Markers can be switched off.
 
 ## 维护
 

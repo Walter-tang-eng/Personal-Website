@@ -378,7 +378,7 @@ const buddy = $(".buddy"), speech = $("#speech");
 const greetings = [
   ["嗨，我是小圆！去文康吗？","Hi, I’m Yuan! Court next?"],
   ["记得还拍，我还要借呢。","My turn with the racket!"],
-  ["等一下，你手里是水枪吗？","Wait. Is that a water gun?"]
+  ["灯灭了？我在这儿等你。","Lights out? I’ll wait here."]
 ];
 let greeting = 0, speechTimer, gazeFrame;
 buddy.addEventListener("click",()=>{
@@ -408,98 +408,3 @@ lang.addEventListener("click",()=>{
   speech.textContent="";
   chooseStop(stopIndex,false);
 });
-
-// Compare event-triggered recoil with per-hit feedback. Render only while used.
-$("#lab").hidden=false;
-const nozzle=$("#sprayer"), shell=$("#flinch"), surface=shell.querySelector("use");
-const variants=all(".options button");
-let single=true, spraying=null, timer, aim, hits=0, shakes=0, recoil;
-function readout(){
-  $("#drops").textContent=hits;
-  $("#flinches").textContent=shakes;
-}
-function stopSpray(){
-  if(spraying===null) return;
-  clearInterval(timer);
-  spraying=null;
-  $("#summary").textContent=say("命中 "+hits+" 次，轻抖 "+shakes+" 次。",hits+" hits and "+shakes+" flinches.");
-}
-function resetSpray(){
-  stopSpray();
-  if(recoil) recoil.cancel();
-  $("#splashes").replaceChildren();
-  $("#droplets").replaceChildren();
-  hits=shakes=0;
-  readout();
-}
-function drawDrop(parent,x,y,r,life){
-  const mark=document.createElementNS("http://www.w3.org/2000/svg","circle");
-  mark.setAttribute("cx",x);
-  mark.setAttribute("cy",y);
-  mark.setAttribute("r",r);
-  mark.style.animationDuration=life+"ms";
-  parent.appendChild(mark);
-  setTimeout(()=>mark.remove(),life);
-}
-function spray(){
-  let pos=new DOMPoint(54,70);
-  if(aim){
-    if(document.elementFromPoint(aim.x,aim.y)!==surface) return;
-    pos=aim.matrixTransform(shell.getScreenCTM().inverse());
-  }
-  hits++;
-  if(!single || hits===1){
-    shakes++;
-    if(!motion.matches && shell.animate){
-      if(recoil) recoil.cancel();
-      recoil=shell.animate([{transform:"rotate(0deg)"},{transform:"rotate(-4deg)"},
-        {transform:"rotate(2deg)"},{transform:"rotate(0deg)"}],{duration:190,easing:"ease-out"});
-    }
-  }
-  readout();
-  const x=pos.x, y=pos.y;
-  drawDrop($("#splashes"),x,y,5+Math.random()*2,3700);
-  for(let i=0;i<4;i++){
-    const angle=(i+Math.random())*Math.PI/2, radius=7+Math.random()*4;
-    drawDrop($("#splashes"),x+radius*Math.cos(angle),y+radius*Math.sin(angle),1+Math.random()*1.2,2800);
-    if(!motion.matches) drawDrop($("#droplets"),x+radius*Math.cos(angle),y+radius*Math.sin(angle),1.35,340);
-  }
-}
-function startSpray(id,point){
-  if(spraying!==null) return;
-  spraying=id;
-  aim=point;
-  hits=shakes=0;
-  readout();
-  spray();
-  timer=setInterval(spray,205);
-}
-variants.forEach((button,index)=>button.addEventListener("click",()=>{
-  resetSpray();
-  single=index===1;
-  variants.forEach(btn=>btn.setAttribute("aria-pressed",String(btn===button)));
-}));
-nozzle.addEventListener("pointerdown",e=>{
-  if(e.isPrimary && e.button===0) startSpray(e.pointerId,new DOMPoint(e.clientX,e.clientY));
-});
-window.addEventListener("pointermove",e=>{
-  if(spraying===e.pointerId) aim=new DOMPoint(e.clientX,e.clientY);
-},{passive:true});
-for(const type of ["pointerup","pointercancel"]) window.addEventListener(type,e=>{
-  if(spraying===e.pointerId) stopSpray();
-});
-nozzle.addEventListener("keydown",e=>{
-  if(e.key===" " || e.key==="Enter"){
-    e.preventDefault();
-    if(!e.repeat) startSpray("keyboard",null);
-  }
-});
-nozzle.addEventListener("keyup",e=>{
-  if(spraying==="keyboard" && (e.key===" " || e.key==="Enter")) stopSpray();
-});
-nozzle.addEventListener("click",e=>{
-  if(e.detail===0 && spraying===null){ startSpray("assistive",null);stopSpray(); }
-});
-nozzle.addEventListener("blur",stopSpray);
-window.addEventListener("blur",stopSpray);
-document.addEventListener("visibilitychange",()=>{ if(document.hidden) stopSpray(); });

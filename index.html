@@ -8,7 +8,7 @@
   <meta name="description" content="Walter 的游戏设计与开发作品集。看《理大漫步》实机演示，了解从香港理工大学的红砖校园到第一人称玩法的设计过程。">
   <meta property="og:title" content="Walter · Game Design &amp; Development">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Explore PolyU Campus 3D, a first-person game set in Hong Kong. Watch the gameplay, try a design experiment and read Walter’s field notes.">
+  <meta property="og:description" content="Explore PolyU Campus 3D, a first-person game set in Hong Kong. Explore the campus, read Walter’s field notes and play a scene from his horror game.">
   <meta property="og:image" content="https://walter-tang-eng.github.io/Personal-Website/assets/walter-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,11 +17,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://walter-tang-eng.github.io/Personal-Website/assets/walter-preview.jpg">
   <meta name="twitter:title" content="Walter · Game Design &amp; Development">
-  <meta name="twitter:description" content="Walk through a campus built in Godot, explore the decisions behind it and test two ways a robot can react to a water gun.">
+  <meta name="twitter:description" content="Look inside two Godot projects. Watch PolyU Campus 3D and try a playable horror encounter.">
   <link rel="canonical" href="https://walter-tang-eng.github.io/Personal-Website/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="main.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script defer src="main.js?v=4"></script>
+  <script defer src="range.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -30,7 +31,7 @@
   <symbol id="next" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 15a8 8 0 0 0 16 0c0-5-6-9-8-13Z" fill="currentColor" stroke="none"/><path d="M8 15q0 3 3 3" stroke="white"/></symbol>
+  <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></symbol>
   <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1 7Q21 22 16 16H8Q3 22 2 17l1-7q1-5 5-5Z"/><path d="M6 11h4M8 9v4m7-1h.1m2.4-2h.1"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
   <symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6.5.5L5 13a4.2 4.2 0 0 0 6 6l2.5-2.5M10.5 7.5 13 5a4.2 4.2 0 0 1 6 6l-2.5 2.5"/></symbol>
@@ -41,7 +42,7 @@
   <a class="brand" href="./?lang=zh" aria-label="Walter"><svg class="brandicon" aria-hidden="true"><use href="#mark"/></svg>Walter</a>
   <nav aria-label="主页" data-label="Main">
     <a href="#work" data-en="Campus tour">校园手记</a>
-    <a href="#lab" data-en="Try it">手感实验</a>
+    <a href="#lab" data-en="Horror demo">恐怖试玩</a>
     <a href="#chapters" data-en="Chapters">精彩片段</a>
     <a href="#resume" data-en="Résumé">个人简历</a>
   </nav>
@@ -89,7 +90,7 @@
       <a class="pill primary" href="assets/campus-film.mp4" data-time="0"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Watch film">完整实机演示</span><small>02:55</small></a>
       <a class="pill secondary" href="#resume"><span data-en="Résumé">查看简历</span><svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
     </div>
-    <a class="experiment-link" href="#lab"><svg class="icon" aria-hidden="true"><use href="#drop"/></svg><span data-en="Try the water gun experiment">试试水枪，看看我怎么调手感</span><svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
+    <a class="experiment-link" href="#lab"><svg class="icon" aria-hidden="true"><use href="#aim"/></svg><span data-en="Play my horror demo">试玩我的另一款恐怖游戏</span><svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
   </div>
     <div class="showcase">
       <div class="cabinet">
@@ -132,38 +133,65 @@
     </div>
   </div>
 </section>
-<section id="lab" class="lab width" aria-labelledby="lab-heading" hidden>
-  <div class="lab-copy">
-    <div class="role"><i></i><span data-en="INTERACTION STUDY · WEB SIMULATION">手感实验 · 网页模拟</span></div>
-    <h2 id="lab-heading" data-en="One long spray. How many flinches?">水枪一直喷，小圆该抖几次？</h2>
-    <p data-en="Try holding down on the robot, then switch versions. I wanted you to see where every drop landed. But if the robot recoils at every hit, it looks like a loose motor.">按住小圆喷水，再换一版试试。我想让人看清水打在了哪里。可每滴水都让小圆抖一下，它就像装了个松动的马达。</p>
-    <div class="options" role="group" aria-label="选择喷水反馈" data-label="Choose a response">
-      <button type="button" aria-pressed="false"><b>A</b> <span data-en="Every drop">每滴都抖</span></button>
-      <button type="button" aria-pressed="true"><b>B</b> <span data-en="Once per spray">一轮只抖一次</span></button>
+<section id="lab" class="range" aria-labelledby="lab-heading" hidden>
+  <div class="width">
+    <div class="range-title">
+      <div>
+        <div class="range-kicker"><i></i><span data-en="HORROR DEMO">恐怖游戏</span><span>/</span><span data-en="PLAYABLE SCENE">场景试玩</span></div>
+        <h2 id="lab-heading" data-en="After the lights go out">熄灯之后</h2>
+      </div>
+      <p data-en="Two pistol hits sever an arm. A crawler’s hind leg takes three. I track each limb separately, right down to the five pellets in a shotgun blast.">用手枪连打同一只手臂两次，就能打断它。换成爬行愚者，后腿要打三次。我给每个部位单独计伤，霰弹枪的五粒弹丸也各算一次。</p>
     </div>
-    <p class="choice"><strong data-en="I picked B. ">我选了 B。</strong><span data-en="Water marks follow your aim. The first drop startles the robot. Let go and spray again to get another reaction.">水痕跟着落点走，只有第一滴吓它一跳。松手再喷，它才会再抖一下。</span></p>
-  </div>
-  <div class="test-bed">
-    <div class="readout"><span><svg class="icon" aria-hidden="true"><use href="#drop"/></svg><span data-en="Hits">命中</span><b id="drops">0</b></span><span><span data-en="Flinches">轻抖</span><b id="flinches">0</b></span></div>
-    <div class="playground">
-      <svg class="city" viewBox="0 0 560 152" preserveAspectRatio="none" aria-hidden="true">
-        <circle cx="455" cy="41" r="33" fill="#ffe395"/>
-        <path d="M0 33h28v18h53V27h39v48h46V46h28v25h32v24h101v-7h43V55h26V22h24v64h20V61h79V39h41v113H0Z" fill="#bcd6ff"/>
-        <path d="M0 89h27V62h16v27h10V52q40-8 79 0v40h21V76h69v35h107V65h23v12h51v16h33V75h22v33l34-48h68v92H0Z" fill="#92b5f6"/>
-        <path d="M59 60q34-7 66 0m-66 11q34-7 66 0m-66 11q34-7 66 0M498 69h62m-68 10h68m-74 10h74" fill="none" stroke="#e0edff" stroke-width="4"/>
-        <path d="M0 134q274-56 560 0v18H0Z" fill="#78a0ec"/>
-      </svg>
-      <button id="sprayer" type="button" aria-label="按住鼠标、手指或空格键向小圆喷水" data-label="Hold the mouse, a finger or Space to spray the robot">
-        <svg id="test-robot" viewBox="0 0 110 110" aria-hidden="true">
-          <defs><mask id="shell" style="mask-type:alpha" maskUnits="userSpaceOnUse" width="110" height="110"><use href="#mascot"/></mask></defs>
-          <ellipse fill="#254bd3" opacity=".27" cx="54" cy="96" rx="39" ry="6"/>
-          <g id="flinch"><use href="#mascot"/><g mask="url(#shell)" id="splashes"></g></g>
-          <g id="droplets"></g>
-        </svg>
-      </button>
+    <div class="range-desk">
+      <div class="range-stage">
+        <canvas tabindex="0" role="application" aria-label="移动准星，点击或按空格开火。方向键瞄准，数字 1 和 2 切枪，R 装填，T 重置。" data-label="Aim with the mouse or arrow keys. Click or press Space to fire. 1 and 2 switch weapons. R reloads and T resets." id="arena" width="1280" height="720"></canvas>
+        <div class="foe-hud">
+          <span id="foe-name"></span><span class="mono" id="foe-hp"></span>
+          <div class="vitals"><i></i><b></b></div>
+        </div>
+        <div id="flash-text" class="mono" role="status"></div>
+        <div class="ammo-hud"><span id="clip-name"></span><span id="rounds" class="mono"></span></div>
+        <div id="loader" role="status"><span data-en="Preparing the corridor…">载入走廊…</span></div>
+        <button type="button" id="retry" hidden data-en="Retry loading">重新载入</button>
+      </div>
+      <div class="equipment">
+        <div class="eq-block">
+          <p class="range-label" data-en="Weapon">选择枪械</p>
+          <div class="choices">
+            <button type="button" class="gun" aria-pressed="true">
+              <svg viewBox="0 0 100 44" aria-hidden="true"><path d="M5 7h4V4h4v3h65V4h4v3h6v11H53l-6 12H32l-3 11H10l6-20H7zM35 20l-2 7h12l3-7h-6l-2 5-2-5z" fill-rule="evenodd"/><path stroke="#0c151a" stroke-opacity=".75" stroke-width="2" d="m17 9-2 7m7-7-2 7m7-7-2 7"/></svg>
+              <span data-en="Pistol">手枪</span><kbd>1</kbd>
+            </button>
+            <button type="button" class="gun" aria-pressed="false">
+              <svg viewBox="0 0 100 44" aria-hidden="true"><path d="m2 25 20-6 7-6h60v-2h3v2h5v5H49v2h43v4H74v3H51v-3H41l-3 6H28l-2-5-21 11zm28-1 1 4h5l2-4z" fill-rule="evenodd"/><path stroke="#0c151a" stroke-opacity=".75" stroke-width="1.4" d="M55 21v5m4-5v5m4-5v5m4-5v5m4-5v5"/></svg>
+              <span data-en="Shotgun">霰弹枪</span><kbd>2</kbd>
+            </button>
+          </div>
+        </div>
+        <div class="eq-block targets">
+          <p class="range-label" data-en="Creature">选择怪物</p>
+          <div class="choices">
+            <button type="button" class="creature" aria-pressed="true"><canvas width="124" height="100" aria-hidden="true"></canvas><span data-en="Mad Fool">直立疯子</span></button>
+            <button type="button" class="creature" aria-pressed="false"><canvas width="124" height="100" aria-hidden="true"></canvas><span data-en="Crawler">爬行愚者</span></button>
+          </div>
+        </div>
+        <div class="results">
+          <p><span data-en="Last hit">本次伤害</span><b id="damage" class="mono">—</b></p>
+          <p><span data-en="Hits">命中弹丸</span><b id="pellets" class="mono">—</b></p>
+          <p><span id="part-name">手臂耐久</span><b id="parts" class="mono">20 · 20</b></p>
+        </div>
+      </div>
+      <div class="range-controls">
+        <span class="range-help" data-en="Click to fire">点击开火</span>
+        <button type="button" id="zones" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="22 3" transform="rotate(-83 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span data-en="Markers">标记</span></button>
+        <button type="button" id="reload"><span data-en="Reload">装填</span><kbd>R</kbd></button>
+        <button type="button" id="reborn"><span data-en="Reset">重置</span><kbd>T</kbd></button>
+        <button type="button" id="sfx" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5z"/><path class="off" d="m16 9 6 6m-6 0 6-6"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          <span data-en="Sound">音效</span>
+        </button>
+      </div>
     </div>
-    <div class="lab-instructions"><span data-en="Hold the robot and drag to spray">按住小圆，拖动喷水</span><span class="keys-help" data-en="or hold Space">或按住空格</span></div>
-    <span class="sr" id="summary" role="status"></span>
   </div>
 </section>
 <section class="width chapters" id="chapters" aria-labelledby="clips">
