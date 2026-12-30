@@ -15,15 +15,6 @@ const storage = {
   put(key,value){ try { localStorage.setItem("walter."+key,value); } catch {} }
 };
 const scenes = all(".clip");
-scenes.sort((a,b)=>a.dataset.time-b.dataset.time);
-const buttons = scenes.map(link => {
-  const el = document.createElement("button");
-  el.type = "button";
-  el.dataset.time = link.dataset.time;
-  el.addEventListener("click", () => watch(0,link));
-  $(".scene-list").appendChild(el);
-  return el;
-});
 function setLanguage(english){
   document.documentElement.lang = english ? "en" : "zh-Hans";
   document.title = say("Walter · 游戏设计与开发","Walter · Game Design & Development");
@@ -46,9 +37,6 @@ function setLanguage(english){
   printLink.textContent=home.replace("https://","");
   $(".top .brand").href="./?lang="+say("zh","en");
   $(".foot .brand").href="./?lang="+say("zh","en")+"#main";
-  buttons.forEach((button,i) => {
-    button.textContent=scenes[i].querySelector("h3 span").textContent;
-  });
 }
 lang.addEventListener("click",()=>{
   setLanguage(!isEN());
@@ -77,13 +65,10 @@ const fullFilm = film.getAttribute("src");
 const tracks = all("#film track");
 const trackSources = tracks.map(track=>track.getAttribute("src"));
 const fullTitle = [$("#filmTitle").textContent, $("#filmTitle").dataset.en];
-let currentClip = null;
 function selectFilm(link) {
   const key = link?.dataset.clip;
   const source = key ? link.getAttribute("href") : fullFilm;
-  currentClip = link;
   $("#filmTitle").textContent = key ? link.querySelector("h3 span").textContent : say(...fullTitle);
-  $(".scene-list").hidden = !!key;
   $("#filmError a").href = source;
   if (film.getAttribute("src") === source) return;
   film.pause();
@@ -106,14 +91,7 @@ function watch(time,link=null,autoplay=true){
   film.play().catch(error=>{
     if (error.name!=="AbortError" && error.name!=="NotAllowedError") $("#filmError").hidden = false;
   });
-  updateScene(time);
 }
-function updateScene(time){
-  if (currentClip) return;
-  const index = buttons.reduce((id,btn,i)=>+btn.dataset.time<=time ? i : id,-1);
-  buttons.forEach((btn,i)=>btn.setAttribute("aria-current", i === index ? "true" : "false"));
-}
-film.addEventListener("timeupdate",()=>updateScene(film.currentTime));
 film.addEventListener("error",()=>$("#filmError").hidden=false);
 // A loaded frame can stall if the OS audio device is unavailable. Never
 // change volume on arrival. Offer a way forward only after a sustained stall.
@@ -149,7 +127,7 @@ cinema.addEventListener("close",()=>{
     history.replaceState(null,"",current);
   }
 });
-for (const anchor of all("a[data-time]")){
+for (const anchor of all("a.primary, a[data-clip]")){
   anchor.addEventListener("click",event=>{
     if(event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !cinema.showModal) return;
     event.preventDefault();
@@ -203,8 +181,8 @@ email.addEventListener("click",async()=>{
 setLanguage(initialParams.has("lang") ? initialParams.get("lang")==="en" : storage.get("language")==="en");
 const requestedTime=initialParams.get("t");
 const requestedClip=scenes.find(link=>link.dataset.clip===initialParams.get("clip"));
-if(cinema.showModal && (requestedClip || (requestedTime!==null && /^\d{1,3}$/.test(requestedTime) && Number(requestedTime)<175))){
-  const at=Math.max(0, Math.min(requestedClip ? Number(requestedClip.querySelector("time").dateTime.slice(2,-1))-.6 : 174, Number(requestedTime)||0));
+if(cinema.showModal && (requestedClip || (requestedTime!==null && /^\d{1,3}$/.test(requestedTime) && Number(requestedTime)<171))){
+  const at=Math.max(0, Math.min(requestedClip ? Number(requestedClip.querySelector("time").dateTime.slice(2,-1))-.6 : 170, Number(requestedTime)||0));
   watch(at,requestedClip||null,false);
 }
 let printState;
@@ -413,22 +391,22 @@ const guideLines = {
   ]
 };
 const postcards=[
-  ["从红磡站出来，认准天桥。我的小短腿也能走完全程。","Take the bridge from Hung Hom. Even my little legs can manage it."],
-  ["BC203 有两扇红框门。猜猜我从哪边出来？","Two red doors lead to BC203. Guess which one I’ll come out of."],
-  ["我试过坐讲堂最后一排。只看得见前面的椅背。","I tried the back row. Lovely view of a chair."],
-  ["到了文康，往上是饭堂，往下是球场。你先去哪边？","At the Communal Building, food is upstairs and sports are downstairs. Which first?"],
+  ["从红磡站走天桥，我这小短腿都能走完。","Even my little legs can cross the Hung Hom bridge."],
+  ["BC203 两扇红框门，猜我走哪扇？","Two red doors at BC203. Which one’s mine?"],
+  ["坐讲堂最后一排，我只看得见椅背。","I tried the back row. Lovely view of a chair."],
+  ["文康楼上是饭堂，楼下是球场。先去哪儿？","Lunch upstairs or a game downstairs?"],
   ["再下一段楼梯。听见球拍的声音了吗？","One more flight down. Hear the shuttles popping?"],
   ["别看我个子小，发球机打来的球我能躲开。","I can dodge a shuttle from the launcher. Being small helps."],
   ["下沉草坪那颗球会拐弯。真的！","The ball on the sunken lawn turns in mid-air. I swear!"],
   ["雨天走过长廊，听听脚步声在哪儿变了。","Walk under cover in the rain. Hear the footsteps change?"],
-  ["去天台找我吧。两块网球场中间，给你留了座。","Find me between the rooftop tennis courts. I saved you a seat."],
+  ["天台那两块网球场中间，我给你留了座。","I saved you a seat between the rooftop courts."],
   ["图书馆里咱们小点声。我的轮子刚上过油。","Shh, we’re in the library. I just oiled my wheels."],
   ["我在泳池边数过鸭子。每次都多一只。","I counted the ducks again. There’s always one more."],
-  ["去 X 座的地下车道，过弯前先松一点油门。","Heading to Block X by kart? Ease off before the bend."],
+  ["开车去 X 座？入弯前松点油门。","Heading to Block X by kart? Ease off before the bend."],
   ["上次踢室内足球，我当了半场球门柱。","I spent half a futsal match as a goalpost."],
-  ["等天黑再去玻璃广场，我给你占第一排。","Meet me at Glass Plaza after dark. I’ll save the front row."],
-  ["太阳要落山了。去创新楼顶看最后一点光吧。","Race you up Innovation Tower for the last bit of daylight."],
-  ["站在大阶梯上回头，校徽就在你头顶。","Turn around on the main steps. The crest is right above you."],
+  ["等天黑再去玻璃广场，我给你占第一排。","Glass Plaza tonight? I’ll save the front row."],
+  ["去创新楼顶吧，还赶得上看日落。","Race you up Innovation Tower before sunset!"],
+  ["站在大阶梯上回头，校徽就在你头顶。","Turn around on the steps. See the crest up there?"],
   ["还想再逛一圈？这回换你带路。","Another lap? Your turn to lead."]
 ];
 const guideTurns=new Map();
