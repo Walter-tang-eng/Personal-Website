@@ -62,8 +62,6 @@ function dismissDialog(box) {
   box.close();
 }
 const fullFilm = film.getAttribute("src");
-const tracks = all("#film track");
-const trackSources = tracks.map(track=>track.getAttribute("src"));
 const fullTitle = [$("#filmTitle").textContent, $("#filmTitle").dataset.en];
 function selectFilm(link) {
   const key = link?.dataset.clip;
@@ -73,9 +71,6 @@ function selectFilm(link) {
   if (film.getAttribute("src") === source) return;
   film.pause();
   film.removeAttribute("poster");
-  tracks.forEach((track,i)=>{
-    track.src = key ? "assets/plays/"+key+(i===0 ? "-zh.vtt" : "-en.vtt") : trackSources[i];
-  });
   film.src = source;
   film.load();
 }

@@ -6,7 +6,7 @@ I built *PolyU Campus 3D* around the walk from Hung Hom Station into The Hong Ko
 
 - [Campus tour](https://walter-tang-eng.github.io/Personal-Website/?lang=en#work) — explore ten stops. Compare daylight, sunset and rain at the footbridge, Innovation Tower, central lawn and outdoor pool, or see the whole campus from above. The résumé includes an photo gallery of 30 locations, including BC203 and the underground badminton courts.
 - [Black Room](https://walter-tang-eng.github.io/Personal-Website/lab/?lang=en) · [黑屋试玩](https://walter-tang-eng.github.io/Personal-Website/lab/?lang=zh) — move freely in a 3D room, switch weapons and test limb damage against the [Fool (Walking)](https://walter-tang-eng.github.io/Personal-Website/black-room/?lang=en&target=mad) or [Fool (Crawling)](https://walter-tang-eng.github.io/Personal-Website/black-room/?lang=en&target=crawler). Contains blood, dismemberment and sudden attacks.
-- [Gameplay](https://walter-tang-eng.github.io/Personal-Website/?lang=en&t=82) — jump to the sports hall. The full film includes English and Chinese scene captions. Use the player’s share button to link to any second.
+- [Gameplay](https://walter-tang-eng.github.io/Personal-Website/?lang=en&t=82) — jump to the sports hall.
 - **Meet Yuan** — tap the guide robot at different stops and in different weather for 20 short lines in Chinese or English.
 
 ## Media
