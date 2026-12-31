@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101321">
 <meta name="robots" content="noindex">
-<title>理大漫步 · 下载完整实机演示 | Walter</title>
+<title>理大漫步 · 下载实机演示与竖版封面 | Walter</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}
@@ -34,6 +34,13 @@ p{color:#b9c3d9;font-size:14px;margin:20px 2px 0;line-height:1.8}
 strong{color:#edf0fe}
 p a{text-underline-offset:4px;text-decoration:underline;color:#ffdf7c}
 @media(max-width:365px){.meta{font-size:12px}h1 span{margin-left:8px}.download{font-size:16px}}
+.cover{display:flex;align-items:center;gap:20px;border-block:1px solid #ffffff26;margin:0 0 22px;padding:18px 0}
+.cover img{display:block;width:79px;height:auto;border-radius:9px}
+.cover h2{font-size:18px;margin:0}
+.cover small{display:block;color:#b9c3d9;margin:2px 0 12px;font-size:13px}
+.save{display:inline-flex;align-items:center;gap:7px;background:#ffdc6814;color:#ffe292;border:1px solid #ffdf7c80;border-radius:24px;text-decoration:none;padding:9px 16px;font-size:15px;font-weight:700}
+.save:hover,.save:active{background:#ffdc6830}
+.download{margin-bottom:22px}
 </style>
 </head>
 <body>
@@ -52,7 +59,15 @@ p a{text-underline-offset:4px;text-decoration:underline;color:#ffdf7c}
   <a class="download" href="../assets/campus-film.mp4?v=15" download="PolyU-Campus-3D-02m50s.mp4">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载原片<span>94.1 MB</span>
   </a>
-  <p><strong>存到 iPhone 相册</strong><br>用 Safari 下载后，在「文件」的「下载」文件夹打开视频，点「分享」→「存储视频」。</p>
+  <section class="cover" id="cover">
+    <a href="polyu-duck.jpg" aria-label="查看完整小黄鸭封面"><img src="polyu-duck.jpg" width="1080" height="1920" alt="我把理大做成了游戏，小黄鸭与理大校园"></a>
+    <div>
+      <h2>小黄鸭竖版封面</h2>
+      <small>JPG · 1080 × 1920</small>
+      <a class="save" href="polyu-duck.jpg" download="PolyU-Duck-1080x1920.jpg"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载封面</a>
+    </div>
+  </section>
+  <p><strong>存到 iPhone 相册</strong><br>用 Safari 下载后，在「文件」的「下载」文件夹打开视频，点「分享」→「存储视频」。封面可点开图片后长按保存。</p>
   <p>如果只看到预览，请在 Safari 中长按 <a href="../assets/campus-film.mp4?v=15">MP4 直链</a>，选择「下载链接文件」。</p>
 </main>
 <script>
