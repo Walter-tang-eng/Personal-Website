@@ -157,28 +157,34 @@ html:has(dialog[open]){overflow:hidden}
   .language{border-color:#ffffff5c;padding-left:22px}
   .github{border-color:#ffffff89}
   .github:hover{background:#fff;color:#101527;text-shadow:none}
-  .lab-tab{
-    min-height:38px;padding:0 14px;gap:7px;border-radius:24px;
-    background:linear-gradient(110deg,#261b21f5,#111221ed);color:#ffdfb0;
-    border:1px solid #ffc483aa;font-size:14px;font-weight:650;letter-spacing:.03em;
-    box-shadow:inset 0 0 15px #ff793410,0 2px 9px #04071433;
-    touch-action:manipulation;
+  .foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding-block:26px max(28px,env(safe-area-inset-bottom))}
+  .foot nav{justify-self:end;display:grid;margin:0;gap:0;width:clamp(210px,21vw,258px)}
+  .foot nav a{
+    display:grid;grid-template-columns:20px 1fr 16px;gap:12px;align-items:center;
+    min-height:46px;color:var(--ink);font-weight:600;line-height:1.36;
+    touch-action:manipulation;transition:color .16s ease;
   }
-  .lab-tab .icon{width:20px;height:20px;stroke-width:1.65;color:#ffaf76}
-  .foot .lab-tab:is(:hover,:focus-visible){color:#fff1db;border-color:#ffcd86;background:#391f21}
-  .foot .lab-tab:active{background:#522a24}
-  @media(max-width:1150px){.lab-tab{padding-inline:10px;gap:5px}}
-  .foot{display:grid;grid-template-columns:1fr auto;gap:9px 16px;padding-bottom:max(30px,env(safe-area-inset-bottom))}
-  .foot .brand{grid-row:1/3}
-  .foot nav,.foot > a:last-child{grid-column:2;justify-self:center;margin:0}
-  .foot nav{display:flex}
-  .foot .lab-tab{min-height:42px;justify-content:center}
-  .foot > a:last-child{padding:6px 0}
+  .foot nav a+a{border-top:1px solid #15182824}
+  .foot nav .icon{width:19px;height:19px;stroke-width:1.7}
+  .foot nav .icon:last-child{width:16px;height:16px;color:var(--copy);transition:transform .2s ease,color .16s ease}
+  .foot nav a:is(:hover,:focus-visible),.foot nav a:is(:hover,:focus-visible) .icon{color:var(--accent)}
+  .foot nav a:is(:hover,:focus-visible) .icon:last-child{transform:translateX(2px)}
+  .foot nav a:last-child:is(:hover,:focus-visible) .icon:last-child{transform:translate(1px,-1px)}
+  @media(max-width:540px){
+    .foot{gap:12px;padding-block:18px max(20px,env(safe-area-inset-bottom))}
+    .foot nav{width:min(175px,100%)}
+    .foot nav a{gap:8px;grid-template-columns:17px 1fr 15px;min-height:44px;font-size:13px}
+    .foot nav .icon{width:17px;height:17px}
+    .foot .brand{font-size:21px;gap:7px}
+    .foot .brandicon{width:30px;height:30px}
+  }
   @media(max-width:365px){
-    .foot .brand{font-size:20px;gap:6px}
-    .foot .brandicon{width:28px;height:28px}
-    .foot{gap:8px 5px}
+    .foot{gap:8px}
+    .foot .brand{font-size:19px;gap:5px}
+    .foot .brandicon{width:26px;height:26px}
+    .foot nav a{gap:6px}
   }
+  @media(prefers-reduced-motion:reduce){.foot nav a,.foot nav .icon:last-child{transition:none}}
   .hero{--sun:#ffdc65;background:#111624;isolation:isolate;position:relative;color:#fff}
   .panorama,.panorama img,.panorama video,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .panorama{overflow:hidden;z-index:-1}
