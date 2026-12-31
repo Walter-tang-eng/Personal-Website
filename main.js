@@ -187,13 +187,18 @@ if(cinema.showModal && (requestedClip || (requestedTime!==null && /^\d{1,3}$/.te
 }
 let printState;
 window.addEventListener("beforeprint",()=>{
-  printState = all("details").map(el=>el.open);
-  for (const clip of all(".clip")) clip.href = shareUrl(0,clip.dataset.clip);
+  if (printState) return;
+  printState = {
+    details: all("details").map(el=>el.open),
+    clips: scenes.map(clip=>clip.getAttribute("href"))
+  };
+  for (const clip of scenes) clip.href = shareUrl(0,clip.dataset.clip);
   all("details").forEach(el=>el.open=true);
 });
 window.addEventListener("afterprint",()=>{
-  if (printState) all("details").forEach((el,i)=>el.open=printState[i]);
-  for (const clip of all(".clip")) clip.href = "assets/plays/"+clip.dataset.clip+".mp4";
+  if (!printState) return;
+  all("details").forEach((el,i)=>el.open=printState.details[i]);
+  scenes.forEach((clip,i)=>clip.setAttribute("href",printState.clips[i]));
   printState = null;
 });
 
