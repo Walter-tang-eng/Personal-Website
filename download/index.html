@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101321">
+<meta name="robots" content="noindex">
+<title>理大漫步 · 下载完整实机演示 | Walter</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html{background:#101321;color:#f9f9fd;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color-scheme:dark}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 90% 0,#1c2746,transparent 62%);padding:env(safe-area-inset-top) 0 max(32px,env(safe-area-inset-bottom))}
+header,main{width:min(91%,680px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff29;padding:16px 0}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #8cb1ff;outline-offset:4px}
+.brand,.back,.download{display:flex;align-items:center;gap:.55rem;font-weight:700}
+.brand{font-size:21px;letter-spacing:-.9px}
+.back{min-height:40px;color:#e1e5ef;font-size:14px}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+main{padding-top:clamp(26px,5vh,48px)}
+.kicker{color:#ffdc68;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.13em;display:flex;align-items:center;gap:9px}
+.kicker:before{content:"";width:8px;height:8px;background:currentColor;box-shadow:0 0 0 4px #ffdc6821;border-radius:50%}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.24;letter-spacing:-.04em;margin:10px 0 20px}
+h1 span{font-size:.46em;letter-spacing:.02em;display:inline-block;margin-left:12px;color:#d9dff3}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#080b14;box-shadow:0 12px 36px #080b143d}
+.meta{display:flex;align-items:center;justify-content:space-between;margin:14px 0 22px;color:#d3d9e8;font-size:14px;font-variant-numeric:tabular-nums;gap:6px;flex-wrap:wrap}
+.download{background:#ffdc68;color:#111421;padding:15px 12px;justify-content:center;border-radius:32px;font-size:17px}
+.download:hover{background:#ffe99c}
+.download:active{background:#f9cc43}
+.download span{border-left:1px solid #392d2052;padding-left:12px;margin-left:4px;font-size:14px}
+p{color:#b9c3d9;font-size:14px;margin:20px 2px 0;line-height:1.8}
+strong{color:#edf0fe}
+p a{text-underline-offset:4px;text-decoration:underline;color:#ffdf7c}
+@media(max-width:365px){.meta{font-size:12px}h1 span{margin-left:8px}.download{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">Walter</a>
+  <a class="back" href="../"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>返回作品集</a>
+</header>
+<main>
+  <div class="kicker" lang="en">POLYU CAMPUS 3D</div>
+  <h1>理大漫步<span>完整实机演示</span></h1>
+  <video aria-label="预览理大漫步完整实机演示" controls playsinline preload="none" poster="../assets/campus.jpg" src="../assets/campus-film.mp4?v=15">
+    <track src="../assets/zh.vtt?v=14" kind="subtitles" srclang="zh-Hans" label="简体中文">
+    <track src="../assets/en.vtt?v=14" kind="subtitles" srclang="en" label="English">
+  </video>
+  <div class="meta"><time datetime="PT2M50.4S">02:50</time><span>横屏 · 1600 × 900</span><span>MP4 · 30 fps</span></div>
+  <a class="download" href="../assets/campus-film.mp4?v=15" download="PolyU-Campus-3D-02m50s.mp4">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载原片<span>94.1 MB</span>
+  </a>
+  <p><strong>存到 iPhone 相册</strong><br>用 Safari 下载后，在「文件」的「下载」文件夹打开视频，点「分享」→「存储视频」。</p>
+  <p>如果只看到预览，请在 Safari 中长按 <a href="../assets/campus-film.mp4?v=15">MP4 直链</a>，选择「下载链接文件」。</p>
+</main>
+<script>
+document.querySelector(".download").addEventListener("click",()=>document.querySelector("video").pause());
+</script>
+</body>
+</html>
